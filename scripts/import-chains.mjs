@@ -172,7 +172,44 @@ async function sulbing() {
 
 // The table says 교촌허니순살[R] where the menu says 허니순살. Only the brand word and size tag are dropped;
 // any other difference stays unmatched, and so unknown.
-const kyochonKey = (name) => compact(name).replace(/^교촌/, "").replace(/\[[A-Z]\]$/, "");
+const kyochonKey = (name) => compact(name).replace(/^교촌/, "").replace(/\[[A-Z]\]$/, "").replace(/\(\d+ea\)$/i, "");
+
+// Kyochon's allergen table still uses the old dish names (교촌허니오리지날, 교촌레드윙), while the menu
+// sells 허니한마리, 레드싱글윙, 반반윙콤비[간장+레드]. In the table every cut of one sauce (whole,
+// wings, legs, combo, boneless) has the same allergens, so a dish is matched by its sauce, and only
+// when the table agrees for every cut of it. 간장 is the original soy-garlic series (교촌오리지날).
+// A sauce missing from the table (마라레드, 허니갈릭, 허니옥수수, 양념, the new 후라이드) is a gap,
+// never "free from": a half-and-half dish with one such half lists the other and names the gap.
+const KYOCHON_SAUCES = { 간장: "", 허니: "허니", 레드: "레드" };
+const KYOCHON_UNLISTED = ["허니옥수수", "허니갈릭", "마라레드", "양념치킨", "양념", "후라이드"];
+const KYOCHON_CUT = /(한마리|콤보|스틱|순살|싱글윙|윙박스|윙콤비)/;
+
+function kyochonSeries(table, sauce) {
+  const prefix = KYOCHON_SAUCES[sauce];
+  const rows = ["오리지날", "윙", "스틱", "콤보", "순살"].map((cut) => prefix + cut).filter((key) => table.has(key));
+  const lists = new Set(rows.map((key) => table.get(key).split(",").map((s) => s.trim()).sort().join(",")));
+  return rows.length && lists.size === 1 ? { list: table.get(rows[0]), rows } : null;
+}
+
+/** The allergen fields of a Kyochon chicken dish from its sauce(s), or null when it is not one. */
+function kyochonBySauce(table, name) {
+  const key = compact(name).replace(/\[[A-Z]\]$/, "");
+  if (!KYOCHON_CUT.test(key)) return null;
+  const sauceOf = (text) => [...KYOCHON_UNLISTED, ...Object.keys(KYOCHON_SAUCES)].find((s) => text.startsWith(s)) ?? null;
+  const pair = /\[([^\]+]+)\+([^\]]+)\]/.exec(key);
+  const sauces = pair ? [sauceOf(pair[1]), sauceOf(pair[2])] : [sauceOf(key)];
+  if (sauces.includes(null)) return null;
+  const known = sauces.map((s) => [s, s in KYOCHON_SAUCES ? kyochonSeries(table, s) : null]);
+  const listed = known.filter(([, series]) => series);
+  if (!listed.length) return null;
+  const rows = listed.flatMap(([, series]) => series.rows.map((row) => `교촌${row}`));
+  const gaps = known.filter(([, series]) => !series).map(([s]) => s);
+  return {
+    ...facts(listed.map(([, series]) => series.list).join(", "), name, "Kyochon allergen table (kyochon.com)",
+      `Kyochon lists this sauce under its older dish names (${[...new Set(rows)].join(", ")}), which all share these allergens.${gaps.length ? ` Kyochon publishes nothing for the ${gaps.join(", ")} half.` : ""} Kyochon's table leaves out allergens from shared kitchen equipment.`),
+    allergen_gaps: gaps,
+  };
+}
 
 async function kyochon() {
   const site = "https://www.kyochon.com";
@@ -196,7 +233,9 @@ async function kyochon() {
       const list = table.get(kyochonKey(name));
       dishes.push(dish({
         name, category, description: textOf(description), price: money(price), photo: absolute(src, site),
-        ...facts(list, name, "Kyochon allergen table (kyochon.com)", "Kyochon's table names older products and leaves out allergens from shared kitchen equipment."),
+        ...(list
+          ? facts(list, name, "Kyochon allergen table (kyochon.com)", "Kyochon's table names older products and leaves out allergens from shared kitchen equipment.")
+          : kyochonBySauce(table, name) ?? facts(null, name, null)),
       }));
     }
   }

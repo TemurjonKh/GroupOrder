@@ -244,6 +244,20 @@ ${locals.filter((r) => r.branches).map((r) => `update public.places set restaura
 end
 $seed$;
 
+-- Chains' allergen data, refreshed on every run: the block above loads menus only into an empty
+-- database, so without this a re-import (better matching, a brand publishing more) never arrived.
+-- Matched by restaurant (its menu source) and dish name; only the allergen columns change.
+update public.menu_items m
+set contains = v.contains, may_contain = v.may_contain, ingredients = v.ingredients,
+    allergen_source = v.allergen_source, allergen_note = v.allergen_note, allergen_gaps = v.allergen_gaps
+from public.restaurants r, (values
+${chains.flatMap((r) => r.dishes.map((d) => `  (${[text(r.source), text(d.name), list(d.contains), list(d.may_contain), list(d.ingredients ?? []),
+    text(d.allergen_source), text(d.allergen_note), list(d.allergen_gaps ?? [])].join(", ")})`)).join(",\n")}
+) as v(menu_source, name, contains, may_contain, ingredients, allergen_source, allergen_note, allergen_gaps)
+where r.id = m.restaurant_id and r.external_id is null and r.menu_source = v.menu_source and m.name = v.name
+  and (m.contains, m.may_contain, m.ingredients, m.allergen_source, m.allergen_note, m.allergen_gaps)
+      is distinct from (v.contains, v.may_contain, v.ingredients, v.allergen_source, v.allergen_note, v.allergen_gaps);
+
 -- Branch menus from data/restaurants/: these run every time and update their rows in place.
 ${ALL_BRANCHES.map(branch).join("\n\n")}
 `);

@@ -12,12 +12,17 @@
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Honey%20Wing%20Combo.png",
       "price": 24000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌허니오리지날, 교촌허니스틱, 교촌허니콤보, 교촌허니순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "허니윙콤비(하프윙+순살)",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "먹기 편한 하프윙과 부드러운 정육순살(다리살)의 새로운 조합으로 즐기는, 리얼옥수수의 진한 풍미와 달콤함을 허니윙콤비[날개(윙)+정육(다리살), 조리 전 중량 700g]",
@@ -68,6 +73,42 @@
       "category": "치킨"
     },
     {
+      "description": "쫄깃한 닭껍질, 오독한 연골과 무뼈닭발, 부드러운 닭가슴살로 만든 닭편육에 파채를 곁들여 즐기는 안주 메뉴(어간장소스 포함)",
+      "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/menu.png",
+      "price": 16000,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "소이파닭편육",
+      "category": "치킨"
+    },
+    {
+      "description": "웨지 모양 컷팅으로 겉은 바삭하고 속은 고구마 본연의 촉촉한 식감, 시나몬슈가를 더해 완성한 달콤한 풍미의 고구마 튀김[200g, 시나몬슈가 제공]",
+      "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Seasoned-Wedge-Potatoes.png",
+      "price": 4500,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "웨지고구마",
+      "category": "치킨"
+    },
+    {
+      "description": "바삭하게 튀겨낸 담백한 웨지감자와 달콤한 웨지고구마를 함께 즐길 수 있는 메뉴[400g, 허니케찹소스 및 시나몬슈가 제공]",
+      "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Half-&-Half-Wedges.png",
+      "price": 8000,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "웨지반반",
+      "category": "치킨"
+    },
+    {
       "description": "먹기 편한 하프윙과 부드러운 정육순살(다리살)의 새로운 조합으로 즐기는, 달콤알싸한 허니갈릭윙콤비[날개(윙)+정육(다리살), 조리 전 중량 700g]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Honey-Garlic-Wing-Combo.png",
       "price": 25000,
@@ -96,36 +137,53 @@
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Soy-Sauce-Wing-Combo.png",
       "price": 24000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌오리지날, 교촌윙, 교촌스틱, 교촌콤보, 교촌순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "간장윙콤비(하프윙+순살)",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "먹기 편한 하프윙과 부드러운 정육순살의 새로운 조합으로 즐기는, 맛있게 매운 레드윙콤비[날개(윙)+정육, 조리 전 중량 700g]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Red-Wing-Combo.png",
       "price": 24000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat",
+        "peach"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌레드오리지날, 교촌레드윙, 교촌레드스틱, 교촌레드콤보, 교촌레드순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "레드윙콤비(하프윙+순살)",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "먹기 편한 하프윙과 부드러운 정육순살의 새로운 조합으로 즐기는, 간장과 레드를 함께 맛볼 수 있는 윙콤비 메뉴[날개(윙)+정육, 조리 전 중량 700g]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Soy-&-Red-Wing-Combo.png",
       "price": 25000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat",
+        "peach"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌오리지날, 교촌윙, 교촌스틱, 교촌콤보, 교촌순살, 교촌레드오리지날, 교촌레드윙, 교촌레드스틱, 교촌레드콤보, 교촌레드순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "반반윙콤비[간장+레드](하프윙+순살)",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "먹기 편한 하프윙과 부드러운 정육순살의 새로운 조합으로 즐기는, 마라레드와 허니갈릭을 함께 맛볼 수 있는 윙콤비 메뉴[날개(윙)+정육, 조리 전 중량 700g]",
@@ -144,60 +202,96 @@
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Red-&-Honey-Garlic-Combo.png",
       "price": 25000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat",
+        "peach"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌레드오리지날, 교촌레드윙, 교촌레드스틱, 교촌레드콤보, 교촌레드순살), which all share these allergens. Kyochon publishes nothing for the 허니갈릭 half. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "반반윙콤비[레드+허니갈릭](하프윙+순살)",
-      "category": "치킨"
-    },
-    {
-      "description": "먹기 편한 하프윙과 부드러운 정육순살(다리살)의 새로운 조합으로 즐기는, 간장과 허니갈릭을 함께 맛볼 수 있는 윙콤비 메뉴[날개(윙)+정육(다리살), 조리 전 중량 700g]",
-      "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Soy-&-Honey-Garlic-Combo.png",
-      "price": 25000,
-      "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
-      "name": "반반윙콤비[간장+허니갈릭](하프윙+순살)",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": [
+        "허니갈릭"
+      ]
     },
     {
       "description": "먹기 편한 하프윙과 부드러운 정육순살(다리살)의 새로운 조합으로 즐기는, 간장과 마라레드를 함께 맛볼 수 있는 윙콤비 메뉴[날개(윙)+정육(다리살), 조리 전 중량 700g]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Soy-&-Mala-Red-Combo.png",
       "price": 25000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌오리지날, 교촌윙, 교촌스틱, 교촌콤보, 교촌순살), which all share these allergens. Kyochon publishes nothing for the 마라레드 half. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "반반윙콤비[간장+마라레드](하프윙+순살)",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": [
+        "마라레드"
+      ]
     },
     {
-      "description": "먹기 편한 하프윙과 부드러운 정육순살(다리살)의 새로운 조합으로 즐기는, 레드와 마라레드를 함께 맛볼 수 있는 윙콤비 메뉴[날개(윙)+정육(다리살), 조리 전 중량 700g]",
-      "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Red-&-Mala-Red-Combo.png",
+      "description": "먹기 편한 하프윙과 부드러운 정육순살(다리살)의 새로운 조합으로 즐기는, 간장과 허니갈릭을 함께 맛볼 수 있는 윙콤비 메뉴[날개(윙)+정육(다리살), 조리 전 중량 700g]",
+      "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Soy-&-Honey-Garlic-Combo.png",
       "price": 25000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
-      "name": "반반윙콤비[레드+마라레드](하프윙+순살)",
-      "category": "치킨"
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌오리지날, 교촌윙, 교촌스틱, 교촌콤보, 교촌순살), which all share these allergens. Kyochon publishes nothing for the 허니갈릭 half. Kyochon's table leaves out allergens from shared kitchen equipment.",
+      "name": "반반윙콤비[간장+허니갈릭](하프윙+순살)",
+      "category": "치킨",
+      "allergen_gaps": [
+        "허니갈릭"
+      ]
     },
     {
       "description": "마늘 간장 맛과 매콤한 레드맛이 함께 어우러진 윙 메뉴[윙+봉 20조각]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/20soyred(3).png",
       "price": 24000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat",
+        "peach"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌오리지날, 교촌윙, 교촌스틱, 교촌콤보, 교촌순살, 교촌레드오리지날, 교촌레드윙, 교촌레드스틱, 교촌레드콤보, 교촌레드순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "반반윙박스20PCS [간장+레드]",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
+    },
+    {
+      "description": "먹기 편한 하프윙과 부드러운 정육순살(다리살)의 새로운 조합으로 즐기는, 레드와 마라레드를 함께 맛볼 수 있는 윙콤비 메뉴[날개(윙)+정육(다리살), 조리 전 중량 700g]",
+      "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Red-&-Mala-Red-Combo.png",
+      "price": 25000,
+      "ingredients": [],
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat",
+        "peach"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌레드오리지날, 교촌레드윙, 교촌레드스틱, 교촌레드콤보, 교촌레드순살), which all share these allergens. Kyochon publishes nothing for the 마라레드 half. Kyochon's table leaves out allergens from shared kitchen equipment.",
+      "name": "반반윙콤비[레드+마라레드](하프윙+순살)",
+      "category": "치킨",
+      "allergen_gaps": [
+        "마라레드"
+      ]
     },
     {
       "description": "매콤얼얼한 마라레드와 달콤알싸한 허니갈릭을 함께 맛볼 수 있는 윙 메뉴[윙+봉 20조각]",
@@ -216,48 +310,78 @@
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/14_hnh_wb_20p_red+hg.png",
       "price": 24000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat",
+        "peach"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌레드오리지날, 교촌레드윙, 교촌레드스틱, 교촌레드콤보, 교촌레드순살), which all share these allergens. Kyochon publishes nothing for the 허니갈릭 half. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "반반윙박스20PCS [레드+허니갈릭]",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": [
+        "허니갈릭"
+      ]
     },
     {
       "description": "간장치킨과 달콤알싸한 허니갈릭을 함께 맛볼 수 있는 윙 메뉴[윙+봉 20조각]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/12_hnh_wb_20p_soy_hg.png",
       "price": 24000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌오리지날, 교촌윙, 교촌스틱, 교촌콤보, 교촌순살), which all share these allergens. Kyochon publishes nothing for the 허니갈릭 half. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "반반윙박스20PCS [간장+허니갈릭]",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": [
+        "허니갈릭"
+      ]
     },
     {
       "description": "간장치킨과 매콤얼얼한 마라레드를 함께 맛볼 수 있는 윙 메뉴[윙+봉 20조각]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/11_hnh_wb_20p_soy_mala.png",
       "price": 24000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌오리지날, 교촌윙, 교촌스틱, 교촌콤보, 교촌순살), which all share these allergens. Kyochon publishes nothing for the 마라레드 half. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "반반윙박스20PCS [간장+마라레드]",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": [
+        "마라레드"
+      ]
     },
     {
       "description": "매콤한 레드와 얼얼한 마라레드를 함께 맛볼 수 있는 윙 메뉴[윙+봉 20조각]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/13_hnh_wb_20p_red_mala.png",
       "price": 24000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat",
+        "peach"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌레드오리지날, 교촌레드윙, 교촌레드스틱, 교촌레드콤보, 교촌레드순살), which all share these allergens. Kyochon publishes nothing for the 마라레드 half. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "반반윙박스20PCS [레드+마라레드]",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": [
+        "마라레드"
+      ]
     },
     {
       "description": "바삭한 후라이드와 새콤달콤한 양념치킨을 동시에 즐길 수 있는 윙 메뉴[윙+봉 20조각, 겉보리소금 포함]",
@@ -300,36 +424,52 @@
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list_10_soy-wingbox-20p(1).png",
       "price": 23000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌오리지날, 교촌윙, 교촌스틱, 교촌콤보, 교촌순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "간장윙박스20PCS",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "국내산 청양 홍고추의 매콤함을 즐길 수 있는 겉바속촉 윙 메뉴[윙+봉 20조각]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list_11_red-wingbox-20p(1).png",
       "price": 23000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat",
+        "peach"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌레드오리지날, 교촌레드윙, 교촌레드스틱, 교촌레드콤보, 교촌레드순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "레드윙박스20PCS",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "달콤한 허니 소스가 일품인 겉바속촉 윙 메뉴[윙+봉 20조각]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list_12_honey-wingbox-20p(1).png",
       "price": 23000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌허니오리지날, 교촌허니스틱, 교촌허니콤보, 교촌허니순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "허니윙박스20PCS",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "교촌의 비법이 담긴 특제 튀김옷으로 바삭함을 살린 윙 메뉴[윙+봉 20조각, 겉보리소금 포함]",
@@ -384,36 +524,52 @@
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list_%EA%B0%84%EC%9E%A5%EC%9C%99%EB%B0%95%EC%8A%A4.png",
       "price": 22000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌오리지날, 교촌윙, 교촌스틱, 교촌콤보, 교촌순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "간장윙박스16PCS",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "국내산 청양 홍고추의 매콤함을 즐길 수 있는 겉바속촉 윙 메뉴[윙+봉 16조각]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/lsti_%EB%A0%88%EB%93%9C%EC%9C%99%EB%B0%95%EC%8A%A4.png",
       "price": 22000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat",
+        "peach"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌레드오리지날, 교촌레드윙, 교촌레드스틱, 교촌레드콤보, 교촌레드순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "레드윙박스16PCS",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "달콤한 허니 소스가 일품인 겉바속촉 윙 메뉴[윙+봉 16조각]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list-%ED%97%88%EB%8B%88%EC%9C%99(3).png",
       "price": 22000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌허니오리지날, 교촌허니스틱, 교촌허니콤보, 교촌허니순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "허니윙박스16PCS",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "교촌의 비법이 담긴 특제 튀김옷으로 바삭함을 살린 윙 메뉴[윙+봉 16조각, 겉보리소금 포함]",
@@ -444,12 +600,17 @@
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/%EA%B5%90%EC%B4%8C-%ED%97%88%EB%8B%88-%EC%98%A4%EB%A6%AC.png",
       "price": 19000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌허니오리지날, 교촌허니스틱, 교촌허니콤보, 교촌허니순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "허니한마리",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "달콤한 허니 소스에 쫄깃한 날개와 담백한 다리가 만난 메뉴[날개(윙+봉)+다리, 조리 전 중량 880g]",
@@ -584,12 +745,18 @@
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/%EB%A0%88%EB%93%9C%ED%95%9C%EB%A7%88%EB%A6%AC_list.png",
       "price": 20000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat",
+        "peach"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌레드오리지날, 교촌레드윙, 교촌레드스틱, 교촌레드콤보, 교촌레드순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "레드한마리",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "국내산 청양 홍고추의 매콤한 맛에 날개와 다리를 함께 즐길 수 있는 메뉴 날개(윙+봉)+다리, 조리 전 중량 920g ※ 원육 수급이 원활하지 않아 한시적으로 콤보 스틱(다리) 개수가 기존 4개에서 3개로 변경되었으며, 윙/봉(날개)를 추가 보완하여 조리 전 총 중량은 기존과 동일하게 제공됩니다.",
@@ -647,60 +814,86 @@
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/%EA%B0%84%EC%9E%A5%ED%95%9C%EB%A7%88%EB%A6%AC_list.png",
       "price": 19000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌오리지날, 교촌윙, 교촌스틱, 교촌콤보, 교촌순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "간장한마리",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "마늘과 간장 소스의 풍부한 맛에 가장 인기있는 부위인 날개와 다리를 함께 즐길 수 있는 메뉴 날개(윙+봉)+다리, 조리 전 중량 920g ※ 원육 수급이 원활하지 않아 한시적으로 콤보 스틱(다리) 개수가 기존 4개에서 3개로 변경되었으며, 윙/봉(날개)를 추가 보완하여 조리 전 총중량은 기존과 동일하게 제공됩니다.",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/%EB%B8%8C%EB%9E%9C%EB%93%9C_list_15-10-231103.png",
       "price": 22000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌오리지날, 교촌윙, 교촌스틱, 교촌콤보, 교촌순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "간장콤보",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "마늘과 간장 소스의 풍부한 맛과 다리부위의 담백한 맛이 어우러진 치킨[다리, 조리 전 중량 920g]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/%EA%B5%90%EC%B4%8C%EC%8A%A4%ED%8B%B1_list.png",
       "price": 22000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌오리지날, 교촌윙, 교촌스틱, 교촌콤보, 교촌순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "간장스틱",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "마늘과 간장 소스의 풍부한 맛을 담은 순살치킨 [정육, 조리 전 중량 700g]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list-%EA%B0%84%EC%9E%A5%EC%88%9C%EC%82%B4.png",
       "price": 22000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌오리지날, 교촌윙, 교촌스틱, 교촌콤보, 교촌순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "간장순살",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "마늘 간장 맛과 매콤한 맛이 어우러진 한 마리 치킨 [10호 닭 (951~1,050g)]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/%EB%B0%98%EB%B0%98%ED%95%9C%EB%A7%88%EB%A6%AC_list(3).png",
       "price": 20000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat",
+        "peach"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌오리지날, 교촌윙, 교촌스틱, 교촌콤보, 교촌순살, 교촌레드오리지날, 교촌레드윙, 교촌레드스틱, 교촌레드콤보, 교촌레드순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "반반한마리[간장+레드]",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "매콤얼얼한 마라레드와 달콤알싸한 허니갈릭을 함께 맛볼 수 있는 한 마리 치킨 [10호 닭 (951~1,050g)]",
@@ -719,96 +912,150 @@
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list_hnh_whole_red_hg.png",
       "price": 22000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat",
+        "peach"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌레드오리지날, 교촌레드윙, 교촌레드스틱, 교촌레드콤보, 교촌레드순살), which all share these allergens. Kyochon publishes nothing for the 허니갈릭 half. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "반반한마리[레드+허니갈릭]",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": [
+        "허니갈릭"
+      ]
     },
     {
       "description": "간장치킨과 달콤알싸한 허니갈릭을 함께 맛볼 수 있는 한 마리 치킨 [10호 닭 (951~1,050g)]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list_hnh_whole_soy_hg.png",
       "price": 22000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌오리지날, 교촌윙, 교촌스틱, 교촌콤보, 교촌순살), which all share these allergens. Kyochon publishes nothing for the 허니갈릭 half. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "반반한마리[간장+허니갈릭]",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": [
+        "허니갈릭"
+      ]
     },
     {
       "description": "간장치킨과 매콤얼얼한 마라레드를 함께 맛볼 수 있는 한 마리 치킨 [10호 닭 (951~1,050g)]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list_soy_mala.png",
       "price": 22000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌오리지날, 교촌윙, 교촌스틱, 교촌콤보, 교촌순살), which all share these allergens. Kyochon publishes nothing for the 마라레드 half. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "반반한마리[간장+마라레드]",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": [
+        "마라레드"
+      ]
     },
     {
       "description": "매콤한 레드와 얼얼한 마라레드를 함께 맛볼 수 있는 한 마리 치킨 [10호 닭 (951~1,050g)]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list_red_mala(1).png",
       "price": 22000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat",
+        "peach"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌레드오리지날, 교촌레드윙, 교촌레드스틱, 교촌레드콤보, 교촌레드순살), which all share these allergens. Kyochon publishes nothing for the 마라레드 half. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "반반한마리[레드+마라레드]",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": [
+        "마라레드"
+      ]
     },
     {
       "description": "마늘 간장 맛과 매콤한 맛이 밴 날개와 다리의 행복한 만남 날개(윙+봉)+다리, 조리 전 중량 920g ※ 원육 수급이 원활하지 않아 한시적으로 콤보 스틱(다리) 개수가 기존 4개에서 3개로 변경되었으며, 윙/봉(날개)를 추가 보완하여 조리 전 총중량은 기존과 동일하게 제공됩니다.",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/%EB%B8%8C%EB%9E%9C%EB%93%9C_list_15-10-231107.png",
       "price": 23000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat",
+        "peach"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌오리지날, 교촌윙, 교촌스틱, 교촌콤보, 교촌순살, 교촌레드오리지날, 교촌레드윙, 교촌레드스틱, 교촌레드콤보, 교촌레드순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "반반콤보[간장+레드]",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "마늘 간장 맛과 매콤함 맛에 담백한 다리의 맛이 어우러진 치킨 [다리, 조리 전 중량 920g]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/%EB%B0%98%EB%B0%98%EC%8A%A4%ED%8B%B1_list.png",
       "price": 23000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat",
+        "peach"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌오리지날, 교촌윙, 교촌스틱, 교촌콤보, 교촌순살, 교촌레드오리지날, 교촌레드윙, 교촌레드스틱, 교촌레드콤보, 교촌레드순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "반반스틱[간장+레드]",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "간장치킨과 매콤한 레드를 함께 즐길 수 있는 순살치킨 [정육, 조리 전 중량 700g]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list-%EB%B0%98%EB%B0%98%EC%88%9C%EC%82%B4_(%EA%B0%84%EC%9E%A5+%EB%A0%88%EB%93%9C).png",
       "price": 23000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat",
+        "peach"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌오리지날, 교촌윙, 교촌스틱, 교촌콤보, 교촌순살, 교촌레드오리지날, 교촌레드윙, 교촌레드스틱, 교촌레드콤보, 교촌레드순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "반반순살[간장+레드]",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "매콤한 레드와 달콤한 허니를 함께 즐길 수 있는 순살치킨 [정육+안심, 조리 전 중량 600g]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list-%EB%B0%98%EB%B0%98%EC%88%9C%EC%82%B4(%EB%A0%88%EB%93%9C+%ED%97%88%EB%8B%88).png",
       "price": 23000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat",
+        "peach"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌레드오리지날, 교촌레드윙, 교촌레드스틱, 교촌레드콤보, 교촌레드순살, 교촌허니오리지날, 교촌허니스틱, 교촌허니콤보, 교촌허니순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "반반순살[레드+허니]",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "꿀의 달콤함과 마늘의 알싸함이 조화로운 한 마리 치킨[10호 닭 (951~1,050g)]",
@@ -887,36 +1134,52 @@
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list-%EA%B0%84%EC%9E%A5%EC%8B%B1%EA%B8%80%EC%9C%99.png",
       "price": 7900,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌오리지날, 교촌윙, 교촌스틱, 교촌콤보, 교촌순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "간장싱글윙",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "국내산 청양 홍고추의 매콤함을 즐길 수 있는 겉바속촉 윙 메뉴/ 1PACK[윙+봉 6조각] / [1팩 주문 시 치킨무 별도 구매/2팩 이상 주문 시 치킨무 제공]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list-%EB%A0%88%EB%93%9C%EC%8B%B1%EA%B8%80%EC%9C%99.png",
       "price": 7900,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat",
+        "peach"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌레드오리지날, 교촌레드윙, 교촌레드스틱, 교촌레드콤보, 교촌레드순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "레드싱글윙",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "달콤한 허니 소스가 일품인 겉바속촉 윙 메뉴/ 1PACK[윙+봉 6조각] / [1팩 주문 시 치킨무 별도 구매/2팩 이상 주문 시 치킨무 제공]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list-%ED%97%88%EB%8B%88%EC%8B%B1%EA%B8%80%EC%9C%99(3).png",
       "price": 7900,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌허니오리지날, 교촌허니스틱, 교촌허니콤보, 교촌허니순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "허니싱글윙",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "교촌의 비법이 담긴 특제 튀김옷으로 바삭함을 살린 윙 메뉴/ 1PACK[윙+봉 6조각] / [1팩 주문 시 치킨무 별도 구매/2팩 이상 주문 시 치킨무 제공]",
@@ -980,24 +1243,34 @@
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/38393_%EA%B5%90%EC%B4%8C%EC%88%9C%EC%82%B4s_list.png",
       "price": 12000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌오리지날, 교촌윙, 교촌스틱, 교촌콤보, 교촌순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "간장순살[S]",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "[반마리] 마늘과 간장소스의 풍부한 맛에 가장 인기있는 부위인 날개와 다리를 함께 즐길 수 있는 메뉴 [다리+윙+봉, 조리 전 중량 460g]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/30148_%EA%B5%90%EC%B4%8C%EC%BD%A4%EB%B3%B4s_list.png",
       "price": 12000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌오리지날, 교촌윙, 교촌스틱, 교촌콤보, 교촌순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "간장콤보[S]",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "[반마리] 국내산 청양 홍고추의 매콤한 맛에 날개와 다리를 함께 즐길 수 있는 메뉴 [날개(윙+봉)+다리, 조리 전 중량 460g]",
@@ -1038,12 +1311,17 @@
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/30084_%EA%B5%90%EC%B4%8C%EC%8A%A4%ED%8B%B1s_list.png",
       "price": 12000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "chicken",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon lists this sauce under its older dish names (교촌오리지날, 교촌윙, 교촌스틱, 교촌콤보, 교촌순살), which all share these allergens. Kyochon's table leaves out allergens from shared kitchen equipment.",
       "name": "간장스틱[S]",
-      "category": "치킨"
+      "category": "치킨",
+      "allergen_gaps": []
     },
     {
       "description": "닭고기소시지를 멥쌀 반죽으로 감싸, 겉은 쫀득하고 소시지는 뽀득 터지는 식감[하바네로마요소스 제공]",
@@ -1100,7 +1378,7 @@
       "category": "사이드"
     },
     {
-      "description": "얇게 편 닭가슴살에 쌀알갱이를 입힌 누룽지 튀김과, 허니 시즈닝의 콜라보[가슴살, 조리 전 중량 170g]",
+      "description": "얇게 편 닭가슴살에 쌀알갱이를 입힌 누룽지 튀김과, 허니 시즈닝의 콜라보[가슴살, 조리 전 중량 150g]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/%EB%B0%94%EC%8A%A4%EC%BC%93%ED%97%88%EB%8B%88%EC%B9%98%EB%A3%BD%EC%A7%80_list-.png",
       "price": 5000,
       "ingredients": [],
@@ -1112,7 +1390,7 @@
       "category": "사이드"
     },
     {
-      "description": "얇게 편 닭가슴살에 쌀알갱이를 입힌 누룽지 튀김과, 레드 시즈닝의 콜라보[가슴살, 조리 전 중량 170g]",
+      "description": "얇게 편 닭가슴살에 쌀알갱이를 입힌 누룽지 튀김과, 레드 시즈닝의 콜라보[가슴살, 조리 전 중량 150g]",
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/%EB%B0%94%EC%8A%A4%EC%BC%93%EB%A0%88%EB%93%9C%EC%B9%98%EB%A3%BD%EC%A7%80_list-.png",
       "price": 5000,
       "ingredients": [],
@@ -1121,30 +1399,6 @@
       "allergen_source": null,
       "allergen_note": null,
       "name": "레드치룽지",
-      "category": "사이드"
-    },
-    {
-      "description": "웨지 모양 컷팅으로 겉은 바삭하고 속은 고구마 본연의 촉촉한 식감, 시나몬슈가를 더해 완성한 달콤한 풍미의 고구마 튀김[200g, 시나몬슈가 제공]",
-      "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Seasoned-Wedge-Potatoes.png",
-      "price": 4500,
-      "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
-      "name": "웨지고구마",
-      "category": "사이드"
-    },
-    {
-      "description": "바삭하게 튀겨낸 담백한 웨지감자와 달콤한 웨지고구마를 함께 즐길 수 있는 메뉴[400g, 허니케찹소스 및 시나몬슈가 제공]",
-      "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/list_Half-&-Half-Wedges.png",
-      "price": 8000,
-      "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
-      "name": "웨지반반",
       "category": "사이드"
     },
     {
@@ -1303,10 +1557,14 @@
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/%EB%A6%AC%EC%8A%A4%ED%8A%B8_%ED%90%81%EB%93%80.png",
       "price": 6000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "milk",
+        "buckwheat",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon's table names older products and leaves out allergens from shared kitchen equipment.",
       "name": "퐁듀치즈볼(6ea)",
       "category": "사이드"
     },
@@ -1315,10 +1573,14 @@
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/KakaoTalk_20240307_101124261_01.png",
       "price": 3500,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "milk",
+        "buckwheat",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon's table names older products and leaves out allergens from shared kitchen equipment.",
       "name": "퐁듀치즈볼(3ea)",
       "category": "사이드"
     },
@@ -1327,10 +1589,16 @@
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/%EB%A6%AC%EC%8A%A4%ED%8A%B8_%EA%B3%A0%EB%A5%B4%EA%B3%A4.png",
       "price": 6000,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "egg",
+        "milk",
+        "buckwheat",
+        "wheat",
+        "beef"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon's table names older products and leaves out allergens from shared kitchen equipment.",
       "name": "고르곤치즈볼(6ea)",
       "category": "사이드"
     },
@@ -1339,10 +1607,16 @@
       "photo": "https://www.kyochon.com/uploadFiles/TB_ITEM/KakaoTalk_20240307_101124261(1).png",
       "price": 3500,
       "ingredients": [],
-      "contains": null,
-      "may_contain": null,
-      "allergen_source": null,
-      "allergen_note": null,
+      "contains": [
+        "egg",
+        "milk",
+        "buckwheat",
+        "wheat",
+        "beef"
+      ],
+      "may_contain": [],
+      "allergen_source": "Kyochon allergen table (kyochon.com)",
+      "allergen_note": "Kyochon's table names older products and leaves out allergens from shared kitchen equipment.",
       "name": "고르곤치즈볼(3ea)",
       "category": "사이드"
     },
