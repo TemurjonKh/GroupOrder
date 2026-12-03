@@ -57,7 +57,10 @@ export async function signUp(_: ActionState, form: FormData): Promise<ActionStat
   if (error) {
     if (error.code === "weak_password") return { error: t("Please use a longer password (at least 6 characters).", "비밀번호를 더 길게 해 주세요 (6자 이상).") };
     if (error.code === "user_already_exists") return { error: t("That email already has an account. Please log in.", "이미 가입된 이메일입니다. 로그인해 주세요.") };
-    if (error.code === "validation_failed" || error.code === "email_address_invalid") return { error: t("Please check your email address.", "이메일 주소를 확인해 주세요.") };
+    if (error.code === "validation_failed" || error.code === "email_address_invalid") {
+      console.error("sign-up rejected", error.code, error.message);
+      return { error: t(`Please check your email address. (${error.message})`, `이메일 주소를 확인해 주세요. (${error.message})`) };
+    }
     // Shows up in the hosting logs (Vercel > Logs), with Supabase's own reason.
     console.error("sign-up failed", error.code, error.status, error.message);
     if (error.code === "over_email_send_rate_limit") {
@@ -65,6 +68,10 @@ export async function signUp(_: ActionState, form: FormData): Promise<ActionStat
     }
     if (error.code === "email_address_not_authorized") {
       return { error: t("Supabase's built-in email only sends to its project team. Turn off \"Confirm email\" in Supabase, or set up your own SMTP.", "Supabase 기본 메일은 프로젝트 팀에게만 발송됩니다. Supabase에서 \"Confirm email\"을 끄거나 SMTP를 설정하세요.") };
+    }
+    // Supabase could not send the confirmation email (e.g. the address does not exist); its message is often empty or "<none>".
+    if (/sending|smtp|email/i.test(error.message) || !error.message || error.message === "<none>") {
+      return { error: t("Could not send the confirmation email. To sign up with any address, turn off \"Confirm email\" in Supabase (Authentication > Sign In / Providers > Email).", "인증 메일을 보내지 못했습니다. 아무 주소로나 가입하려면 Supabase에서 \"Confirm email\"을 끄세요 (Authentication > Sign In / Providers > Email).") };
     }
     if (error.code === "signup_disabled") return { error: t("Sign-up is turned off in Supabase (Authentication > Sign In / Providers).", "Supabase에서 가입이 꺼져 있습니다 (Authentication > Sign In / Providers).") };
     if (error.code === "unexpected_failure" || /database error/i.test(error.message)) {

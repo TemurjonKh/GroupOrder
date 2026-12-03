@@ -26,7 +26,9 @@ export const getPicks = cache(async (roundIds: string[]) => {
 /** Everything the group pages share. Null when the visitor is not a member (row-level security hides the group). */
 export const getGroupContext = cache(async (code: string) => {
   const { supabase, user } = await getUser();
-  const { data: group } = await supabase.from("groups").select("*").eq("invite_code", code).maybeSingle<Group>();
+  const { data: group, error } = await supabase.from("groups").select("*").eq("invite_code", code).maybeSingle<Group>();
+  // A failed read is not "not a member": showing the Join page then loops, so surface the cause.
+  if (error) throw new Error(`Could not read the group: ${error.message} (${error.code})`);
   if (!group) return null;
 
   const { data: rows } = await supabase
