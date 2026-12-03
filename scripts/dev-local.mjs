@@ -7,7 +7,8 @@ const nextCommand = process.env.LOCAL_NEXT_COMMAND ?? "dev"; // "start" serves a
 const backend = await startLocalBackend(Number(process.env.LOCAL_BACKEND_PORT ?? 54321));
 
 // npm run share sets LOCAL_HOST=0.0.0.0 so phones on the same Wi-Fi can reach it.
-const app = spawn("node_modules/.bin/next", [nextCommand, "-p", appPort, "-H", process.env.LOCAL_HOST ?? "localhost"], {
+// Next's own entry run by this Node, rather than node_modules/.bin/next, which Windows cannot spawn.
+const app = spawn(process.execPath, ["node_modules/next/dist/bin/next", nextCommand, "-p", appPort, "-H", process.env.LOCAL_HOST ?? "localhost"], {
   stdio: "inherit",
   env: {
     ...process.env,

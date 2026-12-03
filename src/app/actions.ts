@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { LANG_COOKIE, type Lang } from "@/lib/names";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { friendlyError } from "@/lib/round";
+import { friendlyError, fromSeoulInput } from "@/lib/round";
 import { getLang, getT } from "@/lib/i18n";
 import { inviteCodeFrom, safeNext } from "@/lib/url";
 
@@ -193,6 +193,33 @@ export async function updateGroup(_: ActionState, form: FormData): Promise<Actio
   return { ok: t("Saved.", "저장했습니다.") };
 }
 
+/** Lunch days and closing time, set once; with "automatic" on, every round gets its deadline by itself. */
+export async function saveSchedule(_: ActionState, form: FormData): Promise<ActionState> {
+  const { t } = await getT();
+  const days = form.getAll("days").map(Number).filter((d) => Number.isInteger(d) && d >= 1 && d <= 7);
+  const time = text(form, "closes");
+  if (!/^\d{2}:\d{2}$/.test(time)) return { error: t("Please enter a closing time.", "마감 시간을 입력해 주세요.") };
+  const chat = text(form, "chat");
+  if (chat && !/^https:\/\/\S+$/.test(chat)) return { error: t("The chat link must start with https://", "채팅 링크는 https://로 시작해야 합니다.") };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("set_group_schedule", {
+    p_group: text(form, "group"), p_days: days, p_deadline: time, p_auto: form.get("auto") === "on",
+  });
+  if (error) return { error: friendlyError(error.message, await getLang()) };
+  const { error: other } = await supabase.from("groups")
+    .update({ chat_link: chat || null, payment_note: text(form, "payment").slice(0, 200) || null })
+    .eq("id", text(form, "group"));
+  if (other) return { error: t(`Could not save: ${other.message}`, `저장하지 못했습니다: ${other.message}`) };
+  revalidatePath(groupPath(form), "layout");
+  return { ok: t("Saved. New rounds follow this schedule.", "저장했습니다. 새 라운드는 이 일정을 따릅니다.") };
+}
+
+export async function setDepartment(_: ActionState, form: FormData) {
+  return call(form, "set_member_department", {
+    p_group: text(form, "group"), p_user: text(form, "user"), p_department: text(form, "department").slice(0, 40),
+  });
+}
+
 export async function setMemberRole(_: ActionState, form: FormData) {
   return call(form, "set_member_role", {
     p_group: text(form, "group"), p_user: text(form, "user"), p_role: text(form, "role"),
@@ -237,18 +264,82 @@ export async function remindNoAnswer(_: ActionState, form: FormData): Promise<Ac
   return { ok: data === 1 ? t("Reminded 1 person.", "1명에게 알렸습니다.") : t(`Reminded ${data} people.`, `${data}명에게 알렸습니다.`) };
 }
 
+/** Title, deadline (entered in Seoul time) and delivery, pickup or eat-together. */
+export async function saveRoundSettings(_: ActionState, form: FormData): Promise<ActionState> {
+  const { t } = await getT();
+  const raw = text(form, "deadline");
+  const deadline = raw ? fromSeoulInput(raw) : null;
+  if (raw && !deadline) return { error: t("Please enter a valid date and time.", "올바른 날짜와 시간을 입력해 주세요.") };
+  const result = await call(form, "set_round_settings", {
+    p_round: text(form, "round"), p_title: text(form, "title").slice(0, 80), p_deadline: deadline, p_mode: text(form, "mode"),
+  });
+  return result ?? { ok: t("Saved.", "저장했습니다.") };
+}
+
+export async function reopenFor(_: ActionState, form: FormData) {
+  return call(form, "reopen_for", { p_round: text(form, "round"), p_user: text(form, "user") });
+}
+
+/** A store's delivery fee and minimum order, as the leader sees them in the delivery app. Empty means unknown. */
+export async function saveFees(_: ActionState, form: FormData): Promise<ActionState> {
+  const { t } = await getT();
+  const won = (key: string) => {
+    const value = text(form, key).replace(/[,\s원₩]/g, "");
+    return value === "" ? null : Number(value);
+  };
+  const fee = won("fee");
+  const min = won("min");
+  if ([fee, min].some((n) => n !== null && (!Number.isInteger(n) || n < 0 || n > 1_000_000))) {
+    return { error: t("Please enter amounts in won, like 3000.", "금액을 원 단위로 입력해 주세요. 예: 3000") };
+  }
+  return call(form, "set_restaurant_fees", { p_group: text(form, "group"), p_restaurant: text(form, "restaurant"), p_fee: fee, p_min: min });
+}
+
+export async function setPaid(_: ActionState, form: FormData) {
+  return call(form, "set_paid", { p_round: text(form, "round"), p_user: text(form, "user"), p_paid: form.get("paid") === "1" });
+}
+
+// ------------------------------------------------------------------ catering
+
+export async function saveCateringRequest(_: ActionState, form: FormData): Promise<ActionState> {
+  const { t } = await getT();
+  const headcount = Number(text(form, "headcount"));
+  const budget = text(form, "budget") ? Number(text(form, "budget").replace(/[,\s원₩]/g, "")) : null;
+  if (!Number.isInteger(headcount) || headcount < 1 || headcount > 5000) return { error: t("Please enter how many people, from 1 to 5000.", "인원을 1~5000명 사이로 입력해 주세요.") };
+  if (budget !== null && (!Number.isInteger(budget) || budget < 0)) return { error: t("Please enter the budget in won, like 9000.", "예산을 원 단위로 입력해 주세요. 예: 9000") };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("save_catering_request", {
+    p_group: text(form, "group"), p_supplier: text(form, "supplier").slice(0, 80), p_date: text(form, "date"), p_time: text(form, "time"),
+    p_headcount: headcount, p_budget: budget, p_address: text(form, "address").slice(0, 200), p_note: text(form, "note").slice(0, 500),
+  });
+  if (error) return { error: friendlyError(error.message, await getLang()) };
+  revalidatePath("/catering");
+  return { ok: t("Saved. Copy the message below and send it to the supplier.", "저장했습니다. 아래 메시지를 복사해 업체에 보내세요.") };
+}
+
+export async function setCateringStatus(_: ActionState, form: FormData): Promise<ActionState> {
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("set_catering_status", { p_request: text(form, "request"), p_status: text(form, "status") });
+  if (error) return { error: friendlyError(error.message, await getLang()) };
+  revalidatePath("/catering");
+  return null;
+}
+
 // ------------------------------------------------------------------ picks (member)
 
 function pickArgs(form: FormData) {
+  // A choice with several ticks (a coffee's extras) arrives as several values under one name.
+  const options: Record<string, string> = {};
+  for (const [key, value] of form.entries()) {
+    if (!key.startsWith("option:") || !String(value)) continue;
+    const name = key.slice("option:".length);
+    options[name] = options[name] ? `${options[name]} + ${value}` : String(value);
+  }
   return {
     p_round: text(form, "round"),
     p_menu_item: text(form, "item"),
     p_qty: Math.min(20, Math.max(1, Number(form.get("qty")) || 1)),
-    p_options: Object.fromEntries(
-      [...form.entries()]
-        .filter(([key]) => key.startsWith("option:"))
-        .map(([key, value]) => [key.slice("option:".length), String(value)]),
-    ),
+    p_options: options,
     p_note: text(form, "note").slice(0, 200),
   };
 }

@@ -19,8 +19,8 @@ const sum = (picks: OrderPick[]) => ({
 });
 
 /** Each dish gets its own photo and price; people without a pick get a coloured badge, so gaps stand out. */
-export async function MembersPanel({ answers, suggested = [], children }: {
-  answers: Answer[]; suggested?: SuggestedRestaurant[]; children?: React.ReactNode;
+export async function MembersPanel({ answers, suggested = [], paid, children }: {
+  answers: Answer[]; suggested?: SuggestedRestaurant[]; paid?: Set<string>; children?: React.ReactNode;
 }) {
   const { lang, t } = await getT();
   const allPicks = answers.flatMap((a) => (a.kind === "picked" ? a.picks : []));
@@ -41,6 +41,13 @@ export async function MembersPanel({ answers, suggested = [], children }: {
                   {answer.member.name}
                   {answer.member.role === "leader" && <span className="font-normal text-muted"> ({t("leader", "리더")})</span>}
                 </p>
+                {answer.member.department && <span className="block text-xs text-muted">{answer.member.department}</span>}
+                {answer.kind === "joining" && (
+                  <Badge className="bg-ok-soft text-on-ok-soft"><span aria-hidden>🙋</span>{t("Coming to eat", "같이 먹어요")}</Badge>
+                )}
+                {paid?.has(answer.member.user_id) && (
+                  <Badge className="bg-ok-soft text-on-ok-soft"><span aria-hidden>✅</span>{t("Paid", "송금 완료")}</Badge>
+                )}
                 {answer.kind === "skipped" && (
                   <Badge className="bg-danger-soft text-on-danger-soft"><Prohibit aria-hidden size={16} weight="bold" />{t("Not joining today", "오늘은 불참")}</Badge>
                 )}

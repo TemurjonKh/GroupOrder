@@ -244,12 +244,17 @@ describe("picks", () => {
     expect(await as<{ type: string }>(MINJI, "select type from notifications where type = 'ordered'")).toEqual([{ type: "ordered" }]);
   });
 
-  it("blocks outsiders, and a passed deadline does not close picks", async () => {
+  it("blocks outsiders, and locks picks at the deadline unless the leader reopens for that person", async () => {
     const round = await startRound();
     await expect(pick(OUTSIDER, round)).rejects.toThrow("not_a_member");
     await db.query("update order_rounds set deadline = now() - interval '1 minute' where id = $1", [round]);
+    await expect(pick(MINJI, round)).rejects.toThrow("deadline_passed");
+    await expect(as(MINJI, "select reopen_for($1, $2)", [round, MINJI])).rejects.toThrow("leader_only");
+    await as(LEADER, "select reopen_for($1, $2)", [round, MINJI]);
     await pick(MINJI, round);
     expect(await pickStatus(MINJI, round)).toBe("draft");
+    await expect(pick(DANA, round)).rejects.toThrow("deadline_passed");
+    expect(await as(MINJI, "select type from notifications")).toEqual([{ type: "reopened" }]);
   });
 
   it("accepts dishes whose brand publishes no price", async () => {
@@ -362,9 +367,13 @@ describe("reminders", () => {
     expect(await typesFor(DANA)).toEqual(["reminder_30"]);
     expect(await typesFor(MINJI)).toEqual([]);
     expect(await typesFor(LEADER)).toEqual([]);
-    await db.query("update order_rounds set deadline = now() + interval '5 minutes' where id = $1", [round]);
+    await db.query("update order_rounds set deadline = now() + interval '10 minutes' where id = $1", [round]);
     await queue();
-    expect(await typesFor(DANA)).toEqual(["reminder_30", "reminder_10"]);
+    expect(await typesFor(DANA)).toEqual(["reminder_30"]);
+    await db.query("update order_rounds set deadline = now() + interval '4 minutes' where id = $1", [round]);
+    await queue();
+    await queue();
+    expect(await typesFor(DANA)).toEqual(["reminder_30", "reminder_5"]);
   });
 
   it("stays quiet far from the deadline and after it", async () => {
@@ -389,6 +398,82 @@ describe("reminders", () => {
     const { rows } = await db.query("select * from notifications where read_at is not null");
     expect(rows).toEqual([]);
     await expect(as(DANA, "update notifications set user_id = $1", [MINJI])).rejects.toThrow("permission denied");
+  });
+});
+
+describe("business plan features", () => {
+  it("lets only the leader set a round's title, deadline and mode", async () => {
+    const round = await startRound();
+    const args = [round, "Friday lunch", hoursFromNow(1), "dine-in"];
+    await expect(as(MINJI, "select set_round_settings($1, $2, $3, $4)", args)).rejects.toThrow("leader_only");
+    await expect(as(LEADER, "select set_round_settings($1, $2, $3, $4)", [round, "x", hoursFromNow(-1), "delivery"])).rejects.toThrow("deadline_in_past");
+    await as(LEADER, "select set_round_settings($1, $2, $3, $4)", args);
+    const [row] = await as<{ title: string; mode: string }>(MINJI, "select title, mode from order_rounds where id = $1", [round]);
+    expect(row).toEqual({ title: "Friday lunch", mode: "dine-in" });
+  });
+
+  it("counts people coming to eat together, without a dish", async () => {
+    const round = await startRound();
+    await as(MINJI, "select set_my_answer($1, 'joining')", [round]);
+    expect(await pickStatus(MINJI, round)).toBe("joining");
+    const noAnswer = await db.query<{ user_id: string }>("select user_id from no_answer_members($1) order by user_id", [round]);
+    expect(noAnswer.rows.map((r) => r.user_id)).toEqual([LEADER, DANA]);
+    await pick(MINJI, round); // picking a dish replaces "coming"
+    expect(await pickStatus(MINJI, round)).toBe("draft");
+  });
+
+  it("keeps fees and minimums per group, set by leaders only", async () => {
+    await expect(as(MINJI, "select set_restaurant_fees($1, $2, 3000, 15000)", [groupId, dish.restaurant_id])).rejects.toThrow("leader_only");
+    await as(LEADER, "select set_restaurant_fees($1, $2, 3000, 15000)", [groupId, dish.restaurant_id]);
+    expect(await as(MINJI, "select delivery_fee, min_order from group_restaurant_fees")).toEqual([{ delivery_fee: 3000, min_order: 15000 }]);
+    expect(await as(OUTSIDER, "select * from group_restaurant_fees")).toEqual([]);
+    await as(LEADER, "select set_restaurant_fees($1, $2, null, null)", [groupId, dish.restaurant_id]);
+    expect(await as(MINJI, "select * from group_restaurant_fees")).toEqual([]);
+  });
+
+  it("lets people mark themselves paid, and only a leader mark someone else", async () => {
+    const round = await startRound();
+    await as(MINJI, "select set_paid($1, $2, true)", [round, MINJI]);
+    await expect(as(MINJI, "select set_paid($1, $2, true)", [round, DANA])).rejects.toThrow("leader_only");
+    await as(LEADER, "select set_paid($1, $2, true)", [round, DANA]);
+    await expect(as(OUTSIDER, "select set_paid($1, $2, true)", [round, OUTSIDER])).rejects.toThrow("not_a_member");
+    expect((await as<{ user_id: string }>(DANA, "select user_id from payments order by user_id")).map((r) => r.user_id)).toEqual([MINJI, DANA]);
+    await expect(as(MINJI, "insert into payments (round_id, user_id) values ($1, $2)", [round, DANA])).rejects.toThrow("permission denied");
+  });
+
+  it("sets each new round's deadline from the lunch schedule", async () => {
+    await expect(as(MINJI, "select set_group_schedule($1, '{1,2,3,4,5,6,7}', '23:59', true)", [groupId])).rejects.toThrow("leader_only");
+    await as(LEADER, "select set_group_schedule($1, '{1,2,3,4,5,6,7}', '23:59', true)", [groupId]);
+    const [row] = await as<{ deadline: string | null }>(MINJI, "select deadline from order_rounds where status = 'open'");
+    expect(row.deadline).not.toBeNull();
+    expect(new Date(row.deadline!).getTime()).toBeGreaterThan(Date.now());
+  });
+
+  it("lets a person label their own department, and a leader anyone's", async () => {
+    await as(MINJI, "select set_member_department($1, $2, ' Design ')", [groupId, MINJI]);
+    await expect(as(MINJI, "select set_member_department($1, $2, 'x')", [groupId, DANA])).rejects.toThrow("leader_only");
+    await as(LEADER, "select set_member_department($1, $2, 'Sales')", [groupId, DANA]);
+    const rows = await as<{ department: string }>(LEADER, "select department from group_members where department is not null order by department");
+    expect(rows.map((r) => r.department)).toEqual(["Design", "Sales"]);
+  });
+
+  it("keeps catering requests to the group, written by leaders", async () => {
+    const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
+    const args = [groupId, "Bon Dosirak", tomorrow, "12:00", 30, 10000, "Inha Univ. Hi-Tech 101", null];
+    await expect(as(MINJI, "select save_catering_request($1, $2, $3, $4, $5, $6, $7, $8)", args)).rejects.toThrow("leader_only");
+    const [{ id }] = await as<{ id: string }>(LEADER, "select save_catering_request($1, $2, $3, $4, $5, $6, $7, $8) as id", args);
+    await as(LEADER, "select set_catering_status($1, 'requested')", [id]);
+    expect(await as(MINJI, "select supplier, status, headcount from catering_requests")).toEqual([{ supplier: "Bon Dosirak", status: "requested", headcount: 30 }]);
+    expect(await as(OUTSIDER, "select * from catering_requests")).toEqual([]);
+  });
+
+  it("tells the Hub the round's state by invite code, with counts but no names", async () => {
+    const round = await startRound(hoursFromNow(1));
+    await pick(MINJI, round);
+    await as(DANA, "select set_my_answer($1, 'skipped')", [round]);
+    const [status] = await as<Record<string, unknown>>(null, "select * from hub_status($1)", [code]);
+    expect(status).toMatchObject({ group_name: "Team", round_status: "open", answered: 1, not_joining: 1, no_answer: 1, members: 3 });
+    expect(await as(null, "select * from hub_status('nope')")).toEqual([]);
   });
 });
 

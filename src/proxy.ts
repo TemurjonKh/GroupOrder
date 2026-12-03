@@ -34,7 +34,8 @@ export async function proxy(request: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser();
   const { pathname, search } = request.nextUrl;
 
-  if (!user && !PUBLIC_PATHS.includes(pathname)) {
+  // The Hub has no login: the invite code in its address is its permission (see hub_status).
+  if (!user && !PUBLIC_PATHS.includes(pathname) && !pathname.startsWith("/api/hub/")) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     url.search = `?next=${encodeURIComponent(pathname + search)}`;

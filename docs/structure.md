@@ -19,7 +19,30 @@ differs, and what remains.
 | - | Food map and meal search | `/map` |
 | - | A place and its menu | `/places/<id>` |
 | - | My food needs (allergies and diets) | `/account/food`, also shown after signing up |
-| - | Stable link for QR and the future Hub | `/g/<code>/now` |
+| - | Stable link for QR and the Hub | `/g/<code>/now` |
+| - | Hub status (no login; counts only) | `/api/hub/<code>` |
+| - | Dosirak catering: suppliers and booking plans | `/catering` |
+
+## Business plan features (Dec 2026)
+
+| Plan item | Where |
+|-----------|-------|
+| Order deadline, locked picks, reopen for one person | `set_round_settings`, `answerable_round`, `reopen_for`; Finalize page |
+| Reminders 30 and 5 minutes before close | `queue_reminders`, run every minute by `pg_cron` |
+| Non-responders and a nudge | Members panel and Finalize page (`remind_no_answer`) |
+| Lunch schedule set once (days, closing time, chat link) | `set_group_schedule`, `next_deadline`; Settings page |
+| Per-restaurant order to copy, delivery fee split, store minimum warning | `group_restaurant_fees`, `buildShares`, `minimumShortfall` |
+| Who has paid (a record only, no money moves) | `payments`, `set_paid`; "Who owes what" card |
+| Spreadsheet export and KakaoTalk text | `roundCsv`, `sharesText` |
+| Café size, hot or iced, extras; pickup mode | `PickForm`; round mode |
+| Eat-together headcount | round mode `dine-in`, answer status `joining` |
+| Co-organizers and departments | leaders, `group_members.department` |
+| Dosirak catering discovery and advance booking | `/catering`, `catering_requests` |
+| Hub status | `hub_status`, `/api/hub/<code>` |
+| Pilot metrics | `pilotMetrics`; History page |
+
+Not built: sold-out handling (the leader cannot know what a store has run out of), payments
+themselves, Web Push.
 
 ## Where things live
 
@@ -56,7 +79,7 @@ which groupmates can read. Only the person can read theirs, not even their group
 | Document | Code | Why |
 |----------|------|-----|
 | `users` table | `profiles` table | Supabase Auth already owns `auth.users`, including the password hash |
-| Five round states with a deadline | For now only `open`, `finalized`, `ordered`, with no deadline: every group always has one open round, and the next opens when the leader marks one ordered | Requested for now. Open and close times come back later; `deadline` and the reminder job are kept for that |
+| Five round states with a deadline | Stored `open`, `finalized`, `ordered`; "closing soon" and "closed" come from the deadline. Every group always has one open round, and the next opens when the leader marks one ordered | The deadline is optional, set per round or by the group's lunch schedule |
 | Leader starts each round | Rounds open by themselves | Follows from picks always being open |
 | Nearby restaurants by distance | Chains have no location and always show; distance only applies to local restaurants | One chain has many branches |
 | Menu prices required | `price` may be null, shown as "Price not listed" and never counted as zero | Subway publishes no prices |

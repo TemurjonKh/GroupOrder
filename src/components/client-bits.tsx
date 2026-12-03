@@ -56,6 +56,11 @@ export function LiveRefresh({ groupId, roundId }: { groupId: string; roundId?: s
             { event: "*", schema: "public", table: "restaurant_suggestions", filter: `round_id=eq.${roundId}` },
             refresh,
           );
+          channel.on(
+            "postgres_changes",
+            { event: "*", schema: "public", table: "payments", filter: `round_id=eq.${roundId}` },
+            refresh,
+          );
         }
         channel.subscribe();
         stopChannel = () => { supabase.removeChannel(channel); };
@@ -87,6 +92,75 @@ export function CopyButton({ text, label }: { text: string; label?: string }) {
       }}
     >
       <span aria-live="polite">{copied ? t("Copied", "복사됨") : label ?? t("Copy summary", "요약 복사")}</span>
+    </Button>
+  );
+}
+
+/** Time left until the deadline, updated every few seconds; reloads the page when it passes so picks lock. */
+export function Countdown({ deadline, className = "" }: { deadline: string; className?: string }) {
+  const t = useT();
+  const router = useRouter();
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => {
+    // The server cannot know the visitor's clock, so the time left first renders in the browser.
+    const tick = () => setNow(Date.now());
+    const first = setTimeout(tick, 0);
+    const timer = setInterval(tick, 5_000);
+    return () => { clearTimeout(first); clearInterval(timer); };
+  }, []);
+  const left = now === null ? null : Date.parse(deadline) - now;
+  const passed = left !== null && left <= 0;
+  useEffect(() => { if (passed) router.refresh(); }, [passed, router]);
+  if (left === null) return <span className={className}>&nbsp;</span>;
+  if (passed) return <span className={className}>{t("Closed", "마감됨")}</span>;
+  const minutes = Math.ceil(left / 60_000);
+  const label = minutes >= 120 ? t(`${Math.floor(minutes / 60)} h left`, `${Math.floor(minutes / 60)}시간 남음`)
+    : minutes >= 60 ? t(`1 h ${minutes - 60} min left`, `1시간 ${minutes - 60}분 남음`)
+    : t(`${minutes} min left`, `${minutes}분 남음`);
+  return <span role="timer" aria-live="off" className={className}>{label}</span>;
+}
+
+/** Opens the phone's share sheet (KakaoTalk, Line, messages…), or copies the text where there is none. */
+export function ShareButton({ title, text, url, label }: { title: string; text: string; url: string; label?: string }) {
+  const t = useT();
+  const [done, setDone] = useState("");
+  return (
+    <Button
+      look="secondary"
+      type="button"
+      onClick={async () => {
+        if (navigator.share) {
+          try { await navigator.share({ title, text, url }); return; } catch (error) {
+            if ((error as Error).name === "AbortError") return;
+          }
+        }
+        await navigator.clipboard.writeText(`${text}\n${url}`);
+        setDone(t("Copied: paste it in KakaoTalk", "복사됨: 카카오톡에 붙여 넣으세요"));
+        setTimeout(() => setDone(""), 3000);
+      }}
+    >
+      <span aria-live="polite">{done || (label ?? t("Share to KakaoTalk", "카카오톡으로 공유"))}</span>
+    </Button>
+  );
+}
+
+/** Saves text as a file, such as the round as a spreadsheet. */
+export function DownloadButton({ filename, text, type = "text/csv", label }: { filename: string; text: string; type?: string; label: string }) {
+  return (
+    <Button
+      look="secondary"
+      type="button"
+      onClick={() => {
+        // The byte-order mark makes Excel read Korean names correctly.
+        const blob = new Blob(["﻿", text], { type: `${type};charset=utf-8` });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = filename;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      }}
+    >
+      {label}
     </Button>
   );
 }

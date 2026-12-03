@@ -7,7 +7,7 @@ import type { CircleMarker, Map as LeafletMap } from "leaflet";
 import { MagnifyingGlass, MapPin } from "@phosphor-icons/react";
 import { DishFacts, FoodBadge } from "./dish-facts";
 import { BrandLogo, DishPhoto, inputStyles, textLink } from "./ui";
-import { DIETS, LABELLED, NAMED_ONLY, SEARCH_SHORTCUTS, checkDish, dietItemLabel, type DishCheck } from "@/lib/diet";
+import { DIETS, LABELLED, NAMED_ONLY, SEARCH_SHORTCUTS, checkDish, dietEmoji, dietItemLabel, type DishCheck } from "@/lib/diet";
 import { DISH_KINDS, dishKind, type DishKind } from "@/lib/dish-kind";
 import { formatKrw } from "@/lib/round";
 import { type CompactDish, fullDish } from "@/lib/map-dish";
@@ -257,7 +257,7 @@ export function MapExplorer({ places, restaurants: sent, needs }: {
         <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={t("What to avoid", "피할 음식")}>
           {SEARCH_SHORTCUTS.map((key) => (
             <button key={key} type="button" aria-pressed={avoid.includes(key)} onClick={() => toggle(key)} className={chip(avoid.includes(key))}>
-              {dietItemLabel(key, lang)}
+              <span aria-hidden>{dietEmoji(key)}</span> {dietItemLabel(key, lang)}
             </button>
           ))}
         </div>
@@ -267,7 +267,7 @@ export function MapExplorer({ places, restaurants: sent, needs }: {
           <div className="mt-2 flex flex-wrap gap-1.5">
             {[...DIETS, ...LABELLED, ...NAMED_ONLY].filter((item) => !SEARCH_SHORTCUTS.includes(item.key)).map((item) => (
               <button key={item.key} type="button" aria-pressed={avoid.includes(item.key)} onClick={() => toggle(item.key)} className={chip(avoid.includes(item.key))}>
-                {dietItemLabel(item.key, lang)}
+                <span aria-hidden>{dietEmoji(item.key)}</span> {dietItemLabel(item.key, lang)}
               </button>
             ))}
           </div>

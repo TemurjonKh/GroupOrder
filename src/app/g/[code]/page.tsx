@@ -1,16 +1,18 @@
 import Link from "next/link";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { ArrowRight, Heart } from "@phosphor-icons/react/ssr";
-import { removeMyPick, repeatLastPick, setAnswer } from "@/app/actions";
+import { remindNoAnswer, removeMyPick, repeatLastPick, setAnswer } from "@/app/actions";
 import { ActionForm } from "@/components/action-form";
-import { LiveRefresh } from "@/components/client-bits";
+import { LiveRefresh, ShareButton } from "@/components/client-bits";
 import { FavouriteButton } from "@/components/favourite-button";
 import { MembersPanel, type SuggestedRestaurant } from "@/components/members-panel";
+import { SharesCard } from "@/components/organizer";
 import { RestaurantFinder } from "@/components/restaurant-finder";
 import { RoundBar } from "@/components/round-bar";
 import { Avatar, BrandLogo, Button, Card, DishPhoto, buttonStyles } from "@/components/ui";
 import { PICK_COLUMNS, getFavourites, getGroupContext, getRestaurants, getUser } from "@/lib/data";
-import { formatDistance, formatKrw, isDish, optionsLabel, restaurantsForRound, totalLabel } from "@/lib/round";
+import { buildShares, buildSummary, formatDistance, formatKrw, formatTime, isDish, optionsLabel, restaurantsForRound, roundPhase, totalLabel } from "@/lib/round";
 import { cuisineLabel, restaurantKinds } from "@/lib/restaurant-kind";
 import { getT } from "@/lib/i18n";
 import { dishName, restaurantName } from "@/lib/names";
@@ -20,8 +22,10 @@ export default async function GroupPage({ params }: { params: Promise<{ code: st
   const { code } = await params;
   const context = await getGroupContext(code);
   if (!context) notFound();
-  const { group, round, answers, counts, mine, suggestions, members, canAnswer, isLeader } = context;
+  const { group, round, answers, counts, mine, suggestions, members, canAnswer, isLeader, fees, paid, userId } = context;
   const { t } = await getT();
+  const head = await headers();
+  const inviteUrl = `${head.get("x-forwarded-proto") ?? "http"}://${head.get("host")}/g/${code}/now`;
 
   if (!round) {
     return (
@@ -32,10 +36,23 @@ export default async function GroupPage({ params }: { params: Promise<{ code: st
     );
   }
 
+  const phase = roundPhase(round);
+  const summaries = round.status === "finalized" ? buildSummary(answers) : [];
+  const shares = buildShares(summaries, fees, round.mode, members);
+  const shareText = round.deadline
+    ? t(`🍱 ${group.name}: pick your lunch by ${formatTime(round.deadline)}`, `🍱 ${group.name}: ${formatTime(round.deadline)}까지 점심 메뉴를 골라 주세요`)
+    : t(`🍱 ${group.name}: pick your lunch`, `🍱 ${group.name}: 점심 메뉴를 골라 주세요`);
+
   return (
     <div className="space-y-5">
       <LiveRefresh groupId={group.id} roundId={round.id} />
       <RoundBar round={round} counts={counts} />
+      <div className="flex flex-wrap gap-2">
+        <ShareButton title={group.name} text={shareText} url={inviteUrl} />
+        {group.chat_link && (
+          <a href={group.chat_link} target="_blank" rel="noreferrer" className={buttonStyles.secondary}><span aria-hidden>💬</span>{t("Open team chat", "팀 채팅 열기")}</a>
+        )}
+      </div>
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,1fr)_400px] xl:grid-cols-[minmax(0,1fr)_460px] 2xl:grid-cols-[minmax(0,1fr)_540px]">
         <div className="space-y-5">
           {round.status === "finalized" && (
@@ -46,13 +63,31 @@ export default async function GroupPage({ params }: { params: Promise<{ code: st
               </p>
             </Card>
           )}
+          {phase === "closed" && !canAnswer && (
+            <Card className="p-5">
+              <p className="font-display text-xl font-extrabold tracking-tight"><span aria-hidden>🔒 </span>{t("Picks are closed.", "주문이 마감되었습니다.")}</p>
+              <p className="mt-1 text-sm text-muted">
+                {isLeader ? t("Finalize the round, or reopen it for someone who missed it.", "라운드를 확정하거나, 놓친 사람에게 다시 열어 주세요.")
+                  : t(`The deadline was ${formatTime(round.deadline!)}. If you missed it, ask your leader to reopen it for you.`, `마감은 ${formatTime(round.deadline!)}였어요. 놓쳤다면 리더에게 다시 열어 달라고 하세요.`)}
+              </p>
+            </Card>
+          )}
           <MyAnswer code={code} group={group} round={round} mine={mine} canAnswer={canAnswer} />
+          {round.status === "finalized" && (
+            <SharesCard code={code} round={round} shares={shares} summaries={summaries} paid={paid}
+              paymentNote={group.payment_note} userId={userId} isLeader={isLeader} />
+          )}
           {canAnswer && <FavouritesRow code={code} group={group} round={round} />}
           {canAnswer && <RestaurantList code={code} group={group} round={round} suggestions={suggestions} members={members} />}
         </div>
-        <MembersPanel answers={answers} suggested={await suggestedRestaurants(code, suggestions, members)}>
+        <MembersPanel answers={answers} suggested={await suggestedRestaurants(code, suggestions, members)} paid={round.status === "finalized" ? paid : undefined}>
+          {isLeader && round.status === "open" && counts.noAnswer > 0 && (
+            <ActionForm action={remindNoAnswer} hidden={{ code, round: round.id }}>
+              <Button look="secondary" className="mt-4 w-full"><span aria-hidden>🔔</span>{t(`Nudge ${counts.noAnswer} who haven't answered`, `미응답 ${counts.noAnswer}명에게 알림`)}</Button>
+            </ActionForm>
+          )}
           {isLeader && (
-            <Link href={`/g/${code}/finalize`} className={`${buttonStyles.primary} mt-4 w-full`}>
+            <Link href={`/g/${code}/finalize`} className={`${buttonStyles.primary} mt-3 w-full`}>
               {round.status === "open" ? t("Review and finalize", "확인하고 확정하기") : t("Open summary", "주문 요약 보기")}
             </Link>
           )}
@@ -83,9 +118,11 @@ async function MyAnswer({ code, group, round, mine, canAnswer }: {
   const { lang, t } = await getT();
   const dishes = mine.filter(isDish);
   const skipped = mine.some((p) => p.status === "skipped");
+  const joining = mine.some((p) => p.status === "joining");
+  const together = round.mode === "dine-in";
   const removed = dishes.length === 0 && mine.some((p) => p.status === "removed");
 
-  if (!canAnswer && dishes.length === 0 && !skipped) return null;
+  if (!canAnswer && dishes.length === 0 && !skipped && !joining) return null;
 
   const last = canAnswer && dishes.length === 0 ? await lastPick(group.id, round.id) : null;
   return (
@@ -131,8 +168,16 @@ async function MyAnswer({ code, group, round, mine, canAnswer }: {
       ) : (
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <p className="w-full text-sm text-muted sm:w-auto sm:flex-1">
-            {skipped ? t("You are not joining today. Pick a dish if that changes.", "오늘은 불참입니다. 마음이 바뀌면 메뉴를 고르세요.") : t("Choose a restaurant below, or tell the group you are out.", "아래에서 식당을 고르거나, 불참이라고 알려 주세요.")}
+            {skipped ? t("You are not joining today. Pick a dish if that changes.", "오늘은 불참입니다. 마음이 바뀌면 메뉴를 고르세요.")
+              : joining ? t("🙋 You're coming to eat together. You can also pre-order a dish below.", "🙋 같이 먹기로 했어요. 아래에서 메뉴를 미리 골라도 돼요.")
+              : together ? t("We're eating together today. Tell the group if you're coming, so the leader can book a table.", "오늘은 같이 먹어요. 리더가 자리를 잡을 수 있게 참석 여부를 알려 주세요.")
+              : t("Choose a restaurant below, or tell the group you are out.", "아래에서 식당을 고르거나, 불참이라고 알려 주세요.")}
           </p>
+          {canAnswer && together && !joining && (
+            <ActionForm action={setAnswer} hidden={{ ...hidden, status: "joining" }}>
+              <Button><span aria-hidden>🙋</span>{t("I'm coming", "참석할게요")}</Button>
+            </ActionForm>
+          )}
           {canAnswer && !skipped && (
             <ActionForm action={setAnswer} hidden={{ ...hidden, status: "skipped" }}>
               <Button look="secondary">{t("Not joining today", "오늘은 불참")}</Button>

@@ -42,9 +42,9 @@ export default async function MyPickPage({ params, searchParams }: {
           </div>
         </div>
         {canAnswer ? (
-          <PickForm code={code} roundId={round.id} item={dish} current={myPick} submitLabel={t("Save changes", "변경 저장")} />
+          <PickForm code={code} roundId={round.id} item={dish} restaurant={dish.restaurant} current={myPick} submitLabel={t("Save changes", "변경 저장")} />
         ) : (
-          <p className="text-sm text-muted">{t("This round is finalized, so your pick can no longer change.", "라운드가 확정되어 더 이상 바꿀 수 없습니다.")}</p>
+          <p className="text-sm text-muted">{t("Picks are closed, so your pick can no longer change.", "주문이 마감되어 더 이상 바꿀 수 없습니다.")}</p>
         )}
       </Card>
       {canAnswer && (

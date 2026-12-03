@@ -1,6 +1,7 @@
+import { Countdown } from "./client-bits";
 import { Tag } from "./ui";
 import { getT } from "@/lib/i18n";
-import { formatDate } from "@/lib/round";
+import { MODE_LABELS, formatDate, formatTime, roundPhase } from "@/lib/round";
 import type { Round } from "@/lib/types";
 
 function Stat({ value, label }: { value: number; label: string }) {
@@ -14,20 +15,39 @@ function Stat({ value, label }: { value: number; label: string }) {
 
 export async function RoundBar({ round, counts }: {
   round: Round;
-  counts: { picked: number; skipped: number; noAnswer: number };
+  counts: { picked: number; joining: number; skipped: number; noAnswer: number };
 }) {
   const { lang, t } = await getT();
+  const phase = roundPhase(round);
+  const [icon, modeEn, modeKo] = MODE_LABELS[round.mode];
+  const tags = {
+    open: [t("Picks open", "주문 받는 중"), "accent"],
+    closing: [t("Closing soon", "곧 마감"), "accent"],
+    closed: [t("Deadline passed", "마감됨"), "ink"],
+    finalized: [t("Finalized", "확정됨"), "ink"],
+    ordered: [t("Ordered", "주문 완료"), "ink"],
+  } as const;
   return (
     <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 rounded-[20px] bg-accent-soft px-5 py-5 md:px-7">
       <div>
         <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-on-accent-soft">
           {formatDate(round.created_at, lang)}
-          <Tag tone={round.status === "open" ? "accent" : "ink"}>{round.status === "open" ? t("Picks open", "주문 받는 중") : t("Finalized", "확정됨")}</Tag>
+          <Tag tone={tags[phase][1]}>{tags[phase][0]}</Tag>
+          <Tag><span aria-hidden>{icon}</span> {lang === "ko" ? modeKo : modeEn}</Tag>
         </p>
         <h2 className="mt-1 font-display text-4xl leading-none font-extrabold tracking-tight">{round.title}</h2>
+        {round.deadline && round.status === "open" && (
+          <p className={`mt-2 inline-flex flex-wrap items-center gap-x-2 rounded-full px-3 py-1 text-sm font-bold ${phase === "open" ? "bg-surface text-ink" : "bg-danger-soft text-on-danger-soft"}`}>
+            <span aria-hidden>⏰</span>
+            {t(`Picks close at ${formatTime(round.deadline)}`, `${formatTime(round.deadline)} 마감`)}
+            {round.deadline && <Countdown deadline={round.deadline} className="font-normal" />}
+          </p>
+        )}
       </div>
       <div className="flex gap-7">
-        <Stat value={counts.picked} label={t("Picked", "선택함")} />
+        {round.mode === "dine-in"
+          ? <Stat value={counts.picked + counts.joining} label={t("Coming", "참석")} />
+          : <Stat value={counts.picked} label={t("Picked", "선택함")} />}
         <Stat value={counts.skipped} label={t("Not joining", "불참")} />
         <Stat value={counts.noAnswer} label={t("No answer", "미응답")} />
       </div>

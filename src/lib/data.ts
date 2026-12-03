@@ -3,11 +3,11 @@ import { redirect } from "next/navigation";
 import { createClient as createPublicClient } from "@supabase/supabase-js";
 import { createClient } from "./supabase/server";
 import { compactDish } from "./map-dish";
-import { answerCounts, memberAnswers } from "./round";
-import { MAP_DISH_COLUMNS, type FoodNeeds, type Group, type MapDish, type Member, type MenuItem, type OrderPick, type Suggestion, type Place, type Restaurant, type Round } from "./types";
+import { answerCounts, mayAnswer, memberAnswers } from "./round";
+import { MAP_DISH_COLUMNS, type FoodNeeds, type Group, type MapDish, type Member, type MenuItem, type OrderPick, type Suggestion, type Place, type Restaurant, type RestaurantFees, type Round } from "./types";
 
 export const PICK_COLUMNS =
-  "id, round_id, user_id, qty, options, note, price_at_pick, status, menu_item:menu_items(*, restaurant:restaurants(*))";
+  "id, round_id, user_id, qty, options, note, price_at_pick, status, created_at, menu_item:menu_items(*, restaurant:restaurants(*))";
 
 export const getUser = cache(async () => {
   const supabase = await createClient();
@@ -33,10 +33,10 @@ export const getGroupContext = cache(async (code: string) => {
 
   const { data: rows } = await supabase
     .from("group_members")
-    .select("user_id, role, profile:profiles(name, avatar)")
+    .select("user_id, role, department, profile:profiles(name, avatar)")
     .eq("group_id", group.id);
-  const members = ((rows ?? []) as unknown as { user_id: string; role: Member["role"]; profile: { name: string; avatar: string | null } }[])
-    .map((r): Member => ({ user_id: r.user_id, role: r.role, name: r.profile.name, avatar: r.profile.avatar }))
+  const members = ((rows ?? []) as unknown as { user_id: string; role: Member["role"]; department: string | null; profile: { name: string; avatar: string | null } }[])
+    .map((r): Member => ({ user_id: r.user_id, role: r.role, name: r.profile.name, avatar: r.profile.avatar, department: r.department }))
     .sort((a, b) => a.name.localeCompare(b.name));
 
   // The current round is the newest one not yet ordered, so the Hub and share links always land on it.
@@ -49,11 +49,13 @@ export const getGroupContext = cache(async (code: string) => {
     .limit(1)
     .maybeSingle<Round>();
 
-  const [picks, { data: suggested }] = await Promise.all([
+  const [picks, { data: suggested }, fees, paid] = await Promise.all([
     getPicks(round ? [round.id] : []),
     round
       ? supabase.from("restaurant_suggestions").select("restaurant_id, user_id, created_at").eq("round_id", round.id).order("created_at")
       : Promise.resolve({ data: [] }),
+    getFees(group.id),
+    getPaid(round ? [round.id] : []),
   ]);
   // Only current members count; someone who left takes their suggestion with them.
   const suggestions = ((suggested ?? []) as Suggestion[]).filter((s) => members.some((m) => m.user_id === s.user_id));
@@ -73,8 +75,26 @@ export const getGroupContext = cache(async (code: string) => {
     counts: answerCounts(answers),
     mine,
     suggestions,
-    canAnswer: state === "open",
+    fees,
+    /** Who has paid in the current round. */
+    paid: new Set(paid.map((p) => p.user_id)),
+    canAnswer: round ? mayAnswer(round, user.id, mine) : false,
   };
+});
+
+/** The delivery fees and minimum orders the group's leaders entered. */
+export const getFees = cache(async (groupId: string) => {
+  const { supabase } = await getUser();
+  const { data } = await supabase.from("group_restaurant_fees").select("restaurant_id, delivery_fee, min_order").eq("group_id", groupId);
+  return (data ?? []) as RestaurantFees[];
+});
+
+/** Who has paid, for the given rounds. */
+export const getPaid = cache(async (roundIds: string[]) => {
+  if (roundIds.length === 0) return [];
+  const { supabase } = await getUser();
+  const { data } = await supabase.from("payments").select("round_id, user_id").in("round_id", roundIds);
+  return (data ?? []) as { round_id: string; user_id: string }[];
 });
 
 export type RestaurantWithMenu = Restaurant & {

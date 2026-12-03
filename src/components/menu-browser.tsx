@@ -125,7 +125,7 @@ export async function MenuBrowser({ restaurant, basePath, selectedId, code, roun
             <div className="mt-4"><DishFacts dish={selected} check={check(selected)} local={Boolean(restaurant.menu_source_name) && selected.allergen_source === null} lang={lang} /></div>
             <div className="mt-5">
               {already && <p className="mb-3 text-sm font-semibold text-on-accent-soft">{forUser ? t("Already in their picks. Saving changes it.", "이미 이 사람의 메뉴에 있습니다. 저장하면 변경됩니다.") : t("Already in your picks. Saving changes it.", "이미 내 메뉴에 있습니다. 저장하면 변경됩니다.")}</p>}
-              <PickForm code={code} roundId={roundId} item={selected} forUser={forUser}
+              <PickForm code={code} roundId={roundId} item={selected} restaurant={restaurant} forUser={forUser}
                 submitLabel={already ? t("Save changes", "변경 저장") : submitLabel} current={already}
                 elsewhere={already || forUser ? [] : (current ?? [])
                   .filter((p) => p.menu_item && p.menu_item.restaurant_id !== selected.restaurant_id)

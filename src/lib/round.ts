@@ -1,9 +1,10 @@
-import type { Member, OrderPick, Restaurant } from "./types";
+import type { Member, OrderPick, Restaurant, RestaurantFees, Round, RoundMode } from "./types";
 
 const TIME_ZONE = "Asia/Seoul";
 
 export type Answer =
   | { member: Member; kind: "picked"; picks: OrderPick[] }
+  | { member: Member; kind: "joining" }
   | { member: Member; kind: "skipped" }
   | { member: Member; kind: "no_answer"; removed: boolean };
 
@@ -16,6 +17,7 @@ export function memberAnswers(members: Member[], picks: OrderPick[]): Answer[] {
     const mine = picks.filter((p) => p.user_id === member.user_id);
     const dishes = mine.filter(isDish);
     if (dishes.length > 0) return { member, kind: "picked", picks: dishes };
+    if (mine.some((p) => p.status === "joining")) return { member, kind: "joining" };
     if (mine.some((p) => p.status === "skipped")) return { member, kind: "skipped" };
     return { member, kind: "no_answer", removed: mine.some((p) => p.status === "removed") };
   });
@@ -25,11 +27,57 @@ export function answerCounts(answers: Answer[]) {
   const count = (kind: Answer["kind"]) => answers.filter((a) => a.kind === kind).length;
   return {
     picked: count("picked"),
+    joining: count("joining"),
     skipped: count("skipped"),
     noAnswer: count("no_answer"),
     total: answers.length,
   };
 }
+
+// ------------------------------------------------------------------ deadlines
+
+export type RoundPhase = "open" | "closing" | "closed" | "finalized" | "ordered";
+export const CLOSING_SOON_MS = 30 * 60_000;
+
+/** "Closing" is the last 30 minutes; "closed" is past the deadline but not yet finalized by the leader. */
+export function roundPhase(round: Pick<Round, "status" | "deadline">, now = Date.now()): RoundPhase {
+  if (round.status !== "open") return round.status;
+  if (!round.deadline) return "open";
+  const left = Date.parse(round.deadline) - now;
+  return left <= 0 ? "closed" : left <= CLOSING_SOON_MS ? "closing" : "open";
+}
+
+/** Whether this person may still change their answer: the deadline locks everyone except those reopened or asked to repick. */
+export function mayAnswer(round: Pick<Round, "status" | "deadline" | "reopened_for">, userId: string, mine: OrderPick[], now = Date.now()) {
+  if (round.status !== "open") return false;
+  if (roundPhase(round, now) !== "closed") return true;
+  return round.reopened_for.includes(userId) || mine.some((p) => p.status === "removed");
+}
+
+/** "11:20" in Seoul. */
+export const formatTime = (iso: string) =>
+  new Intl.DateTimeFormat("en-GB", { timeZone: TIME_ZONE, hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(iso));
+
+/** A datetime-local value ("2026-12-05T11:20") for an instant, in Seoul time. */
+export function toSeoulInput(iso: string) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
+    timeZone: TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false,
+  }).formatToParts(new Date(iso)).map((p) => [p.type, p.value]));
+  return `${parts.year}-${parts.month}-${parts.day}T${parts.hour === "24" ? "00" : parts.hour}:${parts.minute}`;
+}
+
+/** The instant a datetime-local value means in Seoul (UTC+9 all year), or null when empty or malformed. */
+export function fromSeoulInput(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) return null;
+  const date = new Date(`${value}:00+09:00`);
+  return Number.isNaN(date.getTime()) ? null : date.toISOString();
+}
+
+export const MODE_LABELS: Record<RoundMode, [string, string, string]> = {
+  delivery: ["🛵", "Delivery", "배달"],
+  pickup: ["🛍️", "Pickup", "포장"],
+  "dine-in": ["🍽️", "Eat together", "같이 먹기"],
+};
 
 export type SummaryLine = {
   dish: string;
@@ -113,6 +161,116 @@ export function summaryText(summary: RestaurantSummary, roundTitle: string): str
   return [`${summary.restaurant.name} · ${roundTitle}`, ...lines, `Total ${totalLabel(summary.total, summary.unpriced)}`].join("\n");
 }
 
+// ------------------------------------------------------------------ fees, minimums and shares
+
+/** How far an order is below the store's minimum; null when it meets it or the minimum is unknown. */
+export function minimumShortfall(summary: Pick<RestaurantSummary, "total">, fees: RestaurantFees | undefined) {
+  if (fees?.min_order == null || summary.total >= fees.min_order) return null;
+  return fees.min_order - summary.total;
+}
+
+/** Delivery fees only apply to delivery rounds. */
+export const feeFor = (fees: RestaurantFees | undefined, mode: RoundMode) => (mode === "delivery" ? fees?.delivery_fee ?? 0 : 0);
+
+export type Share = {
+  user_id: string;
+  name: string;
+  department: string | null;
+  /** Their dishes' known prices, and how many units have none. */
+  dishes: number;
+  unpriced: number;
+  /** Their part of the delivery fees, split evenly between everyone ordering from each store, rounded up to 10 won. */
+  fee: number;
+  total: number;
+};
+
+/** What each person owes the organiser. */
+export function buildShares(summaries: RestaurantSummary[], fees: RestaurantFees[], mode: RoundMode, members: Member[]): Share[] {
+  const shares = new Map<string, Share>();
+  for (const summary of summaries) {
+    const people = [...new Set(summary.people.map((p) => p.user_id))];
+    const fee = feeFor(fees.find((f) => f.restaurant_id === summary.restaurant.id), mode);
+    const each = people.length && fee ? Math.ceil(fee / people.length / 10) * 10 : 0;
+    for (const person of summary.people) {
+      let share = shares.get(person.user_id);
+      if (!share) {
+        const member = members.find((m) => m.user_id === person.user_id);
+        share = { user_id: person.user_id, name: person.name, department: member?.department ?? null, dishes: 0, unpriced: 0, fee: 0, total: 0 };
+        shares.set(person.user_id, share);
+      }
+      if (person.amount === null) share.unpriced += person.qty;
+      else share.dishes += person.amount;
+    }
+    for (const id of people) shares.get(id)!.fee += each;
+  }
+  return [...shares.values()]
+    .map((s) => ({ ...s, total: s.dishes + s.fee }))
+    .sort((a, b) => (a.department ?? "").localeCompare(b.department ?? "") || a.name.localeCompare(b.name));
+}
+
+/** Who owes what, for the team chat. */
+export function sharesText(shares: Share[], roundTitle: string, paymentNote: string | null, paid: Set<string>) {
+  return [
+    `${roundTitle}: who owes what`,
+    ...shares.map((s) => `${paid.has(s.user_id) ? "✅" : "⬜"} ${s.name}${s.department ? ` (${s.department})` : ""}  ${totalLabel(s.total, s.unpriced)}${s.fee ? ` incl. ₩${s.fee.toLocaleString("en-US")} delivery` : ""}`),
+    ...(paymentNote ? [`Send to: ${paymentNote}`] : []),
+  ].join("\n");
+}
+
+const csvCell = (value: string | number) => (/[",\n]/.test(String(value)) ? `"${String(value).replace(/"/g, '""')}"` : String(value));
+
+/** A spreadsheet of the round: one row per dish, then the totals per person. */
+export function roundCsv(summaries: RestaurantSummary[], shares: Share[], paid: Set<string>) {
+  const rows: (string | number)[][] = [["Restaurant", "Person", "Department", "Dish", "Options", "Qty", "Amount (KRW)", "Note"]];
+  for (const s of summaries) {
+    for (const p of s.people) {
+      const department = shares.find((x) => x.user_id === p.user_id)?.department ?? "";
+      rows.push([s.restaurant.name, p.name, department, p.dish, p.options, p.qty, p.amount ?? "not listed", p.note ?? ""]);
+    }
+  }
+  rows.push([], ["Person", "Department", "Dishes (KRW)", "Unpriced items", "Delivery share (KRW)", "Total (KRW)", "Paid"]);
+  for (const s of shares) rows.push([s.name, s.department ?? "", s.dishes, s.unpriced, s.fee, s.total, paid.has(s.user_id) ? "yes" : "no"]);
+  return rows.map((r) => r.map(csvCell).join(",")).join("\n");
+}
+
+// ------------------------------------------------------------------ pilot metrics
+
+export type PilotMetrics = {
+  rounds: number;
+  weeksActive: number;
+  /** Share of members who answered, averaged over rounds. */
+  participation: number | null;
+  dishesPerRound: number | null;
+  /** Minutes from the first answer to the leader finalizing, the median over rounds. */
+  minutesToFinalize: number | null;
+};
+
+/** The numbers the pilot is judged on, from finished rounds only. */
+export function pilotMetrics(rounds: Pick<Round, "id" | "created_at" | "finalized_at" | "status">[], picks: OrderPick[], memberCount: number): PilotMetrics {
+  const done = rounds.filter((r) => r.status !== "open");
+  const weeks = new Set(done.map((r) => {
+    const d = new Date(r.created_at);
+    const monday = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - ((d.getUTCDay() + 6) % 7)));
+    return monday.toISOString().slice(0, 10);
+  }));
+  const per = done.map((r) => {
+    const mine = picks.filter((p) => p.round_id === r.id);
+    const answered = new Set(mine.filter((p) => isDish(p) || p.status === "skipped" || p.status === "joining").map((p) => p.user_id)).size;
+    const first = mine.map((p) => p.created_at).filter(Boolean).sort()[0];
+    const minutes = first && r.finalized_at ? (Date.parse(r.finalized_at) - Date.parse(first)) / 60_000 : null;
+    return { answered, dishes: mine.filter(isDish).reduce((n, p) => n + p.qty, 0), minutes };
+  });
+  const average = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+  const minutes = per.map((p) => p.minutes).filter((m): m is number => m !== null && m >= 0).sort((a, b) => a - b);
+  return {
+    rounds: done.length,
+    weeksActive: weeks.size,
+    participation: memberCount ? average(per.map((p) => Math.min(1, p.answered / memberCount))) : null,
+    dishesPerRound: average(per.map((p) => p.dishes)),
+    minutesToFinalize: minutes.length ? minutes[Math.floor(minutes.length / 2)] : null,
+  };
+}
+
 export function formatDistance(meters: number) {
   return meters < 1000 ? `${Math.round(meters / 10) * 10} m` : `${(meters / 1000).toFixed(1)} km`;
 }
@@ -152,6 +310,9 @@ const ERROR_MESSAGES: Record<string, [string, string]> = {
   target_not_a_member: ["That person is no longer in this group.", "그 사람은 더 이상 이 그룹에 없습니다."],
   not_a_member: ["You are not a member of this group.", "이 그룹의 멤버가 아닙니다."],
   round_closed: ["This round is finalized, so answers can no longer change.", "라운드가 확정되어 응답을 더 바꿀 수 없습니다."],
+  deadline_passed: ["The order deadline has passed. Ask your leader to reopen it for you.", "주문 마감 시간이 지났어요. 리더에게 다시 열어 달라고 하세요."],
+  deadline_in_past: ["Please choose a deadline in the future.", "마감 시간은 미래로 정해 주세요."],
+  date_in_past: ["Please choose a date from today on.", "오늘 이후 날짜를 골라 주세요."],
   round_not_open: ["This round has already been finalized.", "이미 확정된 라운드입니다."],
   round_not_finalized: ["Finalize the round first.", "먼저 라운드를 확정하세요."],
   restaurant_not_allowed: ["The leader did not allow this restaurant for this round.", "리더가 이번 라운드에 이 식당을 허용하지 않았습니다."],

@@ -1,5 +1,5 @@
 import { CheckCircle, Question, Warning, WarningOctagon } from "@phosphor-icons/react/ssr";
-import { allergenLabel, koreanLabel, type DishCheck, type DishLevel } from "@/lib/diet";
+import { allergenLabel, koreanLabel, labelEmoji, type DishCheck, type DishLevel } from "@/lib/diet";
 import { translator, type Lang } from "@/lib/names";
 import type { MenuItem } from "@/lib/types";
 
@@ -14,7 +14,8 @@ const ICONS = { avoid: WarningOctagon, caution: Warning, unknown: Question, clea
 const SHORT: Record<DishLevel, [string, string]> = {
   avoid: ["Contains", "포함"], caution: ["May contain", "포함 가능"], unknown: ["No data", "정보 없음"], clear: ["None listed", "해당 없음"],
 };
-const names = (labels: string[], lang: Lang) => labels.map((l) => (lang === "ko" ? koreanLabel(l) : l)).join(", ");
+const names = (labels: string[], lang: Lang) =>
+  labels.map((l) => `${labelEmoji(l) ? `${labelEmoji(l)} ` : ""}${lang === "ko" ? koreanLabel(l) : l}`).join(", ");
 
 /** The short result on a dish tile. It carries an icon and words, so color is not the only signal. */
 export function FoodBadge({ check, lang = "en" }: { check: DishCheck; lang?: Lang }) {
@@ -55,7 +56,7 @@ export function DishFacts({ dish, check, local = false, lang = "en" }: {
 }) {
   const Icon = check && ICONS[check.level];
   const t = translator(lang);
-  const label = (key: string) => (lang === "ko" ? koreanLabel(allergenLabel(key)) : allergenLabel(key));
+  const label = (key: string) => `${labelEmoji(allergenLabel(key))} ${lang === "ko" ? koreanLabel(allergenLabel(key)) : allergenLabel(key)}`.trim();
   return (
     <div className="space-y-3 text-sm">
       {check && Icon && (

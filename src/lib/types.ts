@@ -87,29 +87,58 @@ export type Group = {
   location_label: string;
   invite_code: string;
   default_restaurant_ids: string[];
+  /** "HH:MM:SS" in Seoul time: when picks close on a lunch day. */
   default_deadline: string;
+  /** ISO weekdays, 1 = Monday. */
+  lunch_days: number[];
+  /** Each new round gets the next lunch day's deadline by itself. */
+  auto_deadline: boolean;
+  /** The team's KakaoTalk (or other) chat, to post the round in. */
+  chat_link: string | null;
+  /** Where to send money, e.g. "Kakao Bank 3333-…, Temur". */
+  payment_note: string | null;
 };
 
 export type Role = "member" | "leader";
-export type Member = { user_id: string; role: Role; name: string; avatar: string | null };
+export type Member = { user_id: string; role: Role; name: string; avatar: string | null; department?: string | null };
 
 export type RoundStatus = "open" | "finalized" | "ordered";
+export type RoundMode = "delivery" | "pickup" | "dine-in";
 export type Round = {
   id: string;
   group_id: string;
   title: string;
   deadline: string | null;
-  mode: "delivery" | "pickup" | "dine-in";
+  mode: RoundMode;
   status: RoundStatus;
   allowed_restaurant_ids: string[];
+  /** People the leader let answer after the deadline. */
+  reopened_for: string[];
   created_at: string;
   finalized_at: string | null;
+  ordered_at: string | null;
+};
+
+/** A store's delivery fee and minimum order for this group, as the leader entered them. Null is unknown. */
+export type RestaurantFees = { restaurant_id: string; delivery_fee: number | null; min_order: number | null };
+
+export type CateringRequest = {
+  id: string;
+  supplier: string;
+  event_date: string;
+  deliver_at: string;
+  headcount: number;
+  budget_per_person: number | null;
+  address: string;
+  note: string | null;
+  status: "planned" | "requested" | "confirmed" | "cancelled";
+  created_at: string;
 };
 
 /** A member suggesting a restaurant to their group for one round. */
 export type Suggestion = { restaurant_id: string; user_id: string; created_at: string };
 
-export type PickStatus = "draft" | "skipped" | "confirmed" | "removed" | "cancelled";
+export type PickStatus = "draft" | "skipped" | "joining" | "confirmed" | "removed" | "cancelled";
 
 /** An order_items row with its dish and restaurant attached. */
 export type OrderPick = {
@@ -121,5 +150,6 @@ export type OrderPick = {
   note: string | null;
   price_at_pick: number | null;
   status: PickStatus;
+  created_at?: string;
   menu_item: (MenuItem & { restaurant: Restaurant }) | null;
 };
