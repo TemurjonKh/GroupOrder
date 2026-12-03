@@ -25,6 +25,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "lh3.googleusercontent.com" },
       { protocol: "https", hostname: "momstouch.co.kr" },
       { protocol: "https", hostname: "composecoffee.com" },
+      { protocol: "https", hostname: "www.mcdonalds.co.kr" },
       // Food-type stickers that no brand photo fits; credited in the README.
     ],
   },

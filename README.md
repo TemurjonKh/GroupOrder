@@ -140,9 +140,13 @@ Only they can read that list. The rule throughout is that missing data is never 
 - **Sources.** BBQ, Burger King, Starbucks, Mega, Paik's, Baskin-Robbins, Sulbing, The Venti, Pizza
   School, Gong Cha and Compose publish allergens with their dishes (Compose also lists what its
   kitchen handles, shown as "may contain"). Subway publishes a chart image, read by `scripts/read-subway-chart.py`
-  into `supabase/menus/sources/subway-allergy-chart.json`. Kyochon's table names older products, so
-  most of its dishes have no match and stay "No data". Mammoth, Puradak, Popeyes, Isaac and Mom's
-  Touch publish no allergens that the importer can read, so all their dishes are "No data".
+  into `supabase/menus/sources/subway-allergy-chart.json`. McDonald's publishes an allergen table
+  (`/kor/menu/information/allergens`) that lists a set's parts one by one; a set's drink is not in
+  it, so it is a named gap. McDonald's publishes no prices. Kyochon's table names older products:
+  dishes match by sauce (every cut of one sauce shares its allergens there; 간장 is the original
+  series), and sauces it does not list (마라레드, 허니갈릭, 허니옥수수, 양념, 후라이드) stay "No data".
+  Mammoth, Puradak, Popeyes and Isaac publish no allergens; Mom's Touch and KFC publish theirs only
+  as a chart image, not read yet, so all their dishes are "No data".
 - **The importer only accepts words it knows.** An unknown allergen word stops that brand's import,
   so a list is never half read. Spelling variants (밀가루, 메추리알) and one typo (대대두) are mapped
   in `scripts/menu-helpers.mjs`, always to the allergen they name. `IMPORT_CACHE=<folder>` keeps the
@@ -152,7 +156,8 @@ Only they can read that list. The rule throughout is that missing data is never 
   results mean "nothing listed", not certified.
 - **Subway's chart covers the base dish.** The chosen bread, cheese and sauce can add more.
 - **Burger King does not list most sets, fries or drinks.** A set shows what its listed parts
-  contain and names the parts with no data, so it can never read as "None listed".
+  contain and names the parts with no data, so it can never read as "None listed". Its list leaves
+  out sizes and the "리얼" prefix ("어니언링" for "리얼 어니언링R"), so those are matched too.
 
 ## Local menus
 

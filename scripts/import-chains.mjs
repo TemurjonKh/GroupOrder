@@ -433,7 +433,74 @@ async function momstouch() {
   return brand("momstouch", "Mom's Touch", "Burger", site, `${site}/menu/new.php?s_sect1=CG0005`, dishes);
 }
 
-const ALL = { gongcha, compose, momstouch, starbucks, mega, paik, baskin, sulbing, kyochon, venti, mammoth, puradak, popeyes, isaac, pizzaschool: pizzaSchool };
+// McDonald's site loads its menu and its allergen table (/kor/menu/information/allergens) from its own
+// API. The menu carries no allergens or prices; the table has one row per dish and size, and lists a
+// set's parts one by one: "빅맥® (난류, 우유, 대두, 밀, 쇠고기), 후렌치 후라이 (대두), 케첩 (대두, 토마토)".
+// The table spells sizes several ways (미디엄, 미디움, M, (M)), marks the plain iced drinks
+// "(시럽없음)" (no syrup, as the menu's own iced drinks are), and writes combos "콤보-맥윙 2조각".
+const MCD_SIZES = [[/(\bSmall|\(S\)|\sS|스몰)$/i, "스몰"], [/(\bMedium|\(M\)|\sM|미디엄|미디움)$/i, "미디엄"], [/(\bLarge|\(L\)|\sL|라지)$/i, "라지"]];
+function mcdKey(name) {
+  let key = textOf(name).replace(/[®™]/g, "").replace(/\(시럽없음\)/g, "").replace(/^콤보-(.+)$/, "$1 콤보").trim();
+  for (const [size, word] of MCD_SIZES) key = key.replace(size, word);
+  return compact(key);
+}
+
+/** The allergen fields of one row of McDonald's table; a set's parts are added together. */
+function mcdFacts(text, name) {
+  const list = clean(text);
+  if (!list || /^[-–—]$/.test(list)) return facts(null, name, null);
+  const source = "McDonald's Korea allergen table (mcdonalds.co.kr)";
+  if (!list.includes("(")) return facts(list, name, source);
+  const parts = [...list.matchAll(/([^,()]+?)\s*\(([^()]*)\)/g)].map(([, part, declared]) => [part.trim(), clean(declared)?.replace(/^[-–—]$/, "")]);
+  const listed = parts.filter(([, declared]) => declared);
+  if (!listed.length) return facts(null, name, null);
+  return {
+    ...facts(listed.map(([, declared]) => declared).join(", "), name, source,
+      parts.length > 1 ? `Added up from its parts: ${parts.map(([part]) => part).join(", ")}.` : null),
+    allergen_gaps: parts.filter(([, declared]) => !declared).map(([part]) => part),
+  };
+}
+
+async function mcdonalds() {
+  const site = "https://www.mcdonalds.co.kr";
+  const api = `${site}/api/v1/kor`;
+  const table = new Map();
+  // The table repeats a dish inside its Happy Meal ("소시지 에그 맥머핀 (…), 해쉬 브라운 (…)"), so the
+  // dish's own row wins over a Happy Meal row of the same name.
+  for (const row of (await (await get(`${api}/product/allergy`)).json()).resultObject.list) {
+    const key = mcdKey(row.menuName);
+    if (!table.has(key) || /해피밀/.test(table.get(key).menuGroup)) table.set(key, row);
+  }
+  const first = (await (await get(`${api}/product/product/list?page=1&view_rows=1&mainCategory=1&subCategory=&searchWord=`)).json()).resultObject;
+  // McLunch and Happy Snack repeat dishes from the other categories, so they go last.
+  const mains = [...first.mainCategory].sort((a, b) => /맥런치|해피 스낵/.test(a.korName) - /맥런치|해피 스낵/.test(b.korName));
+  const dishes = [];
+  for (const main of mains) {
+    for (let number = 1; number < 40; number++) {
+      const result = (await (await get(`${api}/product/product/list?page=${number}&view_rows=50&mainCategory=${main.seq}&subCategory=&searchWord=`)).json()).resultObject;
+      for (const item of result.list) {
+        const name = textOf(item.korName).replace(/\s+/g, " ").replace(/\s+([®™])/g, "$1").trim();
+        const row = table.get(mcdKey(name));
+        const known = mcdFacts(row?.allergyInfo, name);
+        // A set's row lists the burger, fries and ketchup, never the drink, which can be a latte.
+        // The drink is a gap, so a set never reads as clear.
+        if (known.contains && /(세트|콤보)$/.test(name)) {
+          known.allergen_note = [known.allergen_note, "The drink you choose is not included; milk drinks add milk."].filter(Boolean).join(" ");
+          known.allergen_gaps = [...(known.allergen_gaps ?? []), "음료"];
+        }
+        dishes.push(dish({
+          name, category: main.korName, description: textOf(item.korContent?.replace(/<br\s*\/?>/gi, " ")),
+          photo: absolute(item.moListImageUrl || item.pcListImageUrl || item.pcImageUrl || item.moImageUrl, site),
+          ...known,
+        }));
+      }
+      if (number * 50 >= result.totalCount || !result.list.length) break;
+    }
+  }
+  return brand("mcdonalds", "McDonald's", "Burgers", site, `${site}/kor/menu/burger`, dishes);
+}
+
+const ALL = { mcdonalds, gongcha, compose, momstouch, starbucks, mega, paik, baskin, sulbing, kyochon, venti, mammoth, puradak, popeyes, isaac, pizzaschool: pizzaSchool };
 
 const chosen = process.argv.slice(2);
 for (const [slug, importer] of Object.entries(ALL)) {

@@ -70,6 +70,17 @@ async function trBurgerKing(trcode, body) {
   return response.json();
 }
 
+/**
+ * A dish's entry in Burger King's allergy list. The menu writes sizes ("리얼 어니언링R",
+ * "프렌치프라이(L)") and a "리얼" prefix that the list leaves out ("어니언링"); a size of the same
+ * dish has the same ingredients, so those are tried after the exact name.
+ */
+function bkAllergens(allergens, name) {
+  const exact = name.replace(/\s+/g, "");
+  const sized = exact.replace(/\(?[RL]\)?$/, "");
+  return [exact, sized, exact.replace(/^리얼/, ""), sized.replace(/^리얼/, "")].map((key) => allergens.get(key)).find(Boolean) ?? null;
+}
+
 async function burgerKing() {
   const groups = (await trBurgerKing("BKR0632", { menuKeywordList: [] })).body.allMenuList;
   const facts = (await trBurgerKing("BKR0347", {})).body;
@@ -96,12 +107,14 @@ async function burgerKing() {
       const components = clean(item.menuComponents) === name ? null : clean(item.menuComponents);
       // A set is rarely listed itself, but its parts often are. What the parts declare is
       // certain; a part with no entry stays a named gap, so the set can never read as clear.
-      const parts = components?.includes("+") ? components.split("+").map((part) => part.trim()) : [];
-      const listedParts = parts.filter((part) => allergens.has(compact(part)));
-      const listed = allergens.has(compact(name));
+      // A dish named as two items ("바삭킹8조각,스위트칠리소스") is read the same way.
+      const parts = components?.includes("+") ? components.split("+").map((part) => part.trim())
+        : /[,+]/.test(name) ? name.split(/[,+]/).map((part) => part.trim()).filter(Boolean) : [];
+      const listedParts = parts.filter((part) => bkAllergens(allergens, part));
+      const listed = bkAllergens(allergens, name);
       const contains = listed
-        ? [...new Set(allergens.get(compact(name)))]
-        : listedParts.length ? [...new Set(listedParts.flatMap((part) => allergens.get(compact(part))))] : null;
+        ? [...new Set(listed)]
+        : listedParts.length ? [...new Set(listedParts.flatMap((part) => bkAllergens(allergens, part)))] : null;
       dishes.push({
         name,
         category: group.menuCategoryNm,
@@ -113,7 +126,7 @@ async function burgerKing() {
         may_contain: contains ? [] : null,
         ingredients: parts,
         allergen_source: contains ? "Burger King Korea allergy list (burgerking.co.kr)" : null,
-        allergen_gaps: contains && !listed ? parts.filter((part) => !allergens.has(compact(part))) : [],
+        allergen_gaps: contains && !listed ? parts.filter((part) => !bkAllergens(allergens, part)) : [],
       });
     }
   }

@@ -1,0 +1,1676 @@
+{
+  "slug": "mcdonalds",
+  "name": "McDonald's",
+  "cuisine": "Burgers",
+  "logo": null,
+  "logo_bg": null,
+  "delivery_link": "https://www.mcdonalds.co.kr",
+  "source": "https://www.mcdonalds.co.kr/kor/menu/burger",
+  "dishes": [
+    {
+      "description": "네 가지 치즈와 매쉬드 포테이토로 만든 프랑스의 겨울 요리 알리고에 향긋한 트러플 랜치 소스까지! 풍미 가득한 크리스마스 한정 버거",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/11/Corp_PC_VIEW_772x530_26%ED%8A%B8%EB%9F%AC%ED%94%8C%EC%B9%98%EC%A6%88%EB%B2%84%EA%B1%B0_EVM.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "beef",
+        "egg",
+        "milk",
+        "soy",
+        "tomato",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 크리스마스 트러플 치즈 버거, 후렌치 후라이, 케첩. The drink you choose is not included; milk drinks add milk.",
+      "name": "크리스마스 트러플 치즈 버거 세트",
+      "category": "버거",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "향긋한 트러플 랜치 소스와 프랑스식 알리고에 매콤한 트러플 소스까지! 매콤하게 즐기는 크리스마스 한정 버거",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/11/Corp_PC_VIEW_772x530_26%ED%95%AB%ED%8A%B8%EB%9F%AC%ED%94%8C%EC%B9%98%EC%A6%88%EB%B2%84%EA%B1%B0_EVM.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "beef",
+        "egg",
+        "milk",
+        "soy",
+        "tomato",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 크리스마스 핫 트러플 치즈 버거, 후렌치 후라이, 케첩. The drink you choose is not included; milk drinks add milk.",
+      "name": "크리스마스 핫 트러플 치즈 버거 세트",
+      "category": "버거",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "100% 순 쇠고기 패티 두 장에 빅맥 ® 만의 특별한 소스. 입안에서 살살 녹는 치즈와 신선한 양상추, 양파, 그리고 피클까지. 50년 넘게 전 세계인의 입맛을 사로 잡은 버거의 대명사. *판매 시간: 10:30AM~4AM",
+      "photo": "https://www.mcdonalds.co.kr/upload/2025/08/%EB%B9%85%EB%A7%A5%C2%AE_%EC%84%B8%ED%8A%B8.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "egg",
+        "milk",
+        "soy",
+        "wheat",
+        "beef",
+        "tomato"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 빅맥®, 후렌치 후라이, 케첩. The drink you choose is not included; milk drinks add milk.",
+      "name": "빅맥® 세트",
+      "category": "버거",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "쌀가루로 더 바삭해진 매콤한 닭가슴살 패티를 하나 더! 두 장으로 꽉 채운 매콤 바삭한 맛 *판매 시간 : 10:30AM~4AM",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/02/Corp_PC_VIEW_772x530_%EB%8D%94%EB%B8%94%EC%83%81%ED%95%98%EC%9D%B4_EVM.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "chicken",
+        "egg",
+        "soy",
+        "tomato",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 더블 맥스파이시® 상하이 버거, 후렌치 후라이, 케첩. The drink you choose is not included; milk drinks add milk.",
+      "name": "더블 맥스파이시® 상하이 버거 세트",
+      "category": "버거",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "쌀가루가 더해져 더 바삭해진 100% 닭가슴살 패티에 아삭아삭한 양상추와 신선한 토마토까지! 더 바삭하고 맛있어진 NEW 맥스파이시 상하이 버거로 입맛도 기분도 화끈하게! *판매 시간: 10:30AM~4AM",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1723562660091.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "egg",
+        "soy",
+        "wheat",
+        "tomato",
+        "chicken"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 맥스파이시® 상하이버거, 후렌치 후라이, 케첩. The drink you choose is not included; milk drinks add milk.",
+      "name": "맥스파이시® 상하이 버거 세트",
+      "category": "버거",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "113g 두툼한 순 쇠고기 패티, 특별한 1955 소스에 깊은 풍미의 그릴드 어니언까지! 맥도날드가 처음 생긴 1955년의 맛을 담은 영원한 오리지널 1955 버거 *판매 시간: 10:30AM~4AM",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1723564262197.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "egg",
+        "milk",
+        "soy",
+        "wheat",
+        "pork",
+        "tomato",
+        "beef"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 1955® 버거, 후렌치 후라이, 케첩. The drink you choose is not included; milk drinks add milk.",
+      "name": "1955® 버거 세트",
+      "category": "버거",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "좋아하는건 더 많이 즐기시라고, 두 배 이상 커진 1/4 파운드 비프 패티가 두 장 (226그램)! 육즙이 풍부한 고기 맛을 그대로 살린 100% 순 쇠고기 패티 두 장과 치즈 두 장이 입안 가득 완벽하게 조화되는 놀라운 맛 *판매 시간: 10:30AM~4AM",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1723563759418.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk",
+        "soy",
+        "wheat",
+        "tomato",
+        "beef"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 더블 쿼터파운더® 치즈, 후렌치 후라이, 케첩. The drink you choose is not included; milk drinks add milk.",
+      "name": "더블 쿼터파운더® 치즈 세트",
+      "category": "버거",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "쿼터파운더라는 이름에서 알 수 있듯이 두 배 이상 커진 1/4파운드(113그램) 비프와 부드러운 치즈 두 장의 환상궁합! 두툼한 순 쇠고기 패티와 신선한 치즈의 풍부한 맛으로 세계적으로 사랑받고 있는 맥도날드의 대표적인 프리미엄 버거 *판매 시간: 10:30AM~4AM",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1723563812629.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk",
+        "soy",
+        "wheat",
+        "tomato",
+        "beef"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 쿼터파운더®치즈, 후렌치 후라이, 케첩. The drink you choose is not included; milk drinks add milk.",
+      "name": "쿼터파운더® 치즈 세트",
+      "category": "버거",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "100% 통닭다리살 겉바속촉 케이준 치킨 패티, 촉촉한 포테이토 브리오쉬 번, 스페셜 스모키 소스가 선사하는 놀랍도록 새로운 맛의 치킨 버거! 점심만의 특별한 할인으로 즐길 수 있는 [맥런치 ™ 세트]를 만나보세요 *맥런치 판매시간 : 오전 10시 30분부터 오후 2시까지 *맥런치 할인은 매장 방문에 한함",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/02/Corp_PC_VIEW_%EB%A7%A5%ED%81%AC%EB%A6%AC%ED%94%BC_%EC%B9%98%ED%82%A8_%EB%94%94%EB%9F%AD%EC%8A%A4_772x530_new.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "beef",
+        "chicken",
+        "egg",
+        "milk",
+        "soy",
+        "tomato",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 맥크리스피™ 치킨 디럭스, 후렌치 후라이, 케첩. The drink you choose is not included; milk drinks add milk.",
+      "name": "맥크리스피™ 치킨 디럭스 세트",
+      "category": "버거",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "100% 통닭다리살 겉바속촉 케이준 치킨 패티! 치킨 버거 본연의 맛에 충실한 클래식 버거 *판매 시간: 10:30AM~4AM",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/02/Corp_PC_VIEW_%EB%A7%A5%ED%81%AC%EB%A6%AC%ED%94%BC_%EC%B9%98%ED%82%A8_%ED%81%B4%EB%9E%98%EC%8B%9D_772x530_new.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "beef",
+        "chicken",
+        "egg",
+        "milk",
+        "soy",
+        "tomato",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 맥크리스피™ 치킨 클래식, 후렌치 후라이, 케첩. The drink you choose is not included; milk drinks add milk.",
+      "name": "맥크리스피™ 치킨 클래식 세트",
+      "category": "버거",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "두 장의 100% 순 쇠고기 패티에 그릴에 구워 더욱 고소한 1장의 베이컨을 얹고, 신선한 토마토와 양상추, 매콤달콤한 스위트 칠리 소스, 치즈, 마요네즈를 더해 더욱 풍부하고 신선한 맛의 프리미엄 버거 점심만의 특별한 할인으로 즐길 수 있는 [맥런치 ™ 세트]를 만나보세요 *맥런치 판매시간 : 오전 10시 30분부터 오후 2시까지 *맥런치 할인은 매장 방문에 한함",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1723563896442.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "egg",
+        "milk",
+        "soy",
+        "wheat",
+        "pork",
+        "tomato",
+        "beef"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 베이컨 토마토 디럭스™, 후렌치 후라이, 케첩. The drink you choose is not included; milk drinks add milk.",
+      "name": "베이컨 토마토 디럭스 세트",
+      "category": "버거",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "든든한 맥치킨에 골든 모짜렐라 치즈 스틱 2개와 매콤한 아라비아따 소스를 더해 강렬하게 재탄생한 맥치킨 모짜렐라! *판매 시간: 10:30AM~4AM",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1723563301214.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "egg",
+        "milk",
+        "soy",
+        "wheat",
+        "tomato",
+        "chicken"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 맥치킨® 모짜렐라, 후렌치 후라이, 케첩. The drink you choose is not included; milk drinks add milk.",
+      "name": "맥치킨® 모짜렐라 세트",
+      "category": "버거",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "바삭한 치킨 패티, 고소한 화이트 마요 소스와 아삭한 양상추가 함께! 더 업그레이드된 맛으로 돌아온 맥치킨 *판매 시간: 10:30AM~4AM",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1723563415066.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "egg",
+        "soy",
+        "wheat",
+        "chicken",
+        "tomato"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 맥치킨®, 후렌치 후라이, 케첩. The drink you choose is not included; milk drinks add milk.",
+      "name": "맥치킨® 세트",
+      "category": "버거",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "진한 불고기 소스의 패티가 두 장! 여기에 고소한 치즈와 마요네즈, 신선한 양상추를 곁들인 깊고 풍부한 맛. 점심만의 특별한 할인으로 즐길 수 있는 [맥런치 ™ 세트]를 만나보세요 *맥런치 판매시간 : 오전 10시 30분부터 오후 2시까지 *맥런치 할인은 매장 방문에 한함",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1723563975095.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "egg",
+        "milk",
+        "soy",
+        "wheat",
+        "pork",
+        "shellfish",
+        "tomato"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 더블 불고기버거, 후렌치 후라이, 케첩. The drink you choose is not included; milk drinks add milk.",
+      "name": "더블 불고기 버거 세트",
+      "category": "버거",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "한국인의 입맛에 딱 맞는 불고기 소스에 잘 재운 패티와 고소한 마요네즈, 신선한 양상추의 맛있는 조합. *판매 시간: 10:30AM~4AM",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1723564031536.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "egg",
+        "soy",
+        "wheat",
+        "pork",
+        "shellfish",
+        "tomato"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 불고기버거, 후렌치 후라이, 케첩. The drink you choose is not included; milk drinks add milk.",
+      "name": "불고기 버거 세트",
+      "category": "버거",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "탱~글한 통새우살에 비프 패티를 더해 푸짐하게~ 슈비 버거 *판매 시간: 10:30AM~4AM",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1723564188909.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "egg",
+        "milk",
+        "soy",
+        "wheat",
+        "tomato",
+        "shrimp",
+        "beef",
+        "shellfish"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 슈비버거, 후렌치 후라이, 케첩. The drink you choose is not included; milk drinks add milk.",
+      "name": "슈비 버거 세트",
+      "category": "버거",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "탱~글한 통새우살 가득~ 슈슈 버거 * 판매 시간: 10:30AM~4AM",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1723563590522.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "egg",
+        "milk",
+        "soy",
+        "wheat",
+        "tomato",
+        "shrimp",
+        "beef",
+        "shellfish"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 슈슈버거, 후렌치 후라이, 케첩. The drink you choose is not included; milk drinks add milk.",
+      "name": "슈슈 버거 세트",
+      "category": "버거",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "신선한 토마토와 고소한 치즈버거의 조화 점심만의 특별한 할인으로 즐길 수 있는 [맥런치 ™ 세트]를 만나보세요 *맥런치 판매시간 : 오전 10시 30분부터 오후 2시까지 *맥런치 할인은 매장 방문에 한함",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1742426716721.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "beef",
+        "egg",
+        "milk",
+        "soy",
+        "tomato",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 토마토 치즈 비프 버거, 후렌치 후라이, 케첩. The drink you choose is not included; milk drinks add milk.",
+      "name": "토마토 치즈 비프 버거 세트",
+      "category": "버거",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "부드러운 치즈와 풍부한 육즙의 패티를 세배 더 진하게 즐길 수 있는 트리플 치즈버거 *매장별 상황에 따라 해당 제품이 제공되지 않을 수 있습니다.",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1744956010637.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk",
+        "soy",
+        "wheat",
+        "tomato",
+        "beef"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 트리플 치즈버거, 후렌치 후라이, 케첩. The drink you choose is not included; milk drinks add milk.",
+      "name": "트리플 치즈버거 세트",
+      "category": "버거",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "고소하고 부드러운 치즈와 100% 순 쇠고기 패티가 두개 맥도날드만의 더블 치즈버거!! *판매 시간: 10:30AM~4AM",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1723563512104.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk",
+        "soy",
+        "wheat",
+        "tomato",
+        "beef"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 더블 치즈버거, 후렌치 후라이, 케첩. The drink you choose is not included; milk drinks add milk.",
+      "name": "더블 치즈버거 세트",
+      "category": "버거",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "고소하고 부드러운 치즈와 100% 순 쇠고기 패티, 맥도날드만의 심플한 클래식 치즈버거. *판매 시간: 10:30AM~4AM",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1723563067813.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk",
+        "soy",
+        "wheat",
+        "tomato",
+        "beef"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 치즈버거, 후렌치 후라이, 케첩. The drink you choose is not included; milk drinks add milk.",
+      "name": "치즈버거 세트",
+      "category": "버거",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "100% 순 쇠고기 패티에 상큼한 피클과 양파, 기본에 충실한 맥도날드 햄버거. *판매 시간 : 오전 10시 30분 ~ 새벽 4시",
+      "photo": "https://www.mcdonalds.co.kr/upload/2025/08/%ED%96%84%EB%B2%84%EA%B1%B0.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "soy",
+        "wheat",
+        "tomato",
+        "beef"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "햄버거",
+      "category": "버거"
+    },
+    {
+      "description": "은은하게 퍼지는 트러플향의 깊은 풍미로 후렌치 후라이의 맛을 더욱 풍성하게 살려주는 시즈닝 맥쉐이커",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/11/Corp_PC_view772x530_%ED%8A%B8%EB%9F%AC%ED%94%8C%EC%8B%9C%EC%A6%88%EB%8B%9D_FFS.png",
+      "price": null,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "트러플 시즈닝 후렌치 후라이 Small",
+      "category": "사이드&디저트"
+    },
+    {
+      "description": "은은하게 퍼지는 트러플향의 깊은 풍미로 후렌치 후라이의 맛을 더욱 풍성하게 살려주는 시즈닝 맥쉐이커",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/11/Corp_PC_view772x530_%ED%8A%B8%EB%9F%AC%ED%94%8C%EC%8B%9C%EC%A6%88%EB%8B%9D_FFM.png",
+      "price": null,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "트러플 시즈닝 후렌치 후라이 Medium",
+      "category": "사이드&디저트"
+    },
+    {
+      "description": "은은하게 퍼지는 트러플향의 깊은 풍미로 후렌치 후라이의 맛을 더욱 풍성하게 살려주는 시즈닝 맥쉐이커",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/11/Corp_PC_view772x530_%ED%8A%B8%EB%9F%AC%ED%94%8C%EC%8B%9C%EC%A6%88%EB%8B%9D_FFL.png",
+      "price": null,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "트러플 시즈닝 후렌치 후라이 Large",
+      "category": "사이드&디저트"
+    },
+    {
+      "description": "은은하게 퍼지는 트러플향의 깊은 풍미로 후렌치 후라이의 맛을 더욱 풍성하게 살려주는 시즈닝 맥쉐이커",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/11/Corp_PC_view772x530_%ED%8A%B8%EB%9F%AC%ED%94%8C%EC%8B%9C%EC%A6%88%EB%8B%9D.png",
+      "price": null,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "트러플 시즈닝 맥쉐이커",
+      "category": "사이드&디저트"
+    },
+    {
+      "description": "누구나 좋아할 맛있는 조합의 정석! 바삭한 치킨에 고소한 치즈가 쭈욱! 매콤 달콤 스위트 칠리 소스까지! 치킨 모짜렐라 스낵랩을 시즌 한정 해피 스낵가로 만나보세요",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/09/Corp_PC_VIEW_772x530_%EC%B9%98%ED%82%A8%EB%AA%A8%EC%A7%9C%EB%A0%90%EB%9D%BC%EC%8A%A4%EB%82%B5%EB%9E%A9.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "chicken",
+        "egg",
+        "milk",
+        "soy",
+        "tomato",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "치킨 모짜렐라 스낵랩",
+      "category": "사이드&디저트"
+    },
+    {
+      "description": "홍천 우리 쌀로 만든 바삭 고소한 쌀칩",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/07/Corp_PC_VIEW_772x530_%ED%99%8D%EC%B2%9C%EC%9A%B0%EB%A6%AC%EC%8C%80%EC%B9%A9_New%EB%A1%9C%EA%B3%A0_%EC%88%98%EC%A0%95.png",
+      "price": null,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "홍천 우리쌀 칩",
+      "category": "사이드&디저트"
+    },
+    {
+      "description": "짭조롬하게 시즈닝 된 바삭한 껍질과 쫄깃한 속살의 조화로운 맛, 맥윙 *판매 시간 : 10:30AM~4AM",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/03/Corp_PC_view_772x530_%EB%A7%A5%EC%9C%99-2pc.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "chicken",
+        "egg",
+        "soy",
+        "wheat",
+        "tomato",
+        "sulfites",
+        "shellfish"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 맥윙, 스위트칠리 소스, 스위트 앤 사워 소스, 케이준 소스.",
+      "name": "맥윙™ 2조각",
+      "category": "사이드&디저트",
+      "allergen_gaps": []
+    },
+    {
+      "description": "짭조롬하게 시즈닝 된 바삭한 껍질과 쫄깃한 속살의 조화로운 맛, 맥윙 *판매 시간 : 10:30AM~4AM",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/03/Corp_PC_view_772x530_%EB%A7%A5%EC%9C%99-4pc.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "chicken",
+        "egg",
+        "soy",
+        "wheat",
+        "tomato",
+        "sulfites",
+        "shellfish"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 맥윙, 스위트칠리 소스, 스위트 앤 사워 소스, 케이준 소스.",
+      "name": "맥윙™ 4조각",
+      "category": "사이드&디저트",
+      "allergen_gaps": []
+    },
+    {
+      "description": "짭조롬하게 시즈닝 된 바삭한 껍질과 쫄깃한 속살의 조화로운 맛, 맥윙 *판매 시간 : 10:30AM~4AM",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/03/Corp_PC_view_772x530_%EB%A7%A5%EC%9C%99-8pc.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "chicken",
+        "egg",
+        "soy",
+        "wheat",
+        "tomato",
+        "sulfites",
+        "shellfish"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 맥윙, 스위트칠리 소스, 스위트 앤 사워 소스, 케이준 소스.",
+      "name": "맥윙™ 8조각",
+      "category": "사이드&디저트",
+      "allergen_gaps": []
+    },
+    {
+      "description": "짭조롬하게 시즈닝 된 바삭한 껍질과 쫄깃한 속살의 조화로운 맛, 맥윙 *판매 시간 : 10:30AM~4AM",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/03/Corp_PC_view772x530_%EB%A7%A5%EC%9C%99_combo-2pc.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "chicken",
+        "egg",
+        "soy",
+        "wheat",
+        "tomato",
+        "sulfites",
+        "shellfish"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 맥윙 2조각, 스위트칠리 소스, 스위트 앤 사워 소스, 케이준 소스. The drink you choose is not included; milk drinks add milk.",
+      "name": "맥윙™ 2조각 콤보",
+      "category": "사이드&디저트",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "짭조롬하게 시즈닝 된 바삭한 껍질과 쫄깃한 속살의 조화로운 맛, 맥윙 *판매 시간 : 10:30AM~4AM",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/03/Corp_PC_view772x530_%EB%A7%A5%EC%9C%99_combo-4pc.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "chicken",
+        "egg",
+        "soy",
+        "wheat",
+        "tomato",
+        "sulfites",
+        "shellfish"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 맥윙 4조각, 스위트칠리 소스, 스위트 앤 사워 소스, 케이준 소스. The drink you choose is not included; milk drinks add milk.",
+      "name": "맥윙™ 4조각 콤보",
+      "category": "사이드&디저트",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "바삭하고 촉촉한 치킨이 한 입에 쏙! 다양한 소스로 입맛에 맞게 즐겨보세요!",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1612402131024.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "soy",
+        "wheat",
+        "chicken",
+        "tomato",
+        "sulfites",
+        "egg",
+        "shellfish"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 맥너겟® 4조각, 스위트칠리 소스, 스위트 앤 사워 소스, 케이준 소스.",
+      "name": "맥너겟® 4조각",
+      "category": "사이드&디저트",
+      "allergen_gaps": []
+    },
+    {
+      "description": "바삭하고 촉촉한 치킨이 한 입에 쏙! 다양한 소스로 입맛에 맞게 즐겨보세요!",
+      "photo": "https://www.mcdonalds.co.kr/upload/2025/08/%EB%A7%A5%EB%84%88%EA%B2%9F%C2%AE6%EC%A1%B0%EA%B0%81.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "soy",
+        "wheat",
+        "chicken",
+        "tomato",
+        "sulfites",
+        "egg",
+        "shellfish"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 맥너겟® 6조각, 스위트칠리 소스, 스위트 앤 사워 소스, 케이준 소스.",
+      "name": "맥너겟® 6조각",
+      "category": "사이드&디저트",
+      "allergen_gaps": []
+    },
+    {
+      "description": "속이 꽉 찬 황금빛 바삭함! 자연 모짜렐라 치즈로 빈틈 없이 고소한 맥도날드 치즈스틱을 다양하게 즐겨보세요!",
+      "photo": "https://www.mcdonalds.co.kr/uploadFolder/product/prov_201902080435496530.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "골든 모짜렐라 치즈스틱 2조각",
+      "category": "사이드&디저트"
+    },
+    {
+      "description": "속이 꽉 찬 황금빛 바삭함! 자연 모짜렐라 치즈로 빈틈 없이 고소한 맥도날드 치즈스틱을 다양하게 즐겨보세요!",
+      "photo": "https://www.mcdonalds.co.kr/upload/2025/08/%EA%B3%A8%EB%93%A0_%EB%AA%A8%EC%A7%9C%EB%A0%90%EB%9D%BC_%EC%B9%98%EC%A6%88%EC%8A%A4%ED%8B%B1_4%EC%A1%B0%EA%B0%81.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "골든 모짜렐라 치즈스틱 4조각",
+      "category": "사이드&디저트"
+    },
+    {
+      "description": "통으로 썰어낸 감자를 맥도날드만의 노하우로 튀겨낸 남다른 맛과 바삭함! 맥도날드의 역사가 담긴 월드 클래스 후렌치 후라이",
+      "photo": "https://www.mcdonalds.co.kr/upload/2025/08/%ED%9B%84%EB%A0%8C%EC%B9%98_%ED%9B%84%EB%9D%BC%EC%9D%B4_Small.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "soy",
+        "tomato"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 후렌치 후라이 스몰, 케첩.",
+      "name": "후렌치 후라이 Small",
+      "category": "사이드&디저트",
+      "allergen_gaps": []
+    },
+    {
+      "description": "통으로 썰어낸 감자를 맥도날드만의 노하우로 튀겨낸 남다른 맛과 바삭함! 맥도날드의 역사가 담긴 월드 클래스 후렌치 후라이",
+      "photo": "https://www.mcdonalds.co.kr/upload/2025/08/%ED%9B%84%EB%A0%8C%EC%B9%98_%ED%9B%84%EB%9D%BC%EC%9D%B4_Medium.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "soy",
+        "tomato"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 후렌치 후라이 미디엄, 케첩.",
+      "name": "후렌치 후라이 Medium",
+      "category": "사이드&디저트",
+      "allergen_gaps": []
+    },
+    {
+      "description": "통으로 썰어낸 감자를 맥도날드만의 노하우로 튀겨낸 남다른 맛과 바삭함! 맥도날드의 역사가 담긴 월드 클래스 후렌치 후라이",
+      "photo": "https://www.mcdonalds.co.kr/upload/2025/08/%ED%9B%84%EB%A0%8C%EC%B9%98_%ED%9B%84%EB%9D%BC%EC%9D%B4_Large.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "soy",
+        "tomato"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 후렌치 후라이 라지, 케첩.",
+      "name": "후렌치 후라이 Large",
+      "category": "사이드&디저트",
+      "allergen_gaps": []
+    },
+    {
+      "description": "매콤한 치킨에 달콤한 화이트 마요 소스로 매콤달콤하게! 베이컨에 양상추, 또띠아까지 어우러져 씹는 맛까지 즐겁다!",
+      "photo": "https://www.mcdonalds.co.kr/uploadFolder/product/prov_201902080435011620.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "egg",
+        "soy",
+        "wheat",
+        "pork",
+        "chicken"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "상하이 치킨 스낵랩",
+      "category": "사이드&디저트"
+    },
+    {
+      "description": "부드러운 100% 닭안심살을 스파이시 시즈닝으로 매콤 바삭하게 튀겨낸 치킨 텐더! 2가지 소스로 입맛에 맞게 즐겨보세요!",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1612402252126.png",
+      "price": null,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "맥스파이시® 치킨 텐더",
+      "category": "사이드&디저트"
+    },
+    {
+      "description": "씹으면 바삭바삭, 속은 부드러운 감자의 고소함. *판매 시간: 새벽 4시 ~ 오전 10시 30분",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1742426888535.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "soy"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "해쉬 브라운",
+      "category": "사이드&디저트"
+    },
+    {
+      "description": "양배추, 당근, 양파가 상큼하고 크리미한 마요 드레싱과 어우러져 아삭하게 씹히는 샐러드",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1680761626050.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "egg",
+        "soy",
+        "shellfish"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "코울슬로",
+      "category": "사이드&디저트"
+    },
+    {
+      "description": "아침에 즐기는 크리스마스의 맛! 네 가지 치즈와 매쉬드 포테이토로 만든 프랑스의 겨울 요리 알리고에 향긋한 트러플 랜치 소스가 특징인 크리스마스 한정 머핀",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/11/Corp_PC_VIEW_772x530_26%ED%8A%B8%EB%9F%AC%ED%94%8C%EC%B9%98%EC%A6%88%EB%A8%B8%ED%95%80_EVB.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "egg",
+        "milk",
+        "soy",
+        "tomato",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 크리스마스 트러플 치즈 머핀, 해쉬 브라운. The drink you choose is not included; milk drinks add milk.",
+      "name": "크리스마스 트러플 치즈 머핀 세트",
+      "category": "맥모닝",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "100% 국내산 닭가슴살을 구워 담백한 그릴드 치킨 패티에 홀그레인 타르타르 소스를 더하고 부드러운 소프트 번으로 완성한 건강한 맥모닝!",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/06/Corp_PC_VIEW_772x530_%EA%B7%B8%EB%A6%B4%EB%93%9C%EC%B9%98%ED%82%A8%EB%AA%A8%EB%8B%9D%EB%B2%84%EA%B1%B0_%EC%BD%A4%EB%B3%B4_1.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "beef",
+        "chicken",
+        "egg",
+        "milk",
+        "soy",
+        "tomato",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "The drink you choose is not included; milk drinks add milk.",
+      "name": "그릴드 치킨 모닝 버거 콤보",
+      "category": "맥모닝",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "100% 국내산 닭가슴살을 구워 담백한 그릴드 치킨 패티에 홀그레인 타르타르 소스를 더하고 부드러운 소프트 번으로 완성한 건강한 맥모닝!",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/06/Corp_PC_VIEW_772x530_%EA%B7%B8%EB%A6%B4%EB%93%9C%EC%B9%98%ED%82%A8%EB%AA%A8%EB%8B%9D%EB%B2%84%EA%B1%B0_EVB_1.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "beef",
+        "chicken",
+        "egg",
+        "milk",
+        "soy",
+        "tomato",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 그릴드 치킨 모닝 버거, 해쉬 브라운. The drink you choose is not included; milk drinks add milk.",
+      "name": "그릴드 치킨 모닝 버거 세트",
+      "category": "맥모닝",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "100% 국내산 닭가슴살을 구워 담백한 그릴드 치킨 패티 2장에 홀그레인 타르타르 소스를 더하고 부드러운 소프트 번으로 완성한 건강한 맥모닝!",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/06/Corp_PC_VIEW_772x530_%EB%8D%94%EB%B8%94%EA%B7%B8%EB%A6%B4%EB%93%9C%EC%B9%98%ED%82%A8%EB%AA%A8%EB%8B%9D%EB%B2%84%EA%B1%B0_%EC%BD%A4%EB%B3%B4_1.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "beef",
+        "chicken",
+        "egg",
+        "milk",
+        "soy",
+        "tomato",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "The drink you choose is not included; milk drinks add milk.",
+      "name": "더블 그릴드 치킨 모닝 버거 콤보",
+      "category": "맥모닝",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "100% 국내산 닭가슴살을 구워 담백한 그릴드 치킨 패티 2장에 홀그레인 타르타르 소스를 더하고 부드러운 소프트 번으로 완성한 건강한 맥모닝!",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/06/Corp_PC_VIEW_772x530_%EB%8D%94%EB%B8%94%EA%B7%B8%EB%A6%B4%EB%93%9C%EC%B9%98%ED%82%A8%EB%AA%A8%EB%8B%9D%EB%B2%84%EA%B1%B0_EVB_1.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "beef",
+        "chicken",
+        "egg",
+        "milk",
+        "soy",
+        "tomato",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 더블 그릴드 치킨 모닝 버거, 해쉬 브라운. The drink you choose is not included; milk drinks add milk.",
+      "name": "더블 그릴드 치킨 모닝 버거 세트",
+      "category": "맥모닝",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "100% 아라비카로 내린 드립 커피와 갓 구워내 따뜻하고 신선한 베이컨 토마토 에그 머핀 세트 *판매 시간: 새벽 4시 ~ 오전 10시 30분",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1742427076140.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "egg",
+        "soy",
+        "wheat",
+        "pork",
+        "tomato"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 베이컨 토마토 에그 머핀, 해쉬 브라운. The drink you choose is not included; milk drinks add milk.",
+      "name": "베이컨 토마토 에그 머핀 세트",
+      "category": "맥모닝",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "100% 아라비카로 내린 드립 커피와 바삭바삭 고소한 해쉬 브라운, 신선한 에그 맥머핀으로 즐기는 제대로 된 아침 식사. 이제 맥모닝 세트로 아침을 깨워보세요. *판매 시간: 새벽 4시 ~ 오전 10시 30분",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1742427597295.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "egg",
+        "milk",
+        "soy",
+        "wheat",
+        "pork"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 에그 맥머핀, 해쉬 브라운. The drink you choose is not included; milk drinks add milk.",
+      "name": "에그 맥머핀 세트",
+      "category": "맥모닝",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "100% 아라비카로 내린 드립 커피와 바삭바삭 고소한 해쉬 브라운, 신선한 베이컨 에그 맥머핀으로 즐기는 제대로 된 아침 식사. 이제 맥모닝 세트로 아침을 깨워보세요. *판매 시간: 새벽 4시 ~ 오전 10시 30분",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1742427316786.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "egg",
+        "milk",
+        "soy",
+        "wheat",
+        "pork"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 베이컨 에그 맥머핀, 해쉬 브라운. The drink you choose is not included; milk drinks add milk.",
+      "name": "베이컨 에그 맥머핀 세트",
+      "category": "맥모닝",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "100% 아라비카로 내린 드립 커피와 신선한 소시지 에그 맥머핀, 커피 한 잔 가격으로 가볍게 즐기는 맥모닝 콤보! *판매 시간: 새벽 4시 ~ 오전 10시 30분",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1677677701120.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "egg",
+        "milk",
+        "soy",
+        "wheat",
+        "pork"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "The drink you choose is not included; milk drinks add milk.",
+      "name": "소시지 에그 맥머핀 콤보",
+      "category": "맥모닝",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "100% 아라비카로 내린 드립 커피와 바삭바삭 고소한 해쉬 브라운, 신선한 소시지 에그 맥머핀으로 즐기는 제대로 된 아침 식사. 이제 맥모닝 세트로 아침을 깨워보세요. *판매 시간: 새벽 4시 ~ 오전 10시 30분",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1742427539029.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "egg",
+        "milk",
+        "soy",
+        "wheat",
+        "pork"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 소시지 에그 맥머핀, 해쉬 브라운. The drink you choose is not included; milk drinks add milk.",
+      "name": "소시지 에그 맥머핀 세트",
+      "category": "맥모닝",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "100% 아라비카로 내린 드립 커피와 바삭한 치킨 패티와 고소한 치즈로 아침에도 든든하게! *판매 시간: 새벽 4시 ~ 오전 10시 30분",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1742427704912.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "egg",
+        "milk",
+        "soy",
+        "wheat",
+        "chicken"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": "Added up from its parts: 치킨 치즈 머핀, 해쉬 브라운. The drink you choose is not included; milk drinks add milk.",
+      "name": "치킨 치즈 머핀 세트",
+      "category": "맥모닝",
+      "allergen_gaps": [
+        "음료"
+      ]
+    },
+    {
+      "description": "부드러운 계란, 바삭바삭한 베이컨과 고소한 치즈가 갓 구워진 따뜻한 맥머핀 *판매 시간: 새벽 4시 ~ 오전 10시 30분",
+      "photo": "https://www.mcdonalds.co.kr/uploadFolder/product/prov_201901290309065310.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "egg",
+        "milk",
+        "soy",
+        "wheat",
+        "pork"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "베이컨 에그 맥머핀",
+      "category": "해피밀"
+    },
+    {
+      "description": "캐나디안 스타일 베이컨과 계란의 클래식한 만남, 맥도날드의 아침을 탄생하게 한 바로 그 메뉴. *판매 시간: 새벽 4시 ~ 오전 10시 30분",
+      "photo": "https://www.mcdonalds.co.kr/uploadFolder/product/prov_201901290308474630.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "egg",
+        "milk",
+        "soy",
+        "wheat",
+        "pork"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "에그 맥머핀",
+      "category": "해피밀"
+    },
+    {
+      "description": "잉글리쉬 머핀 위에 먹음직스럽게 올려진 치즈와 계란, 그리고 촉촉한 소시지 패티의 맛있는 조화! *판매 시간: 새벽 4시 ~ 오전 10시 30분",
+      "photo": "https://www.mcdonalds.co.kr/uploadFolder/product/prov_201903190244458360.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "egg",
+        "milk",
+        "soy",
+        "wheat",
+        "pork"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "소시지 에그 맥머핀",
+      "category": "해피밀"
+    },
+    {
+      "description": "부드럽게 구워낸 핫케이크에 향긋한 버터와 달콤한 시럽을 살며시 부어 오늘 하루도 기분 좋게 시작하세요. *판매 시간: 새벽 4시 ~ 오전 10시 30분",
+      "photo": "https://www.mcdonalds.co.kr/uploadFolder/product/prov_201902111059484930.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "egg",
+        "milk",
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "핫케익 2조각",
+      "category": "해피밀"
+    },
+    {
+      "description": "달콤하고 신선한 파인애플을 간편하게 즐길 수 있는 과일 간식",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1720153394293.png",
+      "price": null,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "후룻볼 파인애플",
+      "category": "해피밀"
+    },
+    {
+      "description": "활력을 되찾아주는 깔끔한 미네랄 생수.",
+      "photo": "https://www.mcdonalds.co.kr/uploadFolder/product/prov_201901290258201760.png",
+      "price": null,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "생수",
+      "category": "해피밀"
+    },
+    {
+      "description": "정상적인 면역기능에 필요한 아연이 풍부한, 세계 1위 미닛메이드의 오렌지 주스",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1734681316004.png",
+      "price": null,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "오렌지 주스",
+      "category": "해피밀"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피로 더 신선하게! 더 풍부하게!",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1677680290018.png",
+      "price": null,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "아메리카노 Medium",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피로 더 신선하게! 더 풍부하게!",
+      "photo": "https://www.mcdonalds.co.kr/upload/2025/08/%EC%95%84%EB%A9%94%EB%A6%AC%EC%B9%B4%EB%85%B8_Large.png",
+      "price": null,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "아메리카노 Large",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피로 더 신선하게! 더 풍부하게! 이제 디카페인으로도 즐겨보세요! *일부 매장 판매 제외",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1677679725954.png",
+      "price": null,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "디카페인 아메리카노 Medium",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피로 더 신선하게! 더 풍부하게! 이제 디카페인으로도 즐겨보세요! *일부 매장 판매 제외",
+      "photo": "https://www.mcdonalds.co.kr/upload/2025/08/%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8_%EC%95%84%EB%A9%94%EB%A6%AC%EC%B9%B4%EB%85%B8_Large.png",
+      "price": null,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "디카페인 아메리카노 Large",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피로 더 신선하게! 더 풍부하게!",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1610887631017.png",
+      "price": null,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "아이스 아메리카노 Medium",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피로 더 신선하게! 더 풍부하게!",
+      "photo": "https://www.mcdonalds.co.kr/upload/2025/08/%EC%95%84%EC%9D%B4%EC%8A%A4%EC%95%84%EB%A9%94%EB%A6%AC%EC%B9%B4%EB%85%B8_%EB%9D%BC%EC%A7%80.png",
+      "price": null,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "아이스 아메리카노 Large",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피로 더 신선하게! 더 풍부하게! 이제 디카페인으로도 즐겨보세요! *일부 매장 판매 제외",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1610889486625.png",
+      "price": null,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "디카페인 아이스 아메리카노 Medium",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피로 더 신선하게! 더 풍부하게! 이제 디카페인으로도 즐겨보세요! *일부 매장 판매 제외",
+      "photo": "https://www.mcdonalds.co.kr/upload/2025/08/%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8_%EC%95%84%EC%9D%B4%EC%8A%A4_%EC%95%84%EB%A9%94%EB%A6%AC%EC%B9%B4%EB%85%B8_Large.png",
+      "price": null,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "디카페인 아이스 아메리카노 Large",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피가 신선한 우유를 만나 더 신선하고 부드럽게!",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1677680118201.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "카페라떼 Medium",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피가 신선한 우유를 만나 더 신선하고 부드럽게!",
+      "photo": "https://www.mcdonalds.co.kr/upload/2025/08/%EC%B9%B4%ED%8E%98%EB%9D%BC%EB%96%BC_Large.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "카페라떼 Large",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피가 신선한 우유를 만나 더 신선하고 부드럽게! 이제 디카페인으로도 즐겨보세요! *일부 매장 판매 제외",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1677679216326.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "디카페인 카페라떼 Medium",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피가 신선한 우유를 만나 더 신선하고 부드럽게! 이제 디카페인으로도 즐겨보세요! *일부 매장 판매 제외",
+      "photo": "https://www.mcdonalds.co.kr/upload/2025/08/%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8_%EC%B9%B4%ED%8E%98%EB%9D%BC%EB%96%BC_%EB%9D%BC%EC%A7%80png.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "디카페인 카페라떼 Large",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피가 신선한 우유를 만나 더 신선하고 부드럽게!",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1610885477469.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "아이스 카페라떼 Medium",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피가 신선한 우유를 만나 더 신선하고 부드럽게!",
+      "photo": "https://www.mcdonalds.co.kr/upload/2025/08/%EC%95%84%EC%9D%B4%EC%8A%A4_%EC%B9%B4%ED%8E%98%EB%9D%BC%EB%96%BC_Large.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "아이스 카페라떼 Large",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피가 신선한 우유를 만나 더 신선하고 부드럽게! 이제 디카페인으로도 즐겨보세요! *일부 매장 판매 제외",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1610887233610.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "디카페인 아이스 카페라떼 Medium",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피가 신선한 우유를 만나 더 신선하고 부드럽게! 이제 디카페인으로도 즐겨보세요! *일부 매장 판매 제외",
+      "photo": "https://www.mcdonalds.co.kr/upload/2025/08/%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8_%EC%95%84%EC%9D%B4%EC%8A%A4_%EC%B9%B4%ED%8E%98%EB%9D%BC%EB%96%BC_Large.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "디카페인 아이스 카페라떼 Large",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피의 진한 맛과 향, 1A등급 우유, 그리고 천연 바닐라 향으로 달콤함까지!",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1677678794782.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "바닐라 라떼 Medium",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피의 진한 맛과 향, 1A등급 우유, 그리고 천연 바닐라 향으로 달콤함까지!",
+      "photo": "https://www.mcdonalds.co.kr/upload/2025/08/%EB%B0%94%EB%8B%90%EB%9D%BC%EB%9D%BC%EB%96%BC_%EB%9D%BC%EC%A7%80png.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "바닐라 라떼 Large",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피의 진한 맛과 향, 1A등급 우유, 그리고 천연 바닐라 향으로 달콤함까지! 이제 디카페인으로도 즐겨보세요! *일부 매장 판매 제외",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/02/Corp_PC_VIEW_772x530_%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8_%EB%B0%94%EB%8B%90%EB%9D%BC%EB%9D%BC%EB%97%B4_M.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "디카페인 바닐라 라떼 Medium",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피의 진한 맛과 향, 1A등급 우유, 그리고 천연 바닐라 향으로 달콤함까지! 이제 디카페인으로도 즐겨보세요! *일부 매장 판매 제외",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/02/Corp_PC_VIEW_772x530_%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8_%EB%B0%94%EB%8B%90%EB%9D%BC%EB%9D%BC%EB%97%B4_L.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "디카페인 바닐라 라떼 Large",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피의 진한 맛과 향, 1A등급 우유, 그리고 천연 바닐라 향으로 달콤함까지!",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1654652269651.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "아이스 바닐라 라떼 Medium",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피의 진한 맛과 향, 1A등급 우유, 그리고 천연 바닐라 향으로 달콤함까지!",
+      "photo": "https://www.mcdonalds.co.kr/upload/2025/08/%EC%95%84%EC%9D%B4%EC%8A%A4%EB%B0%94%EB%8B%90%EB%9D%BC%EB%9D%BC%ED%85%8C_%EB%9D%BC%EC%A7%80.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "아이스 바닐라 라떼 Large",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피의 진한 맛과 향, 1A등급 우유, 그리고 천연 바닐라 향으로 달콤함까지! 이제 디카페인으로도 즐겨보세요! *일부 매장 판매 제외",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/02/Corp_PC_VIEW_772x530_%EB%B0%94%EB%8B%90%EB%9D%BC%EB%9D%BC%EB%96%BC_%EB%94%94%EC%B9%B4%ED%8E%98_M.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "디카페인 아이스 바닐라 라떼 Medium",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피의 진한 맛과 향, 1A등급 우유, 그리고 천연 바닐라 향으로 달콤함까지! 이제 디카페인으로도 즐겨보세요! *일부 매장 판매 제외",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/02/Corp_PC_VIEW_772x530_%EB%B0%94%EB%8B%90%EB%9D%BC%EB%9D%BC%EB%96%BC_%EB%94%94%EC%B9%B4%ED%8E%98_L.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "디카페인 아이스 바닐라 라떼 Large",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피로 추출한 에스프레소 위에 갓 만든 우유 거품으로 더 부드럽게!",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1677679951061.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "카푸치노 Medium",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피로 추출한 에스프레소 위에 갓 만든 우유 거품으로 더 부드럽게!",
+      "photo": "https://www.mcdonalds.co.kr/upload/2025/08/%EC%B9%B4%ED%91%B8%EC%B9%98%EB%85%B8_Large.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "카푸치노 Large",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피로 추출한 에스프레소 위에 갓 만든 우유 거품으로 더 부드럽게! 이제 디카페인으로도 즐겨보세요! *일부 매장 판매 제외",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1677679486199.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "디카페인 카푸치노 Medium",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "바로 내린 100% 친환경 커피로 추출한 에스프레소 위에 갓 만든 우유 거품으로 더 부드럽게! 이제 디카페인으로도 즐겨보세요! *일부 매장 판매 제외",
+      "photo": "https://www.mcdonalds.co.kr/upload/2025/08/%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8_%EC%B9%B4%ED%91%B8%EC%B9%98%EB%85%B8_Large.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "milk"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "디카페인 카푸치노 Large",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "100% 아라비카 원두를 드립 커피의 부드러움으로 만나보세요.",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1677680459621.png",
+      "price": null,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "드립 커피 Medium",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "100% 아라비카 원두를 드립 커피의 부드러움으로 만나보세요.",
+      "photo": "https://www.mcdonalds.co.kr/upload/2025/08/%EB%93%9C%EB%A6%BD_%EC%BB%A4%ED%94%BC_Large.png",
+      "price": null,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "드립 커피 Large",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "100% 아라비카로 풍부한 아로마의 드립 커피를 시원하게 만나보세요!",
+      "photo": "https://www.mcdonalds.co.kr/upload/product/pcfile/1610889861261.png",
+      "price": null,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "아이스 드립 커피 Medium",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "100% 아라비카로 풍부한 아로마의 드립 커피를 시원하게 만나보세요!",
+      "photo": "https://www.mcdonalds.co.kr/upload/2025/08/%EC%95%84%EC%9D%B4%EC%8A%A4_%EB%93%9C%EB%A6%BD_%EC%BB%A4%ED%94%BC_Large.png",
+      "price": null,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "아이스 드립 커피 Large",
+      "category": "맥카페&음료"
+    },
+    {
+      "description": "애플 파이 하면 생각나는 바로 그 맛! 바삭한 파이 속 사과 과육이 듬뿍! 달콤 바삭! 맥도날드 애플 파이를 시즌 한정 해피 스낵가로 만나보세요! *판매 시간 : 10:30AM~4AM",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/09/Corp_PC_View_772x530_26_%ED%95%B4%ED%94%BC%EC%8A%A4%EB%82%B54Q_%EC%95%A0%ED%94%8C%ED%8C%8C%EC%9D%B4.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "soy",
+        "wheat"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "애플 파이",
+      "category": "해피 스낵"
+    },
+    {
+      "description": "한국인의 입맛에 딱 맞는 불고기 소스에 잘 재운 패티와 고소한 마요네즈, 신선한 양상추의 맛있는 조합! 한국 맥도날드에서만 맛볼 수 있는 불고기 버거를 해피 스낵 할인가 2500원으로 만나보세요! *판매 시간 : 10:30AM~4AM",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/08/Corp_PC_View_%EB%B6%88%EA%B3%A0%EA%B8%B0%EB%B2%84%EA%B1%B0_772x530_26%ED%95%B4%ED%94%BC%EC%8A%A4%EB%82%B52Q_ver2_1.png",
+      "price": null,
+      "ingredients": [],
+      "contains": [
+        "egg",
+        "soy",
+        "wheat",
+        "pork",
+        "shellfish"
+      ],
+      "may_contain": [],
+      "allergen_source": "McDonald's Korea allergen table (mcdonalds.co.kr)",
+      "allergen_note": null,
+      "name": "불고기 버거",
+      "category": "해피 스낵"
+    },
+    {
+      "description": "청량한 맛은 살리면서 설탕과 칼로리를 제로로 줄인 스프라이트 제로! 해피 스낵 할인으로 더 가볍게 즐겨보세요",
+      "photo": "https://www.mcdonalds.co.kr/upload/2026/09/Corp_PC_View_772x530_26_%ED%95%B4%ED%94%BC%EC%8A%A4%EB%82%B54Q_%EC%8A%A4%ED%94%84%EB%9D%BC%EC%9D%B4%ED%8A%B8_%EC%A0%9C%EB%A1%9C.png",
+      "price": null,
+      "ingredients": [],
+      "contains": null,
+      "may_contain": null,
+      "allergen_source": null,
+      "allergen_note": null,
+      "name": "스프라이트 제로 Medium",
+      "category": "해피 스낵"
+    }
+  ]
+}

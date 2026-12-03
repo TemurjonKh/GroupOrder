@@ -18,4 +18,5 @@ export const CHAINS = [
   { restaurant: "Mom's Touch", match: /맘스터치|mom'?s ?touch/i },
   { restaurant: "Gong Cha", match: /공차|gong ?cha/i },
   { restaurant: "Compose Coffee", match: /컴포즈|compose/i },
+  { restaurant: "McDonald's", match: /맥도날드|mcdonald/i },
 ];
