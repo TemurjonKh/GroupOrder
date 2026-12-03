@@ -86,7 +86,7 @@ export function NotificationPopups() {
       {canAsk && (
         <div className="rounded-[20px] border border-line bg-surface p-4 text-sm shadow-lift">
           <p className="font-semibold">{t("Get a pop-up when lunch is ordered?", "점심이 주문되면 알림을 받을까요?")}</p>
-          <p className="mt-0.5 text-muted">{t("Also for reminders and changes to your picks, while GroupOrder is open.", "GroupOrder가 열려 있는 동안 리마인더와 메뉴 변경도 알려 드려요.")}</p>
+          <p className="mt-0.5 text-muted">{t("Also for reminders and changes to your picks, while Bapgo is open.", "밥고가 열려 있는 동안 리마인더와 메뉴 변경도 알려 드려요.")}</p>
           <div className="mt-3 flex gap-2">
             <button type="button" onClick={turnOn} className="min-h-11 cursor-pointer rounded-full bg-accent px-4 font-semibold text-on-accent">{t("Turn on", "켜기")}</button>
             <button type="button" onClick={() => { write(ASKED_KEY, "1"); setAnswered(true); }} className="min-h-11 cursor-pointer rounded-full px-4 font-semibold text-muted hover:bg-soft">{t("Not now", "나중에")}</button>

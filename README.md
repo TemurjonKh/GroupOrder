@@ -1,4 +1,4 @@
-# GroupOrder
+# Bapgo (밥고)
 
 Group lunch ordering. Members of a group pick a dish, every pick shows live, and the leader
 finalizes one clean summary per restaurant to place in Baemin, Coupang Eats or by phone.
@@ -201,7 +201,7 @@ distance or price. "No pork or alcohol" is not halal: no brand here says how its
 ## Languages
 
 The KOR / ENG switch at the top right is kept in a cookie. In English, dishes, menu sections and
-restaurants show the names in `supabase/menus/translations/en.json` (translated for GroupOrder;
+restaurants show the names in `supabase/menus/translations/en.json` (translated for Bapgo;
 a missing one shows the original), and Korean-only dish descriptions are hidden. In Korean, the
 original names show and chains use their Korean names. Text sent to a restaurant (the copied order)
 always keeps the restaurant's own dish names. To add translations, edit that file, run
@@ -216,7 +216,7 @@ They are stored in `public/kinds` and `public/emoji`.
 ## Front page
 
 Logged-out visitors see a front page (`src/components/landing.tsx`) instead of the login form:
-what GroupOrder does, three steps, features, where the menus come from, an FAQ and a sign-up
+what Bapgo does, three steps, features, where the menus come from, an FAQ and a sign-up
 button that leads straight to creating a group. Its numbers (restaurants, dishes) are read live
 from the database, and the example board uses real dishes and prices; there are no invented
 testimonials. `src/app/opengraph-image.png` is the picture shown when the link is shared in

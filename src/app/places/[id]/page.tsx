@@ -65,7 +65,7 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
             <p className="mt-2 max-w-[65ch] text-sm text-muted"><MenuSource restaurant={menu} /></p>
           ) : (
             <p className="mt-2 max-w-[65ch] text-muted">
-              {t("No menu yet. Neither the restaurant nor a listing site that allows GroupOrder to read it publishes one.", "아직 메뉴가 없습니다. 식당도, GroupOrder가 읽을 수 있는 사이트도 메뉴를 공개하지 않았습니다.")}
+              {t("No menu yet. Neither the restaurant nor a listing site that allows Bapgo to read it publishes one.", "아직 메뉴가 없습니다. 식당도, 밥고가 읽을 수 있는 사이트도 메뉴를 공개하지 않았습니다.")}
             </p>
           )}
 

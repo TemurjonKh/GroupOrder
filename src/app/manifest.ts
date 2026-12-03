@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "GroupOrder",
-    short_name: "GroupOrder",
+    name: "Bapgo",
+    short_name: "Bapgo",
     description: "Pick lunch together.",
     start_url: "/",
     display: "standalone",

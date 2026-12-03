@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-// The front page is public: logged-out visitors see what GroupOrder is, logged-in ones their groups.
+// The front page is public: logged-out visitors see what Bapgo is, logged-in ones their groups.
 const PUBLIC_PATHS = ["/", "/login", "/signup", "/auth/callback"];
 
 // Refreshes the login session on every request and sends logged-out visitors to /login.
@@ -10,7 +10,7 @@ export async function proxy(request: NextRequest) {
   // They are read at build time: after adding them in Vercel, redeploy.
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
     return new NextResponse(
-      "GroupOrder is not set up yet: NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY are missing.\n"
+      "Bapgo is not set up yet: NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY are missing.\n"
         + "Add both in Vercel (Settings > Environment Variables), then redeploy.\n",
       { status: 503, headers: { "content-type": "text/plain; charset=utf-8" } },
     );

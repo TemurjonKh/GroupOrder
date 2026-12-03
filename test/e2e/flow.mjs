@@ -65,7 +65,7 @@ const temur = await person();
 const minji = await person({ viewport: { width: 390, height: 800 } });
 const dana = await person();
 
-await step("logged-out front page explains GroupOrder and leads to sign-up", async () => {
+await step("logged-out front page explains Bapgo and leads to sign-up", async () => {
   await temur.goto(BASE);
   await temur.getByRole("heading", { level: 1, name: /Team lunch/ }).waitFor();
   const start = temur.getByRole("link", { name: /Start a free group/ }).first();
@@ -633,9 +633,9 @@ await step("KOR / ENG switch changes the interface and the dish names", async ()
 await step("log out returns to login and blocks pages", async () => {
   await temur.goto(BASE);
   await temur.getByRole("button", { name: "Log out" }).click();
-  await see(temur, "Log in to GroupOrder");
+  await see(temur, "Log in to Bapgo");
   await temur.goto(`${BASE}/g/${CODE}`);
-  await see(temur, "Log in to GroupOrder");
+  await see(temur, "Log in to Bapgo");
 });
 
 await browser.close();

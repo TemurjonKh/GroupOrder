@@ -1,4 +1,4 @@
-// Only shows GroupOrder's notices and opens the round when one is tapped. It caches nothing and
+// Only shows Bapgo's notices and opens the round when one is tapped. It caches nothing and
 // does not touch page requests.
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));

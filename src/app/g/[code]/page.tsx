@@ -6,6 +6,7 @@ import { remindNoAnswer, removeMyPick, repeatLastPick, setAnswer } from "@/app/a
 import { ActionForm } from "@/components/action-form";
 import { LiveRefresh, ShareButton } from "@/components/client-bits";
 import { FavouriteButton } from "@/components/favourite-button";
+import { LunchTable } from "@/components/lunch-table";
 import { MembersPanel, type SuggestedRestaurant } from "@/components/members-panel";
 import { SharesCard } from "@/components/organizer";
 import { RestaurantFinder } from "@/components/restaurant-finder";
@@ -74,6 +75,7 @@ export default async function GroupPage({ params }: { params: Promise<{ code: st
             : canAnswer && <Link href={`/g/${code}/my-pick`} className={`${buttonStyles.primary} min-h-12`}>{t("Edit my picks", "내 메뉴 수정")}</Link>}
         </StickyBar>
       )}
+      <LunchTable answers={answers} round={round} userId={userId} />
       <div className="flex flex-wrap gap-2">
         <ShareButton title={group.name} text={shareText} url={inviteUrl} />
         {group.chat_link && (

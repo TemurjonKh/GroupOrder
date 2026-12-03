@@ -14,9 +14,9 @@ const DESCRIPTION = "Share one link, everyone picks their own lunch from any res
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: "GroupOrder: team lunch, sorted in one link", template: "%s · GroupOrder" },
+  title: { default: "Bapgo: lunch is better together", template: "%s · Bapgo" },
   description: DESCRIPTION,
-  openGraph: { type: "website", siteName: "GroupOrder", title: "GroupOrder: team lunch, sorted in one link", description: DESCRIPTION, locale: "en_US", alternateLocale: ["ko_KR"] },
+  openGraph: { type: "website", siteName: "Bapgo", title: "Bapgo: lunch is better together", description: DESCRIPTION, locale: "en_US", alternateLocale: ["ko_KR"] },
   twitter: { card: "summary_large_image" },
 };
 export const viewport: Viewport = {

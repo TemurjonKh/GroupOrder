@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CaretDown, Check, HourglassMedium, Prohibit } from "@phosphor-icons/react/ssr";
 import { LangSwitch } from "./lang";
-import { BrandLogo, DishPhoto, buttonStyles } from "./ui";
+import { BrandLogo, DishPhoto, Logo, buttonStyles } from "./ui";
 import { getRestaurants } from "@/lib/data";
 import { getT } from "@/lib/i18n";
 import { dishName, restaurantName, type T } from "@/lib/names";
@@ -17,7 +17,7 @@ const STICKERS: [string, string, number, number][] = [
   ["/kinds/dessert.png", "-right-4 -bottom-14 sm:-right-10", 76, 3],
 ];
 
-/** The front page for visitors who are not logged in: what GroupOrder is, and one way to start. */
+/** The front page for visitors who are not logged in: what Bapgo is, and one way to start. */
 export async function Landing() {
   const { lang, t } = await getT();
   const restaurants = await getRestaurants();
@@ -33,7 +33,7 @@ export async function Landing() {
     <div className="overflow-x-clip">
       <header className="sticky top-0 z-20 border-b border-line/60 bg-page/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
-          <Link href="/" className="font-display text-xl font-extrabold tracking-tight sm:text-2xl">Group<span className="text-accent">Order</span></Link>
+          <Link href="/" aria-label="Bapgo home"><Logo className="text-2xl" /></Link>
           <div className="flex items-center gap-1 sm:gap-2">
             <LangSwitch />
             <Link href="/login" className="hidden min-h-11 items-center rounded-full px-4 text-sm font-semibold text-muted transition-colors hover:bg-soft hover:text-ink sm:inline-flex">{t("Log in", "로그인")}</Link>
@@ -50,11 +50,11 @@ export async function Landing() {
               <Image src="/emoji/plate.png" alt="" width={20} height={20} /> {t("For teams, clubs and classmates near Inha", "인하대 근처 팀, 동아리, 친구들을 위해")}
             </p>
             <h1 className="mt-5 font-display text-5xl leading-[1.02] font-extrabold tracking-tight sm:text-6xl lg:text-7xl">
-              {t("Team lunch,", "팀 점심,")}<br /><span className="text-accent">{t("sorted in one link.", "링크 하나로 끝.")}</span>
+              {t("Lunch is better", "점심은 같이")}<br /><span className="text-accent">{t("together. 밥고!", "먹어야 맛있죠. 밥고!")}</span>
             </h1>
             <p className="mt-5 max-w-[34rem] text-lg leading-relaxed text-muted">
-              {t("Share one link. Everyone picks their own dish from any restaurant nearby, with their allergies checked. The leader gets one tidy order with every price added up.",
-                "링크 하나만 공유하세요. 각자 근처 어느 식당에서든 메뉴를 고르고, 알레르기도 확인됩니다. 리더는 가격까지 합쳐진 깔끔한 주문서 하나를 받아요.")}
+              {t("Bapgo (밥고, \"let's go eat\") gets your coworkers to the same table without the group-chat chaos. Share one link. Everyone picks their own dish from any restaurant nearby, with their allergies checked. The leader gets one tidy order with every price added up.",
+                "밥고는 단톡방 혼란 없이 동료들과 한 테이블에 모이게 해 줘요. 링크 하나만 공유하세요. 각자 근처 어느 식당에서든 메뉴를 고르고, 알레르기도 확인됩니다. 리더는 가격까지 합쳐진 깔끔한 주문서 하나를 받아요.")}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link href={SIGN_UP} className={`${buttonStyles.primary} min-h-13! px-7! text-base!`}>
@@ -81,7 +81,7 @@ export async function Landing() {
         </section>
 
         {/* Proof: real, checkable numbers rather than invented quotes. */}
-        <section aria-label={t("GroupOrder in numbers", "숫자로 보는 GroupOrder")} className="border-y border-line bg-surface">
+        <section aria-label={t("Bapgo in numbers", "숫자로 보는 밥고")} className="border-y border-line bg-surface">
           <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-8 sm:px-6 md:grid-cols-4">
             {[
               [String(restaurants.length), t("restaurants with real menus", "실제 메뉴가 있는 식당")],
@@ -103,8 +103,8 @@ export async function Landing() {
           <div>
             <h2 className="font-display text-4xl leading-tight font-extrabold tracking-tight md:text-5xl">{t("Lunch in the group chat is chaos.", "단톡방 점심 주문은 늘 혼란이죠.")}</h2>
             <p className="mt-4 max-w-[34rem] text-lg leading-relaxed text-muted">
-              {t("Forty messages to decide on one order, someone's allergy lost on the way, and two people who never answered. GroupOrder puts it all on one live board instead.",
-                "주문 하나 정하는 데 메시지 40개, 누군가의 알레르기는 묻히고, 끝까지 답 없는 두 사람. GroupOrder는 이걸 실시간 보드 하나로 정리해요.")}
+              {t("Forty messages to decide on one order, someone's allergy lost on the way, and two people who never answered. Bapgo puts it all on one live board instead, so you can get back to the fun part: eating together.",
+                "주문 하나 정하는 데 메시지 40개, 누군가의 알레르기는 묻히고, 끝까지 답 없는 두 사람. 밥고는 이걸 실시간 보드 하나로 정리해요.")}
             </p>
           </div>
           <ul aria-label={t("A typical lunch chat", "흔한 점심 단톡방")} className="space-y-3">
@@ -186,7 +186,7 @@ export async function Landing() {
             {[
               [t("Is it free?", "무료인가요?"), t("Yes. Creating a group, inviting people and picking lunch are all free.", "네. 그룹 만들기, 초대, 메뉴 고르기 모두 무료예요.")],
               [t("Do we need to install an app?", "앱을 설치해야 하나요?"), t("No. It works in any phone or computer browser. Open the link and pick.", "아니요. 휴대폰이나 컴퓨터 브라우저에서 바로 돼요. 링크를 열고 고르면 끝.")],
-              [t("Does GroupOrder pay for or deliver the food?", "결제나 배달도 해 주나요?"), t("Not yet. It collects everyone's picks and gives the leader a clean list per restaurant to order by phone, in person or in a delivery app.", "아직은 아니에요. 모두의 메뉴를 모아 식당별로 정리해 드리면, 리더가 전화나 방문, 배달앱으로 주문해요.")],
+              [t("Does Bapgo pay for or deliver the food?", "결제나 배달도 해 주나요?"), t("Not yet. It collects everyone's picks and gives the leader a clean list per restaurant to order by phone, in person or in a delivery app.", "아직은 아니에요. 모두의 메뉴를 모아 식당별로 정리해 드리면, 리더가 전화나 방문, 배달앱으로 주문해요.")],
               [t("How reliable is the allergy check?", "알레르기 확인은 얼마나 믿을 수 있나요?"), t("It uses each brand's published allergen list. Missing data is shown as “no data”, never as safe, so always ask the store if it matters.", "각 브랜드가 공개한 알레르기 표를 사용해요. 정보가 없으면 안전이 아니라 “정보 없음”으로 보여 주니, 중요하다면 꼭 매장에 확인하세요.")],
               [t("Which area does it cover?", "어느 지역에서 쓸 수 있나요?"), t("For now, restaurants within about 2 km of Inha University in Incheon. Chains work anywhere.", "지금은 인천 인하대 주변 약 2km 식당이에요. 프랜차이즈는 어디서든 쓸 수 있어요.")],
               [t("Who can see what I can't eat?", "내가 못 먹는 음식은 누가 볼 수 있나요?"), t("Only you. Your food needs are private; your group just sees your dishes.", "나만 볼 수 있어요. 식단 정보는 비공개이고, 그룹에는 고른 메뉴만 보여요.")],
@@ -216,7 +216,7 @@ export async function Landing() {
 
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p><span className="font-display font-extrabold text-ink">Group<span className="text-accent">Order</span></span> · {t("Lunch, picked together.", "점심, 함께 고르기.")}</p>
+          <p className="flex items-center gap-2"><Logo className="text-lg text-ink" /> · {t("Lunch is better together.", "점심은 같이 먹어야 맛있죠.")}</p>
           <p className="text-xs">{t("Map © OpenStreetMap contributors · Illustrations: Microsoft Fluent Emoji (MIT)", "지도 © OpenStreetMap 기여자 · 일러스트: Microsoft Fluent Emoji (MIT)")}</p>
         </div>
       </footer>

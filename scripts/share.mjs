@@ -1,4 +1,4 @@
-// npm run share: serves GroupOrder from this computer to other people, with no Supabase or Vercel.
+// npm run share: serves Bapgo from this computer to other people, with no Supabase or Vercel.
 //
 // It builds the production app, runs it on the local database (.local, the same one
 // npm run dev:local uses, so stop that first) and prints:
@@ -63,7 +63,7 @@ let tunnel = null;
 function report(publicUrl) {
   console.log(`
 ==================================================================
- GroupOrder is shared from this computer.
+ Bapgo is shared from this computer.
 
  On this computer:   http://localhost:${PORT}
  Same Wi-Fi:         ${wifi.join("  ") || "(no network found)"}

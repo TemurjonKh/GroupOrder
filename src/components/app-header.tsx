@@ -6,7 +6,7 @@ import { BottomTabs, HeaderNav } from "./client-bits";
 import { LangSwitch } from "./lang";
 import { getT } from "@/lib/i18n";
 import { NotificationPopups } from "./notification-popups";
-import { Avatar, buttonStyles } from "./ui";
+import { Avatar, Logo, buttonStyles } from "./ui";
 
 const MAX_BADGE = 20;
 
@@ -30,8 +30,8 @@ export async function AppHeader() {
     <header className="sticky top-0 z-20 border-b border-line bg-page/85 backdrop-blur-md print:hidden">
       <div className="flex h-16 w-full items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
         <div className="flex items-center gap-4">
-          <Link href="/" className="font-display text-lg font-extrabold tracking-tight sm:text-2xl">
-            Group<span className="text-accent">Order</span>
+          <Link href="/" aria-label="Bapgo home">
+            <Logo className="text-xl sm:text-2xl" />
           </Link>
           <HeaderNav links={LINKS} className="hidden md:flex" />
         </div>

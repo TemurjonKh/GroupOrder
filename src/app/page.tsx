@@ -27,6 +27,18 @@ type Note = {
 };
 
 const TURNS = ["-8deg", "5deg", "-4deg", "7deg", "-6deg"];
+
+/** The hour in Seoul, for a greeting that fits the moment. Kept out of the component, which must render the same each time. */
+function seoulHour() {
+  return Number(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", hour: "numeric", hourCycle: "h23" }).format(new Date()));
+}
+function greeting(hour: number, t: (en: string, ko: string) => string) {
+  if (hour < 10) return [t("Good morning! ☀️", "좋은 아침이에요! ☀️"), t("Lunch plans start here.", "점심 약속은 여기서부터."), t("Who's in for lunch today?", "오늘 점심 같이 할 사람?")];
+  if (hour < 11) return [t("Almost lunch time ⏰", "곧 점심시간 ⏰"), t("What's for lunch?", "오늘 점심 뭐 먹지?"), t("Pick now, eat together at noon.", "지금 고르고, 12시에 같이 먹어요.")];
+  if (hour < 14) return [t("It's lunch o'clock! 🍜", "점심시간이에요! 🍜"), t("Let's go eat!", "밥 먹으러 고!"), t("Grab your coworkers. 맛점하세요!", "동료들과 함께, 맛점하세요!")];
+  if (hour < 18) return [t("Afternoon slump? ☕", "오후 졸음엔 ☕"), t("Coffee run, anyone?", "커피 한 잔 어때요?"), t("Or get tomorrow's lunch sorted early.", "아니면 내일 점심을 미리 정해요.")];
+  return [t("Good evening 🌙", "좋은 저녁이에요 🌙"), t("Tomorrow's lunch, sorted tonight.", "내일 점심, 오늘 정해요."), t("Your team will thank you.", "팀원들이 고마워할 거예요.")];
+}
 const MAX_THUMBS = 5;
 
 export default async function HomePage() {
@@ -53,6 +65,7 @@ export default async function HomePage() {
   const notifications = ((notes ?? []) as unknown as Note[]).filter((n) => n.round?.group);
   const { lang, t } = await getT();
   const rows = (groups ?? []) as unknown as GroupRow[];
+  const [hello, headline, sub] = greeting(seoulHour(), t);
 
   return (
     <>
@@ -60,8 +73,9 @@ export default async function HomePage() {
       <main className="w-full space-y-8 px-4 py-6 sm:px-6 lg:px-8">
         <section className="relative overflow-hidden rounded-[28px] bg-accent px-6 py-9 text-on-accent md:px-12 md:py-14">
           <div className="relative z-10 md:max-w-[50%]">
-            <p className="font-semibold">{t(`Hi ${profile?.name}`, `${profile?.name}님, 안녕하세요`)}</p>
-            <h1 className="mt-1 font-display text-5xl leading-[0.95] font-extrabold tracking-tight md:text-7xl">{t("What's for lunch?", "오늘 점심 뭐 먹지?")}</h1>
+            <p className="font-semibold">{t(`Hi ${profile?.name}! ${hello}`, `${profile?.name}님, ${hello}`)}</p>
+            <h1 className="mt-1 font-display text-5xl leading-[0.95] font-extrabold tracking-tight md:text-7xl">{headline}</h1>
+            <p className="mt-3 text-lg font-semibold opacity-90">{sub}</p>
           </div>
           <div aria-hidden className="mt-7 flex gap-3 md:absolute md:top-1/2 md:right-8 md:mt-0 md:-translate-y-1/2">
             {dishes.map((dish, i) => (

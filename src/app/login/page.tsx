@@ -11,7 +11,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const { t } = await getT();
   return (
     <AuthShell>
-      <PageTitle>{t("Log in to GroupOrder", "GroupOrder 로그인")}</PageTitle>
+      <PageTitle>{t("Log in to Bapgo", "밥고 로그인")}</PageTitle>
       <p className="mt-3 mb-8 text-muted">{t("See what your group is having for lunch.", "그룹이 점심으로 뭘 먹는지 확인하세요.")}</p>
       <ActionForm action={signIn} hidden={{ next }} className="space-y-4">
         <Field label={t("Email", "이메일")}><input name="email" type="email" autoComplete="email" required className={inputStyles} /></Field>

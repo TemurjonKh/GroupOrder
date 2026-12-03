@@ -102,6 +102,16 @@ export function StickyBar({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** The Bapgo wordmark: 밥 (bap, a meal) + go, with a steaming rice bowl. */
+export function Logo({ className = "" }: { className?: string }) {
+  return (
+    <span className={`inline-flex items-center gap-1.5 font-display font-extrabold tracking-tight ${className}`}>
+      <span aria-hidden className="leading-none">🍚</span>
+      <span>bap<span className="text-accent">go</span></span>
+    </span>
+  );
+}
+
 export const PageTitle =({ children }: { children: React.ReactNode }) => (
   <h1 className="font-display text-4xl leading-none font-extrabold tracking-tight md:text-5xl">{children}</h1>
 );

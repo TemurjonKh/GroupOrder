@@ -20,6 +20,8 @@
   --on-warn-soft: #664800;
   --ok-soft: #e1f1dc;
   --on-ok-soft: #1d5a23;
+  --table: #f3dfbf;
+  --table-edge: #e2c393;
   --shadow: 74 58 30;
 }
 
@@ -43,6 +45,8 @@
     --on-warn-soft: #f1cf7a;
     --ok-soft: #16321a;
     --on-ok-soft: #a8dfa9;
+    --table: #33261b;
+    --table-edge: #4a3726;
     --shadow: 0 0 0;
   }
 }
@@ -66,6 +70,8 @@
   --color-on-warn-soft: var(--on-warn-soft);
   --color-ok-soft: var(--ok-soft);
   --color-on-ok-soft: var(--on-ok-soft);
+  --color-table: var(--table);
+  --color-table-edge: var(--table-edge);
   /* Dish photos are shot for light backgrounds, so their tile stays light in dark mode too. */
   --color-tile: #f6f4ec;
   --font-sans: var(--font-geist), var(--font-kr), system-ui, sans-serif;
@@ -199,6 +205,37 @@ dialog.sheet::backdrop {
 .no-scrollbar {
   scrollbar-width: none;
 }
+
+/* The lunch table: someone still deciding has a thought bubble that gently pulses. */
+@keyframes think {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.85; }
+  50% { transform: translateY(-3px) scale(1.08); opacity: 1; }
+}
+.think { animation: think 2.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.4s); }
+
+/* A picked dish arrives on the plate with a little hop. */
+@keyframes plate {
+  0% { transform: scale(0.6) translateY(-12px); opacity: 0; }
+  70% { transform: scale(1.06) translateY(0); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.plate { animation: plate 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i, 0) * 90ms); }
+
+/* Steam over a hot meal. */
+@keyframes steam {
+  0% { transform: translateY(4px) scaleX(1); opacity: 0; }
+  40% { opacity: 0.7; }
+  100% { transform: translateY(-14px) scaleX(1.4); opacity: 0; }
+}
+.steam { animation: steam 2.4s ease-out infinite; animation-delay: calc(var(--d, 0) * 0.8s); }
+
+/* Food confetti when everyone is in. */
+@keyframes fall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(105vh) rotate(var(--spin, 360deg)); opacity: 1; }
+}
+.fall { animation: fall var(--dur, 3s) cubic-bezier(0.3, 0.6, 0.6, 1) both; animation-delay: var(--delay, 0s); }
 
 /* Room under the page for the phone's bottom tab bar and the sticky cart bar above it. */
 @media (max-width: 767px) {

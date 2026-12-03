@@ -18,7 +18,7 @@ const app = spawn(process.execPath, ["node_modules/next/dist/bin/next", nextComm
   },
 });
 if (!process.env.LOCAL_DEMO_PASSWORD) {
-  console.log(`\nGroupOrder: http://localhost:${appPort}\nDemo logins: temur@demo.test (leader), minji@demo.test, jisoo@demo.test, dana@demo.test. Password: demo1234\n`);
+  console.log(`\nBapgo: http://localhost:${appPort}\nDemo logins: temur@demo.test (leader), minji@demo.test, jisoo@demo.test, dana@demo.test. Password: demo1234\n`);
 }
 
 const stop = async () => {

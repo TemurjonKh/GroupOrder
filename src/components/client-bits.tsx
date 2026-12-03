@@ -193,6 +193,34 @@ export function HeaderNav({ links, className = "" }: { links: { href: string; la
 }
 
 /** The phone's bottom tab bar, as in delivery apps: always one thumb away. */
+const CONFETTI = ["🍗", "🍕", "🍜", "🍣", "🍔", "🥟", "🍱", "🎉", "🥳", "🍙", "🌮", "🧋"];
+
+/** A shower of food, once per moment (`id`) per browser tab, for "everyone's in" and "ordered". */
+export function Celebrate({ id }: { id: string }) {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const key = `celebrated:${id}`;
+    if (sessionStorage.getItem(key) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    sessionStorage.setItem(key, "1");
+    const start = setTimeout(() => setShow(true), 0);
+    const end = setTimeout(() => setShow(false), 4_500);
+    return () => { clearTimeout(start); clearTimeout(end); };
+  }, [id]);
+  if (!show) return null;
+  return (
+    <div aria-hidden className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
+      {Array.from({ length: 36 }, (_, i) => (
+        <span key={i} className="fall absolute top-0 text-3xl sm:text-4xl" style={{
+          left: `${(i * 37 + 11) % 100}%`,
+          "--delay": `${(i % 9) * 0.12}s`,
+          "--dur": `${2.4 + (i % 5) * 0.35}s`,
+          "--spin": `${i % 2 ? 300 : -280}deg`,
+        } as React.CSSProperties}>{CONFETTI[i % CONFETTI.length]}</span>
+      ))}
+    </div>
+  );
+}
+
 export function BottomTabs({ tabs }: { tabs: { href: string; label: string; emoji: string }[] }) {
   const pathname = usePathname();
   const active = [...tabs].reverse().find((tab) => (tab.href === "/" ? pathname === "/" || pathname.startsWith("/g/") : pathname.startsWith(tab.href)))?.href;
