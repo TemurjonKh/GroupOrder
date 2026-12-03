@@ -192,6 +192,27 @@ export function HeaderNav({ links, className = "" }: { links: { href: string; la
   );
 }
 
+/** The phone's bottom tab bar, as in delivery apps: always one thumb away. */
+export function BottomTabs({ tabs }: { tabs: { href: string; label: string; emoji: string }[] }) {
+  const pathname = usePathname();
+  const active = [...tabs].reverse().find((tab) => (tab.href === "/" ? pathname === "/" || pathname.startsWith("/g/") : pathname.startsWith(tab.href)))?.href;
+  return (
+    <nav aria-label="Tabs" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden print:hidden">
+      <ul className="grid grid-cols-5">
+        {tabs.map((tab) => (
+          <li key={tab.href}>
+            <Link href={tab.href} aria-current={tab.href === active ? "page" : undefined}
+              className={`flex min-h-16 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors ${tab.href === active ? "text-accent" : "text-muted"}`}>
+              <span aria-hidden className={`text-2xl leading-none transition-transform ${tab.href === active ? "scale-110" : "grayscale-[60%]"}`}>{tab.emoji}</span>
+              {tab.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 export function GroupTabs({ tabs }: { tabs: { href: string; label: string }[] }) {
   const pathname = usePathname();
   // The Lunch tab is the group root, so it also covers the pages reached from it.

@@ -2,10 +2,10 @@
 
 /* Color tokens swap for dark mode; components only ever use the semantic names. */
 :root {
-  --page: #f5f4ee;
-  --surface: #fdfdfa;
-  --soft: #ebeae2;
-  --line: #dcdbd0;
+  --page: #f6f5f1;
+  --surface: #ffffff;
+  --soft: #f0efe9;
+  --line: #e4e2da;
   --ink: #17180f;
   --muted: #5b5c50;
   --accent: #d0381a;
@@ -25,17 +25,17 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --page: #15150f;
-    --surface: #1f1f18;
-    --soft: #2b2b22;
-    --line: #3a3a2f;
-    --ink: #f3f2e9;
-    --muted: #a8a899;
-    --accent: #ff7a59;
-    --accent-hover: #ff9477;
-    --on-accent: #1c0d08;
-    --accent-soft: #3a170e;
-    --on-accent-soft: #ffb09c;
+    --page: #101012;
+    --surface: #1a1a1e;
+    --soft: #26262c;
+    --line: #313138;
+    --ink: #f6f6f8;
+    --muted: #a3a3ad;
+    --accent: #ff6b4a;
+    --accent-hover: #ff8a6e;
+    --on-accent: #ffffff;
+    --accent-soft: #3a1c15;
+    --on-accent-soft: #ffb3a1;
     --danger: #ff8a80;
     --danger-soft: #3b1714;
     --on-danger-soft: #ffb9b1;
@@ -199,6 +199,12 @@ dialog.sheet::backdrop {
 .no-scrollbar {
   scrollbar-width: none;
 }
+
+/* Room under the page for the phone's bottom tab bar and the sticky cart bar above it. */
+@media (max-width: 767px) {
+  body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+}
+.has-bar { padding-bottom: 6rem; }
 
 @media (prefers-reduced-motion: reduce) {
   html {

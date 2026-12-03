@@ -10,7 +10,7 @@ import { MembersPanel, type SuggestedRestaurant } from "@/components/members-pan
 import { SharesCard } from "@/components/organizer";
 import { RestaurantFinder } from "@/components/restaurant-finder";
 import { RoundBar } from "@/components/round-bar";
-import { Avatar, BrandLogo, Button, Card, DishPhoto, buttonStyles } from "@/components/ui";
+import { Avatar, BrandLogo, Button, Card, DishPhoto, StickyBar, buttonStyles } from "@/components/ui";
 import { PICK_COLUMNS, getFavourites, getGroupContext, getRestaurants, getUser } from "@/lib/data";
 import { buildShares, buildSummary, formatDistance, formatKrw, formatTime, isDish, optionsLabel, restaurantsForRound, roundPhase, totalLabel } from "@/lib/round";
 import { cuisineLabel, restaurantKinds } from "@/lib/restaurant-kind";
@@ -23,7 +23,7 @@ export default async function GroupPage({ params }: { params: Promise<{ code: st
   const context = await getGroupContext(code);
   if (!context) notFound();
   const { group, round, answers, counts, mine, suggestions, members, canAnswer, isLeader, fees, paid, userId } = context;
-  const { t } = await getT();
+  const { lang, t } = await getT();
   const head = await headers();
   const inviteUrl = `${head.get("x-forwarded-proto") ?? "http"}://${head.get("host")}/g/${code}/now`;
 
@@ -43,10 +43,37 @@ export default async function GroupPage({ params }: { params: Promise<{ code: st
     ? t(`🍱 ${group.name}: pick your lunch by ${formatTime(round.deadline)}`, `🍱 ${group.name}: ${formatTime(round.deadline)}까지 점심 메뉴를 골라 주세요`)
     : t(`🍱 ${group.name}: pick your lunch`, `🍱 ${group.name}: 점심 메뉴를 골라 주세요`);
 
+  const myDishes = mine.filter(isDish);
+  const myTotal = myDishes.reduce((sum, p) => sum + (p.price_at_pick ?? 0) * p.qty, 0);
+  const myUnpriced = myDishes.reduce((sum, p) => sum + (p.price_at_pick === null ? p.qty : 0), 0);
+  const myCount = myDishes.reduce((sum, p) => sum + p.qty, 0);
+  const answeredCount = counts.total - counts.noAnswer;
+
   return (
-    <div className="space-y-5">
+    <div className="has-bar space-y-5">
       <LiveRefresh groupId={group.id} roundId={round.id} />
       <RoundBar round={round} counts={counts} />
+      {(myDishes.length > 0 || isLeader) && (
+        <StickyBar>
+          <span aria-hidden className="text-2xl">{myDishes.length ? "🛒" : "📋"}</span>
+          <a href="#my-answer" className="min-w-0 flex-1 leading-tight">
+            {myDishes.length > 0 ? (
+              <>
+                <span className="block text-xs opacity-70">{t(`My picks · ${myCount}`, `내 메뉴 · ${myCount}개`)}</span>
+                <span className="block truncate font-display text-lg font-extrabold">{totalLabel(myTotal, myUnpriced, lang)}</span>
+              </>
+            ) : (
+              <>
+                <span className="block text-xs opacity-70">{t("Answers so far", "지금까지 응답")}</span>
+                <span className="block font-display text-lg font-extrabold">{t(`${answeredCount} of ${counts.total}`, `${counts.total}명 중 ${answeredCount}명`)}</span>
+              </>
+            )}
+          </a>
+          {isLeader
+            ? <Link href={`/g/${code}/finalize`} className={`${buttonStyles.primary} min-h-12`}>{round.status === "open" ? t("Review & finalize", "확인하고 확정") : t("Order summary", "주문 요약")} <ArrowRight aria-hidden size={16} weight="bold" /></Link>
+            : canAnswer && <Link href={`/g/${code}/my-pick`} className={`${buttonStyles.primary} min-h-12`}>{t("Edit my picks", "내 메뉴 수정")}</Link>}
+        </StickyBar>
+      )}
       <div className="flex flex-wrap gap-2">
         <ShareButton title={group.name} text={shareText} url={inviteUrl} />
         {group.chat_link && (
@@ -126,7 +153,7 @@ async function MyAnswer({ code, group, round, mine, canAnswer }: {
 
   const last = canAnswer && dishes.length === 0 ? await lastPick(group.id, round.id) : null;
   return (
-    <section aria-label={t("Your answer", "내 응답")}>
+    <section id="my-answer" aria-label={t("Your answer", "내 응답")}>
       {removed && (
         <p role="alert" className="mb-3 rounded-xl bg-accent-soft p-3 text-sm font-semibold text-on-accent-soft">{t("Your leader removed your dish. Please pick again.", "리더가 메뉴를 뺐어요. 다시 골라 주세요.")}</p>
       )}

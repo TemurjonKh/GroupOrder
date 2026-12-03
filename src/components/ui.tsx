@@ -91,6 +91,17 @@ export function Tag({ tone = "neutral", children }: { tone?: "neutral" | "accent
   return <span className={`inline-block rounded-lg px-2 py-0.5 text-xs font-semibold whitespace-nowrap ${tones[tone]}`}>{children}</span>;
 }
 
-export const PageTitle = ({ children }: { children: React.ReactNode }) => (
+/** The delivery-app cart bar: pinned to the bottom, above the phone's tab bar. */
+export function StickyBar({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 px-3 md:bottom-5 print:hidden">
+      <div className="rise pointer-events-auto mx-auto flex max-w-2xl items-center gap-3 rounded-[22px] bg-ink p-2 pl-5 text-page shadow-lift">
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export const PageTitle =({ children }: { children: React.ReactNode }) => (
   <h1 className="font-display text-4xl leading-none font-extrabold tracking-tight md:text-5xl">{children}</h1>
 );

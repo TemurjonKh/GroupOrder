@@ -69,7 +69,7 @@ export function NotificationPopups() {
 
   if (toasts.length === 0 && !canAsk) return null;
   return (
-    <div aria-live="polite" className="fixed inset-x-3 bottom-3 z-40 mx-auto flex max-w-sm flex-col gap-2 sm:inset-x-auto sm:right-4 sm:bottom-4 print:hidden">
+    <div aria-live="polite" className="fixed inset-x-3 top-3 z-40 mx-auto flex max-w-sm flex-col gap-2 sm:inset-x-auto sm:top-20 sm:right-4 print:hidden">
       {toasts.map((toast) => (
         <div key={toast.id} role="status" className="rise flex items-start gap-3 rounded-[20px] border border-line bg-surface p-4 shadow-lift">
           <BellRinging aria-hidden size={22} weight="fill" className="mt-0.5 shrink-0 text-accent" />

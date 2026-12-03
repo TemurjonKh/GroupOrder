@@ -83,6 +83,7 @@ export type SummaryLine = {
   dish: string;
   /** The English name for the screen; the copied order keeps the restaurant's own name. */
   dishEn: string | null;
+  photo: string | null;
   options: string;
   qty: number;
   /** Sum of the known prices; `unpriced` counts the units without one. */
@@ -117,7 +118,7 @@ export function buildSummary(answers: Answer[]): RestaurantSummary[] {
       const amount = pick.price_at_pick === null ? null : pick.price_at_pick * pick.qty;
       let line = summary.lines.find((l) => l.dish === dish.name && l.options === options);
       if (!line) {
-        line = { dish: dish.name, dishEn: dish.name_en ?? null, options, qty: 0, amount: 0, unpriced: 0, notes: [] };
+        line = { dish: dish.name, dishEn: dish.name_en ?? null, photo: dish.photo, options, qty: 0, amount: 0, unpriced: 0, notes: [] };
         summary.lines.push(line);
       }
       line.qty += pick.qty;

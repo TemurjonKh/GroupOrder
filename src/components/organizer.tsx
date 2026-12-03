@@ -1,18 +1,29 @@
 import { reopenFor, saveFees, saveRoundSettings, setPaid } from "@/app/actions";
 import { ActionForm } from "./action-form";
 import { CopyButton, DownloadButton } from "./client-bits";
-import { Button, Card, Field, inputStyles } from "./ui";
+import { Avatar, Button, Card, Field, inputStyles } from "./ui";
 import { getT } from "@/lib/i18n";
-import { MODE_LABELS, formatKrw, roundCsv, sharesText, toSeoulInput, totalLabel, type RestaurantSummary, type Share } from "@/lib/round";
+import { MODE_LABELS, formatKrw, formatTime, roundCsv, sharesText, toSeoulInput, totalLabel, type RestaurantSummary, type Share } from "@/lib/round";
 import type { Member, RestaurantFees, Round, RoundMode } from "@/lib/types";
 
 /** The leader names the round, sets when picks close, and picks delivery, pickup or eating together. */
 export async function RoundSettingsForm({ code, round }: { code: string; round: Round }) {
   const { lang, t } = await getT();
+  const [emoji, en, ko] = MODE_LABELS[round.mode];
+  const chip = "inline-flex items-center gap-1.5 rounded-full bg-soft px-3 py-1.5 text-sm font-semibold";
   return (
-    <Card className="p-5">
-      <h3 className="font-display text-lg font-extrabold tracking-tight">{t("Round settings", "라운드 설정")}</h3>
-      <ActionForm action={saveRoundSettings} hidden={{ code, round: round.id }} className="mt-3 space-y-3">
+    <Card className="overflow-hidden">
+      <details className="group">
+        <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2 p-4 md:px-5 [&::-webkit-details-marker]:hidden">
+          <span className={chip}>📝 {round.title}</span>
+          <span className={chip}>⏰ {round.deadline ? formatTime(round.deadline) : t("No deadline", "마감 없음")}</span>
+          <span className={chip}><span aria-hidden>{emoji}</span> {lang === "ko" ? ko : en}</span>
+          <span className="ml-auto inline-flex min-h-9 items-center rounded-full border border-line px-3 text-sm font-semibold transition-colors group-open:bg-ink group-open:text-page hover:border-ink">
+            <span className="group-open:hidden">✏️ {t("Edit", "수정")}</span>
+            <span className="hidden group-open:inline">{t("Close", "닫기")}</span>
+          </span>
+        </summary>
+      <ActionForm action={saveRoundSettings} hidden={{ code, round: round.id }} className="space-y-3 border-t border-line p-4 md:px-5">
         <Field label={t("Title", "제목")}>
           <input name="title" maxLength={80} defaultValue={round.title} className={inputStyles} />
         </Field>
@@ -31,8 +42,9 @@ export async function RoundSettingsForm({ code, round }: { code: string; round: 
             ))}
           </div>
         </fieldset>
-        <Button look="secondary">{t("Save round settings", "라운드 설정 저장")}</Button>
+        <Button>{t("Save", "저장")}</Button>
       </ActionForm>
+      </details>
     </Card>
   );
 }
@@ -65,10 +77,21 @@ export async function ReopenList({ code, round, people }: { code: string; round:
 
 /** A store's delivery fee and minimum order, entered by the leader from the delivery app. */
 export async function FeesForm({ code, groupId, restaurantId, fees }: { code: string; groupId: string; restaurantId: string; fees?: RestaurantFees }) {
-  const { t } = await getT();
+  const { lang, t } = await getT();
+  const set = fees && (fees.delivery_fee !== null || fees.min_order !== null);
   return (
-    <details className="mt-2">
-      <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-muted">{t("Delivery fee and minimum order", "배달비와 최소 주문 금액")}</summary>
+    <details className="group mt-2">
+      <summary className="flex min-h-11 cursor-pointer list-none flex-wrap items-center gap-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+        {set ? (
+          <>
+            {fees.delivery_fee !== null && <span className="rounded-full bg-surface px-3 py-1 text-muted">🛵 {formatKrw(fees.delivery_fee, lang)}</span>}
+            {fees.min_order !== null && <span className="rounded-full bg-surface px-3 py-1 text-muted">🧾 {t("min", "최소")} {formatKrw(fees.min_order, lang)}</span>}
+            <span className="text-on-accent-soft">✏️ {t("Edit fees", "수정")}</span>
+          </>
+        ) : (
+          <span className="rounded-full border border-dashed border-accent px-3 py-1 text-on-accent-soft">➕ {t("Add delivery fee & minimum", "배달비·최소 주문 입력")}</span>
+        )}
+      </summary>
       <ActionForm action={saveFees} hidden={{ code, group: groupId, restaurant: restaurantId }} className="grid grid-cols-2 items-end gap-2">
         <Field label={t("Delivery fee (₩)", "배달비 (원)")}>
           <input name="fee" inputMode="numeric" defaultValue={fees?.delivery_fee ?? ""} placeholder="3000" className={inputStyles} />
@@ -95,19 +118,27 @@ export async function SharesCard({ code, round, shares, summaries, paid, payment
   return (
     <Card className="p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-display text-lg font-extrabold tracking-tight">{t("Who owes what", "누가 얼마 내나요")}</h3>
-        <span className="text-sm text-muted">{t(`${paidCount} of ${shares.length} paid`, `${shares.length}명 중 ${paidCount}명 송금`)}</span>
+        <h3 className="font-display text-xl font-extrabold tracking-tight">💸 {t("Who owes what", "누가 얼마 내나요")}</h3>
+        <span className={`rounded-full px-3 py-1 text-sm font-bold ${paidCount === shares.length ? "bg-ok-soft text-on-ok-soft" : "bg-soft"}`}>
+          {paidCount === shares.length ? t("🎉 Everyone paid", "🎉 모두 송금") : t(`${paidCount} of ${shares.length} paid`, `${shares.length}명 중 ${paidCount}명 송금`)}
+        </span>
       </div>
+      <span className="mt-3 block h-2 overflow-hidden rounded-full bg-line">
+        <span className="block h-full rounded-full bg-on-ok-soft transition-all" style={{ width: `${Math.round((paidCount / shares.length) * 100)}%` }} />
+      </span>
       {paymentNote && <p className="mt-1 rounded-xl bg-soft px-3 py-2 text-sm"><span aria-hidden>💳 </span>{t("Send to", "송금처")}: <strong>{paymentNote}</strong></p>}
       <ul className="mt-2 divide-y divide-line">
         {shares.map((s) => {
           const isPaid = paid.has(s.user_id);
           const canMark = isLeader || s.user_id === userId;
           return (
-            <li key={s.user_id} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2 text-sm">
-              <span className="min-w-0">
-                <strong>{s.name}</strong>{s.department && <span className="text-muted"> · {s.department}</span>}
-                {s.fee > 0 && <span className="block text-xs text-muted">{t(`incl. ${formatKrw(s.fee)} delivery`, `배달비 ${formatKrw(s.fee, "ko")} 포함`)}</span>}
+            <li key={s.user_id} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2.5 text-sm">
+              <span className="flex min-w-0 items-center gap-3">
+                <Avatar name={s.name} size={36} />
+                <span className="min-w-0">
+                  <strong>{s.name}</strong>{s.department && <span className="text-muted"> · {s.department}</span>}
+                  {s.fee > 0 && <span className="block text-xs text-muted">🛵 {t(`incl. ${formatKrw(s.fee)} delivery`, `배달비 ${formatKrw(s.fee, "ko")} 포함`)}</span>}
+                </span>
               </span>
               <span className="flex items-center gap-2">
                 <span className="font-bold tabular-nums">{totalLabel(s.total, s.unpriced, lang)}</span>
@@ -142,7 +173,7 @@ export async function SharesCard({ code, round, shares, summaries, paid, payment
         </div>
       )}
       <div className="mt-3 flex flex-wrap gap-2">
-        <CopyButton text={sharesText(shares, round.title, paymentNote, paid)} label={t("Copy for KakaoTalk", "카카오톡용 복사")} />
+        <CopyButton text={sharesText(shares, round.title, paymentNote, paid)} label={t("💬 Copy for KakaoTalk", "💬 카카오톡용 복사")} />
         {isLeader && <DownloadButton filename={`${round.title}-${round.created_at.slice(0, 10)}.csv`} text={roundCsv(summaries, shares, paid)} label={t("Download spreadsheet", "엑셀로 받기")} />}
       </div>
       <p className="mt-2 text-xs text-muted">{t("A record only: the app does not move money.", "기록용이에요. 앱에서 돈이 오가지는 않아요.")}</p>

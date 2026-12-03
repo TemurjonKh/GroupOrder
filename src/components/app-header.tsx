@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { Bell, Carrot, MapTrifold, Package, Plus, SignOut, Tag, UsersThree } from "@phosphor-icons/react/ssr";
+import { Bell, Plus, SignOut } from "@phosphor-icons/react/ssr";
 import { signOut } from "@/app/actions";
 import { getUser } from "@/lib/data";
-import { HeaderNav } from "./client-bits";
+import { BottomTabs, HeaderNav } from "./client-bits";
 import { LangSwitch } from "./lang";
 import { getT } from "@/lib/i18n";
 import { NotificationPopups } from "./notification-popups";
@@ -15,10 +15,10 @@ export async function AppHeader() {
   const { supabase, user } = await getUser();
   const { t } = await getT();
   const LINKS = [
-    { href: "/map", label: t("Food map", "푸드맵"), icon: <MapTrifold aria-hidden size={16} weight="bold" /> },
-    { href: "/account/food", label: t("My food needs", "내 식단 정보"), icon: <Carrot aria-hidden size={16} weight="bold" /> },
-    { href: "/deals", label: t("Lunch deals", "점심 특가"), icon: <Tag aria-hidden size={16} weight="bold" /> },
-    { href: "/catering", label: t("Dosirak catering", "도시락 단체주문"), icon: <Package aria-hidden size={16} weight="bold" /> },
+    { href: "/map", label: t("Food map", "푸드맵"), icon: <span aria-hidden className="text-base">🗺️</span> },
+    { href: "/account/food", label: t("My food needs", "내 식단 정보"), icon: <span aria-hidden className="text-base">🥗</span> },
+    { href: "/catering", label: t("Dosirak catering", "도시락 단체주문"), icon: <span aria-hidden className="text-base">🍱</span> },
+    { href: "/deals", label: t("Lunch deals", "점심 특가"), icon: <span aria-hidden className="text-base">🏷️</span> },
   ];
   const [{ data }, { data: profile }] = await Promise.all([
     supabase.from("notifications").select("id").is("read_at", null).limit(MAX_BADGE),
@@ -65,9 +65,14 @@ export async function AppHeader() {
         </div>
       </div>
     </header>
-    {/* On a phone the links get their own row, which scrolls away so menus keep their sticky categories. */}
-    <HeaderNav links={[...LINKS, { href: "/groups/join", label: t("Join group", "그룹 참여"), icon: <UsersThree aria-hidden size={16} weight="bold" /> }]}
-      className="no-scrollbar overflow-x-auto border-b border-line px-3 py-1.5 md:hidden print:hidden" />
+    {/* On a phone the main links live in a bottom tab bar, like a delivery app. */}
+    <BottomTabs tabs={[
+      { href: "/", label: t("Home", "홈"), emoji: "🏠" },
+      { href: "/map", label: t("Map", "지도"), emoji: "🗺️" },
+      { href: "/catering", label: t("Dosirak", "도시락"), emoji: "🍱" },
+      { href: "/account/food", label: t("My diet", "내 식단"), emoji: "🥗" },
+      { href: "/account", label: t("Me", "MY"), emoji: "🙂" },
+    ]} />
     <NotificationPopups />
     </>
   );

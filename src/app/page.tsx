@@ -2,11 +2,12 @@ import { noteText } from "@/lib/notifications";
 import { getT } from "@/lib/i18n";
 import { translator, type Lang } from "@/lib/names";
 import Link from "next/link";
-import { ArrowRight, Carrot, MapTrifold, X } from "@phosphor-icons/react/ssr";
+import { ArrowRight, X } from "@phosphor-icons/react/ssr";
 import { dismissNotification } from "./actions";
 import { ActionForm } from "@/components/action-form";
 import { AppHeader } from "@/components/app-header";
-import { DishPhoto, Tag, buttonStyles } from "@/components/ui";
+import { DishPhoto, buttonStyles } from "@/components/ui";
+import { formatTime } from "@/lib/round";
 import { Landing } from "@/components/landing";
 import { getFoodNeeds, getShowcase, getUser } from "@/lib/data";
 import { createClient } from "@/lib/supabase/server";
@@ -16,7 +17,8 @@ type GroupRow = {
   group_members: { count: number }[];
   order_rounds: {
     title: string;
-    order_items: { status: string; menu_item: { name: string; photo: string | null } | null }[];
+    deadline: string | null;
+    order_items: { user_id: string; status: string; menu_item: { name: string; photo: string | null } | null }[];
   }[];
 };
 type Note = {
@@ -35,7 +37,7 @@ export default async function HomePage() {
   const [{ data: groups }, { data: notes }, { data: profile }, dishes, needs] = await Promise.all([
     supabase
       .from("groups")
-      .select("id, name, icon, invite_code, group_members(count), order_rounds(title, order_items(status, menu_item:menu_items(name, photo)))")
+      .select("id, name, icon, invite_code, group_members(count), order_rounds(title, deadline, order_items(user_id, status, menu_item:menu_items(name, photo)))")
       .eq("order_rounds.status", "open")
       .order("created_at"),
     supabase
@@ -85,23 +87,28 @@ export default async function HomePage() {
           </section>
         )}
 
-        <section aria-label={t("Food", "음식")} className="grid gap-3 md:grid-cols-2">
-          <ShortcutCard href="/map" icon={<MapTrifold aria-hidden size={26} weight="bold" />} title={t("Find a meal near Inha", "인하대 근처 식사 찾기")}
-            text={t("Every place within 2 km on a map. Search meals with no pork, vegan, or no allergens.", "2km 안의 모든 식당을 지도에서. 돼지고기 없음, 비건, 알레르기 없는 메뉴를 찾아보세요.")} />
-          <ShortcutCard href="/account/food" icon={<Carrot aria-hidden size={26} weight="bold" />}
-            title={needs === null ? t("Tell us what you can't eat", "못 먹는 음식을 알려 주세요") : t("My food needs", "내 식단 정보")}
-            text={needs === null
-              ? t("Tick allergies and diets once, and every menu checks against them.", "알레르기와 식단을 한 번만 체크하면 모든 메뉴에서 확인해 드려요.")
-              : needs.avoid.length || needs.note
-                ? t(`Checking menus against ${needs.avoid.length + (needs.note ? 1 : 0)} ${needs.avoid.length + (needs.note ? 1 : 0) === 1 ? "item" : "items"}. Only you can see this.`, `${needs.avoid.length + (needs.note ? 1 : 0)}개 항목으로 메뉴를 확인하고 있어요. 나만 볼 수 있어요.`)
-                : t("You have nothing to avoid. Change it any time.", "피하는 음식이 없어요. 언제든 바꿀 수 있어요.")}
-            highlight={needs === null} />
+        <section aria-label={t("Shortcuts", "바로가기")} className="grid grid-cols-3 gap-2.5 sm:grid-cols-6">
+          {[
+            ["/map", "🗺️", t("Food map", "푸드맵"), t("Near Inha", "인하대 근처")],
+            ["/account/food", "🥗", t("My diet", "내 식단"), needs === null ? t("Set it up!", "설정하기!") : needs.avoid.length || needs.note ? t(`${needs.avoid.length + (needs.note ? 1 : 0)} items`, `${needs.avoid.length + (needs.note ? 1 : 0)}개 항목`) : t("Nothing to avoid", "없음")],
+            ["/catering", "🍱", t("Dosirak", "도시락"), t("Group lunchboxes", "단체 도시락")],
+            ["/deals", "🏷️", t("Deals", "특가"), t("Lunch offers", "점심 할인")],
+            ["/groups/new", "➕", t("New group", "그룹 만들기"), t("For your team", "팀용")],
+            ["/groups/join", "🔗", t("Join group", "그룹 참여"), t("With a code", "초대 코드로")],
+          ].map(([href, emoji, title, sub], i) => (
+            <Link key={href} href={href} style={{ "--i": i } as React.CSSProperties}
+              className={`rise group flex flex-col items-center gap-1 rounded-[22px] border bg-surface px-2 py-4 text-center transition duration-200 hover:-translate-y-1 hover:shadow-lift ${href === "/account/food" && needs === null ? "border-accent" : "border-line hover:border-ink"}`}>
+              <span aria-hidden className="text-4xl leading-none transition-transform duration-200 group-hover:scale-110 sm:text-5xl">{emoji}</span>
+              <span className="mt-1 text-sm font-bold">{title}</span>
+              <span className={`text-xs ${href === "/account/food" && needs === null ? "font-semibold text-accent" : "text-muted"}`}>{sub}</span>
+            </Link>
+          ))}
         </section>
 
         <section>
-          <h2 className="mb-4 font-display text-3xl font-extrabold tracking-tight">{t("My groups", "내 그룹")}</h2>
+          <h2 className="mb-4 font-display text-3xl font-extrabold tracking-tight">{t("My groups", "내 그룹")} <span aria-hidden>👥</span></h2>
           {rows.length ? (
-            <ul className="space-y-3">
+            <ul className="grid gap-3 lg:grid-cols-2">
               {rows.map((group, i) => <GroupRowItem key={group.id} group={group} index={i} lang={lang} />)}
             </ul>
           ) : (
@@ -117,43 +124,48 @@ export default async function HomePage() {
   );
 }
 
-function ShortcutCard({ href, icon, title, text, highlight = false }: { href: string; icon: React.ReactNode; title: string; text: string; highlight?: boolean }) {
-  return (
-    <Link href={href} className={`group flex items-center gap-4 rounded-[20px] border p-4 transition duration-200 hover:-translate-y-0.5 hover:shadow-lift md:p-5 ${highlight ? "border-accent bg-accent-soft text-on-accent-soft" : "border-line bg-surface hover:border-ink"}`}>
-      <span className={`flex size-14 shrink-0 items-center justify-center rounded-2xl ${highlight ? "bg-surface" : "bg-soft"}`}>{icon}</span>
-      <span className="min-w-0 flex-1">
-        <span className="block font-display text-xl font-bold tracking-tight">{title}</span>
-        <span className={`mt-0.5 block text-sm ${highlight ? "" : "text-muted"}`}>{text}</span>
-      </span>
-      <ArrowRight aria-hidden size={20} className="shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
-    </Link>
-  );
-}
-
 function GroupRowItem({ group, index, lang }: { group: GroupRow; index: number; lang: Lang }) {
   const t = translator(lang);
   const round = group.order_rounds[0];
   const members = group.group_members[0]?.count ?? 0;
-  const picks = (round?.order_items ?? []).filter((p) => p.menu_item && p.status === "draft");
+  const items = round?.order_items ?? [];
+  const picks = items.filter((p) => p.menu_item && p.status === "draft");
+  // Everyone who answered, with a dish, "coming" or "not joining"; each person counts once.
+  const answered = new Set(items.filter((p) => ["draft", "skipped", "joining"].includes(p.status)).map((p) => p.user_id)).size;
+  const share = members ? Math.min(100, Math.round((answered / members) * 100)) : 0;
   return (
     <li className="rise" style={{ "--i": index } as React.CSSProperties}>
-      <Link href={`/g/${group.invite_code}`} className="group flex items-center gap-4 rounded-[20px] border border-line bg-surface p-4 transition duration-200 hover:-translate-y-0.5 hover:border-ink hover:shadow-lift md:p-5">
-        <span aria-hidden className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-soft text-3xl">{group.icon}</span>
-        <span className="min-w-0 flex-1">
-          <span className="block truncate font-display text-xl font-bold tracking-tight">{group.name}</span>
-          <span className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted">
-            {t(`${members} ${members === 1 ? "member" : "members"}`, `멤버 ${members}명`)}
-            {round
-              ? <Tag tone="accent">{t(`${round.title} open: ${picks.length} of ${members} picked`, `${round.title} 진행 중: ${members}명 중 ${picks.length}개 선택`)}</Tag>
-              : <Tag tone="ink">{t("Waiting for the order", "주문 대기 중")}</Tag>}
+      <Link href={`/g/${group.invite_code}`} className="group block h-full overflow-hidden rounded-[24px] border border-line bg-surface transition duration-200 hover:-translate-y-1 hover:border-ink hover:shadow-lift">
+        <span className="flex items-center gap-4 p-4 md:p-5">
+          <span aria-hidden className="flex size-16 shrink-0 items-center justify-center rounded-[20px] bg-accent-soft text-4xl">{group.icon}</span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate font-display text-2xl font-extrabold tracking-tight">{group.name}</span>
+            <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+              <span>👥 {t(`${members} ${members === 1 ? "member" : "members"}`, `${members}명`)}</span>
+              {round?.deadline && <span className="font-semibold text-accent">⏰ {t(`closes ${formatTime(round.deadline)}`, `${formatTime(round.deadline)} 마감`)}</span>}
+              {!round && <span>📦 {t("Waiting for the order", "주문 대기 중")}</span>}
+            </span>
+          </span>
+          <span aria-hidden className="hidden -space-x-4 sm:flex">
+            {picks.slice(0, MAX_THUMBS).map((pick, i) => (
+              <DishPhoto key={i} src={pick.menu_item!.photo} size={56} round className="border-[3px] border-surface" />
+            ))}
           </span>
         </span>
-        <span aria-hidden className="hidden -space-x-3 sm:flex">
-          {picks.slice(0, MAX_THUMBS).map((pick, i) => (
-            <DishPhoto key={i} src={pick.menu_item!.photo} size={52} className="border-2 border-surface" />
-          ))}
-        </span>
-        <ArrowRight aria-hidden size={20} className="shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-ink" />
+        {round && (
+          <span className="flex items-center gap-3 border-t border-line bg-soft/60 px-4 py-3 md:px-5">
+            <span className="min-w-0 flex-1">
+              <span className="flex justify-between text-xs font-semibold">
+                <span>{t(`${answered} of ${members} answered`, `${members}명 중 ${answered}명 응답`)}</span>
+                <span className="text-muted">{share}%</span>
+              </span>
+              <span className="mt-1.5 block h-2 overflow-hidden rounded-full bg-line">
+                <span className="block h-full rounded-full bg-accent transition-all" style={{ width: `${share}%` }} />
+              </span>
+            </span>
+            <span className={`${buttonStyles.primary} pointer-events-none min-h-10 px-4!`}>{t("Pick lunch", "메뉴 고르기")} <ArrowRight aria-hidden size={16} weight="bold" /></span>
+          </span>
+        )}
       </Link>
     </li>
   );
