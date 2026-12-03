@@ -18,6 +18,8 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   openGraph: { type: "website", siteName: "Bapgo", title: "Bapgo: lunch is better together", description: DESCRIPTION, locale: "en_US", alternateLocale: ["ko_KR"] },
   twitter: { card: "summary_large_image" },
+  // Google Search Console's "HTML tag" check. Set GOOGLE_SITE_VERIFICATION in Vercel to replace it.
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION ?? "NG6mV2OdnPaYnaBOLxMop5zHpj5jytr9Yu3TY1iVAFM" },
 };
 export const viewport: Viewport = {
   themeColor: [
