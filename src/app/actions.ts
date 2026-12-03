@@ -299,6 +299,25 @@ export async function setPaid(_: ActionState, form: FormData) {
   return call(form, "set_paid", { p_round: text(form, "round"), p_user: text(form, "user"), p_paid: form.get("paid") === "1" });
 }
 
+// ------------------------------------------------------------------ halal
+
+const HALAL_VALUES = ["certified", "self_certified", "muslim_friendly", "pork_free", "not_halal"];
+
+/** Add, change or take back (level "none") what you know about a place being halal. */
+export async function setHalalReport(_: ActionState, form: FormData): Promise<ActionState> {
+  const { t } = await getT();
+  const level = text(form, "level");
+  if (level !== "none" && !HALAL_VALUES.includes(level)) return { error: t("Please choose what you know about this place.", "이 식당에 대해 아는 것을 골라 주세요.") };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("set_halal_report", {
+    p_place: text(form, "place"), p_level: level === "none" ? null : level, p_note: text(form, "note").slice(0, 200) || null,
+  });
+  if (error) return { error: friendlyError(error.message, await getLang()) };
+  revalidatePath("/halal");
+  revalidatePath(`/places/${text(form, "place")}`);
+  return { ok: level === "none" ? t("Taken back.", "취소했어요.") : t("Thanks! Saved for everyone. 🙏", "고마워요! 모두에게 공유됐어요. 🙏") };
+}
+
 // ------------------------------------------------------------------ catering
 
 export async function saveCateringRequest(_: ActionState, form: FormData): Promise<ActionState> {

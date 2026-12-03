@@ -301,6 +301,71 @@ export function restaurantsForRound<R extends { id: string; lat: number | null; 
     .sort((a, b) => (a.distance ?? Infinity) - (b.distance ?? Infinity));
 }
 
+// ------------------------------------------------------------------ synchronized arrival
+// Orders from different restaurants should land at the same moment, so the hot food is not cold
+// by the time the slowest store's arrives. Each store's lead time is its cooking time plus the
+// trip; ordering from the slowest first, each at (arrival - lead), makes them arrive together.
+
+/** A delivery rider through city traffic, stops included: about 15 km/h. */
+export const RIDER_M_PER_MIN = 250;
+/** Time for the delivery agency to assign a rider and for the rider to reach the store. */
+export const RIDER_PICKUP_MIN = 8;
+/** Walking pace, for pickup and eating in. */
+export const WALK_M_PER_MIN = 70;
+/** When a branch's distance is unknown, plan as if it were at the edge of the area. */
+export const UNKNOWN_DISTANCE_M = 2000;
+
+// Typical cooking times by kind of food. Estimates only: the leader can change each one to what
+// the store or delivery app says.
+const PREP_MINUTES: [RegExp, number][] = [
+  [/chicken|치킨|pizza|피자/i, 25],
+  [/coffee|cafe|café|카페|커피|dessert|디저트|ice cream|bubble tea/i, 7],
+  [/burger|버거|sandwich|샌드위치|fast food|subway/i, 10],
+  [/korean|한식|bunsik|분식|tteokbokki|떡볶이|dosirak|도시락/i, 15],
+];
+export function typicalPrepMinutes(cuisine: string | null | undefined) {
+  return PREP_MINUTES.find(([re]) => re.test(cuisine ?? ""))?.[1] ?? 15;
+}
+
+export type ArrivalStop = { id: string; name: string; distance: number | null; prep: number };
+export type ArrivalPlan = {
+  id: string; name: string; prep: number;
+  /** Minutes from the store to the table (rider or walk), and whether the distance was a guess. */
+  travel: number; guessedDistance: boolean;
+  /** Minutes after midnight, Seoul time. */
+  orderAt: number; readyAt: number; arriveAt: number;
+};
+
+/**
+ * When to order from each store so everything arrives at `target` (minutes after midnight).
+ * Delivery: cook, then a rider brings it. Pickup: it is ready when you get to the store. Dine-in:
+ * the pre-ordered food is ready as the team sits down.
+ */
+export function planArrival(stops: ArrivalStop[], mode: RoundMode, target: number): ArrivalPlan[] {
+  return stops
+    .map((stop) => {
+      const meters = stop.distance ?? UNKNOWN_DISTANCE_M;
+      const travel = mode === "delivery" ? RIDER_PICKUP_MIN + Math.ceil(meters / RIDER_M_PER_MIN) : 0;
+      const prep = Math.max(0, Math.round(stop.prep));
+      const readyAt = target - travel;
+      return { id: stop.id, name: stop.name, prep, travel, guessedDistance: stop.distance === null, orderAt: readyAt - prep, readyAt, arriveAt: target };
+    })
+    .sort((a, b) => a.orderAt - b.orderAt);
+}
+
+/** Minutes to walk somewhere, for "leave the office at…". */
+export const walkMinutes = (meters: number | null) => Math.ceil((meters ?? UNKNOWN_DISTANCE_M) / WALK_M_PER_MIN);
+
+/** "HH:MM" to minutes after midnight, and back (wrapping around midnight). */
+export const toMinutes = (hhmm: string) => {
+  const [h, m] = hhmm.split(":").map(Number);
+  return h * 60 + m;
+};
+export const fromMinutes = (minutes: number) => {
+  const m = ((Math.round(minutes) % 1440) + 1440) % 1440;
+  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+};
+
 // Seoul time always: the server runs in UTC, and server and browser must agree.
 export function formatDate(iso: string, lang: "en" | "ko" = "en") {
   return new Intl.DateTimeFormat(lang === "ko" ? "ko-KR" : "en-GB", { timeZone: TIME_ZONE, weekday: "short", day: "numeric", month: "short" }).format(new Date(iso));

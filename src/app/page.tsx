@@ -9,6 +9,7 @@ import { AppHeader } from "@/components/app-header";
 import { DishPhoto, buttonStyles } from "@/components/ui";
 import { formatTime } from "@/lib/round";
 import { Landing } from "@/components/landing";
+import { LunchScene } from "@/components/lunch-scene";
 import { getFoodNeeds, getShowcase, getUser } from "@/lib/data";
 import { createClient } from "@/lib/supabase/server";
 
@@ -26,7 +27,6 @@ type Note = {
   round: { title: string; group: { name: string; invite_code: string } | null } | null;
 };
 
-const TURNS = ["-8deg", "5deg", "-4deg", "7deg", "-6deg"];
 
 /** The hour in Seoul, for a greeting that fits the moment. Kept out of the component, which must render the same each time. */
 function seoulHour() {
@@ -71,18 +71,14 @@ export default async function HomePage() {
     <>
       <AppHeader />
       <main className="w-full space-y-8 px-4 py-6 sm:px-6 lg:px-8">
-        <section className="relative overflow-hidden rounded-[28px] bg-accent px-6 py-9 text-on-accent md:px-12 md:py-14">
+        <section className="relative overflow-hidden rounded-[28px] bg-accent px-6 py-9 text-on-accent md:flex md:min-h-[440px] md:items-center md:px-12 md:py-14">
           <div className="relative z-10 md:max-w-[50%]">
             <p className="font-semibold">{t(`Hi ${profile?.name}! ${hello}`, `${profile?.name}님, ${hello}`)}</p>
             <h1 className="mt-1 font-display text-5xl leading-[0.95] font-extrabold tracking-tight md:text-7xl">{headline}</h1>
             <p className="mt-3 text-lg font-semibold opacity-90">{sub}</p>
           </div>
-          <div aria-hidden className="mt-7 flex gap-3 md:absolute md:top-1/2 md:right-8 md:mt-0 md:-translate-y-1/2">
-            {dishes.map((dish, i) => (
-              <span key={dish.name} className={`settle ${i > 2 ? "hidden xl:block" : ""}`} style={{ "--i": i, "--turn": TURNS[i] } as React.CSSProperties}>
-                <DishPhoto src={dish.photo} sizes="128px" className="size-24 rounded-[20px] shadow-lift lg:size-32" />
-              </span>
-            ))}
+          <div className="mx-auto mt-6 max-w-sm text-ink md:absolute md:top-1/2 md:right-6 md:mt-0 md:w-[44%] md:max-w-[480px] md:-translate-y-1/2">
+            <LunchScene dishes={dishes.map((d) => d.photo)} bubbles={[t("Yum 😋", "맛있다 😋"), t("Lunch together?", "같이 먹자!"), t("밥고!", "밥고!")]} />
           </div>
         </section>
 
@@ -101,11 +97,12 @@ export default async function HomePage() {
           </section>
         )}
 
-        <section aria-label={t("Shortcuts", "바로가기")} className="grid grid-cols-3 gap-2.5 sm:grid-cols-6">
+        <section aria-label={t("Shortcuts", "바로가기")} className="grid grid-cols-4 gap-2 sm:grid-cols-7 sm:gap-2.5">
           {[
             ["/map", "🗺️", t("Food map", "푸드맵"), t("Near Inha", "인하대 근처")],
             ["/account/food", "🥗", t("My diet", "내 식단"), needs === null ? t("Set it up!", "설정하기!") : needs.avoid.length || needs.note ? t(`${needs.avoid.length + (needs.note ? 1 : 0)} items`, `${needs.avoid.length + (needs.note ? 1 : 0)}개 항목`) : t("Nothing to avoid", "없음")],
             ["/catering", "🍱", t("Dosirak", "도시락"), t("Group lunchboxes", "단체 도시락")],
+            ["/halal", "🥙", t("Halal", "할랄"), t("Near Inha", "인하대 근처")],
             ["/deals", "🏷️", t("Deals", "특가"), t("Lunch offers", "점심 할인")],
             ["/groups/new", "➕", t("New group", "그룹 만들기"), t("For your team", "팀용")],
             ["/groups/join", "🔗", t("Join group", "그룹 참여"), t("With a code", "초대 코드로")],

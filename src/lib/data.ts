@@ -3,7 +3,8 @@ import { redirect } from "next/navigation";
 import { createClient as createPublicClient } from "@supabase/supabase-js";
 import { createClient } from "./supabase/server";
 import { compactDish } from "./map-dish";
-import { answerCounts, mayAnswer, memberAnswers } from "./round";
+import type { HalalReport } from "./halal";
+import { answerCounts, distanceMeters, mayAnswer, memberAnswers } from "./round";
 import { MAP_DISH_COLUMNS, type FoodNeeds, type Group, type MapDish, type Member, type MenuItem, type OrderPick, type Suggestion, type Place, type Restaurant, type RestaurantFees, type Round } from "./types";
 
 export const PICK_COLUMNS =
@@ -175,6 +176,45 @@ export async function getMapData() {
   ]);
   const menus = (restaurants ?? []) as (Restaurant & { menu_items: MapDish[] })[];
   return { places: (places ?? []) as Place[], restaurants: menus.map((r) => ({ ...r, menu_items: r.menu_items.map(compactDish) })) };
+}
+
+const BRANCH_MAX_M = 3000;
+
+/**
+ * How far each restaurant is from the group: its own location, or for a chain its nearest branch
+ * on the map. Null when neither is known.
+ */
+export async function getRestaurantDistances(group: { lat: number; lng: number }, restaurants: Pick<Restaurant, "id" | "lat" | "lng">[]) {
+  const { supabase } = await getUser();
+  const chains = restaurants.filter((r) => r.lat === null || r.lng === null).map((r) => r.id);
+  const { data } = chains.length
+    ? await supabase.from("places").select("restaurant_id, lat, lng").in("restaurant_id", chains)
+    : { data: [] };
+  const branches = (data ?? []) as { restaurant_id: string; lat: number; lng: number }[];
+  return Object.fromEntries(restaurants.map((r) => {
+    if (r.lat !== null && r.lng !== null) return [r.id, Math.round(distanceMeters(group, { lat: r.lat, lng: r.lng }))];
+    const near = branches.filter((b) => b.restaurant_id === r.id).map((b) => distanceMeters(group, b));
+    const nearest = near.length ? Math.min(...near) : Infinity;
+    // A chain's branch far away is not the one the team orders from; a closer one we don't know is.
+    return [r.id, nearest <= BRANCH_MAX_M ? Math.round(nearest) : null];
+  })) as Record<string, number | null>;
+}
+
+/** Every place near campus with what members reported about it being halal. */
+export async function getHalalData() {
+  const { supabase, user } = await getUser();
+  const [{ data: places }, { data: reports }] = await Promise.all([
+    supabase.from("places").select("*").order("distance_m"),
+    supabase.from("halal_reports").select("place_id, user_id, level, note, updated_at"),
+  ]);
+  return { places: (places ?? []) as Place[], reports: (reports ?? []) as HalalReport[], userId: user.id };
+}
+
+/** What members reported about one place. */
+export async function getHalalReports(placeId: string) {
+  const { supabase, user } = await getUser();
+  const { data } = await supabase.from("halal_reports").select("place_id, user_id, level, note, updated_at").eq("place_id", placeId);
+  return { reports: (data ?? []) as HalalReport[], userId: user.id };
 }
 
 /** One place on the map, with the menu it serves: a brand's, one members typed in, or none. */

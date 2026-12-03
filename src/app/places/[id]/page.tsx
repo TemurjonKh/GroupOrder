@@ -5,7 +5,9 @@ import { AppHeader } from "@/components/app-header";
 import { DishFacts, FoodBadge } from "@/components/dish-facts";
 import { MenuSource } from "@/components/menu-source";
 import { DishPhoto, PageTitle, textLink } from "@/components/ui";
-import { getFoodNeeds, getPlace } from "@/lib/data";
+import { HalalBadge, HalalReportForm, TakeBackHalal } from "@/components/halal-bits";
+import { getFoodNeeds, getHalalReports, getPlace } from "@/lib/data";
+import { halalStatus } from "@/lib/halal";
 import { canEatFirst, checkDish } from "@/lib/diet";
 import { DISH_KINDS, dishKind } from "@/lib/dish-kind";
 import { formatKrw } from "@/lib/round";
@@ -27,9 +29,10 @@ const PLACE_SOURCE = {
 
 export default async function PlacePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const [found, needs] = await Promise.all([getPlace(id), getFoodNeeds()]);
+  const [found, needs, { reports, userId }] = await Promise.all([getPlace(id), getFoodNeeds(), getHalalReports(id)]);
   if (!found) notFound();
   const { place, menu } = found;
+  const halal = halalStatus(place, reports, userId);
   const local = Boolean(menu?.menu_source_name);
   const { lang, t } = await getT();
   const title = (lang === "en" && (menu?.name_en || place.name_en)) || (lang === "ko" && menu?.name_ko) || place.name;
@@ -58,6 +61,23 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
           {[place.kind, place.cuisine, place.address, place.phone, place.opening_hours].filter(Boolean).map((part) => <span key={part}>{part}</span>)}
           {place.website && /^https?:\/\//i.test(place.website) && <a href={place.website} target="_blank" rel="noreferrer" className={textLink}>{t("Website", "웹사이트")}</a>}
         </p>
+
+        <section id="halal" className="mt-6 scroll-mt-24" aria-labelledby="halal-title">
+          <details open={halal.kind !== "none" || halal.tagged} className="group rounded-[20px] border border-line bg-surface">
+            <summary className="flex min-h-14 cursor-pointer list-none flex-wrap items-center gap-2 px-4 py-3 [&::-webkit-details-marker]:hidden">
+              <h2 id="halal-title" className="font-display text-lg font-extrabold tracking-tight">🥙 {t("Halal: what do you know?", "할랄 정보 알려 주기")}</h2>
+              <HalalBadge status={halal} lang={lang} />
+              {halal.tagged && halal.kind === "reported" && <HalalBadge status={{ ...halal, kind: "tagged" }} lang={lang} />}
+            </summary>
+            <div className="space-y-3 border-t border-line p-4">
+              {halal.notes.length > 0 && (
+                <ul className="space-y-1 text-sm">{halal.notes.map((note, i) => <li key={i} className="rounded-xl bg-soft px-3 py-2">💬 {note}</li>)}</ul>
+              )}
+              <HalalReportForm placeId={place.id} status={halal} lang={lang} />
+              {halal.mine && <TakeBackHalal placeId={place.id} lang={lang} />}
+            </div>
+          </details>
+        </section>
 
         <section className="mt-8" aria-labelledby="menu-title">
           <h2 id="menu-title" className="font-display text-2xl font-extrabold tracking-tight">{t("Menu", "메뉴")}</h2>

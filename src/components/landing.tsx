@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CaretDown, Check, HourglassMedium, Prohibit } from "@phosphor-icons/react/ssr";
 import { LangSwitch } from "./lang";
+import { LunchScene } from "./lunch-scene";
 import { BrandLogo, DishPhoto, Logo, buttonStyles } from "./ui";
 import { getRestaurants } from "@/lib/data";
 import { getT } from "@/lib/i18n";
@@ -28,6 +29,12 @@ export async function Landing() {
     .map((r) => ({ restaurant: r, dish: [...r.menu_items].sort((a, b) => a.sort_order - b.sort_order).find((d) => d.photo && d.price) }))
     .filter((x) => x.dish)
     .slice(0, 3);
+  // One real dish per plate in the picture, each from a different restaurant.
+  const sceneDishes = [...restaurants]
+    .sort((a, b) => Number(Boolean(b.logo)) - Number(Boolean(a.logo)))
+    .map((r) => [...r.menu_items].sort((a, b) => a.sort_order - b.sort_order).find((d) => d.photo)?.photo ?? null)
+    .filter(Boolean)
+    .slice(3, 8);
 
   return (
     <div className="overflow-x-clip">
@@ -69,7 +76,14 @@ export async function Landing() {
             </ul>
           </div>
 
-          <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+          <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
+            <LunchScene dishes={sceneDishes} bubbles={[t("This is so good 😋", "맛있다 😋"), t("Same time tomorrow?", "내일도 같이?"), t("Ordered in 1 link!", "링크 하나로 주문 끝!")]} />
+          </div>
+        </section>
+
+        {/* What the leader sees: the live board, with real dishes. */}
+        <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-20 sm:px-6 md:grid-cols-2">
+          <div className="relative mx-auto w-full max-w-md">
             <div aria-hidden className="absolute inset-6 -z-10 rounded-full bg-accent-soft blur-2xl" />
             {STICKERS.map(([src, place, size, delay]) => (
               <Image key={src} src={src} alt="" width={size} height={size} aria-hidden
@@ -77,6 +91,13 @@ export async function Landing() {
             ))}
             {/* The board sits above the food, which peeks out from behind its corners. */}
             <div className="relative z-10"><ExampleBoard t={t} lang={lang} examples={examples} /></div>
+          </div>
+          <div className="md:order-first">
+            <h2 className="font-display text-4xl leading-tight font-extrabold tracking-tight md:text-5xl">{t("Everyone picks. You see it live.", "각자 고르고, 실시간으로 확인.")}</h2>
+            <p className="mt-4 max-w-[34rem] text-lg leading-relaxed text-muted">
+              {t("Dishes from different restaurants, who's coming, who's out, and the total, on one board that updates by itself. Then Bapgo tells you when to order from each place so everything arrives together.",
+                "식당이 달라도, 누가 오고 누가 빠지는지, 합계까지 한 보드에서 저절로 업데이트돼요. 그리고 밥고가 식당마다 언제 주문해야 같이 도착하는지 알려 줘요.")}
+            </p>
           </div>
         </section>
 

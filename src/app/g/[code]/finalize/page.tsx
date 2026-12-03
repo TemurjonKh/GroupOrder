@@ -7,9 +7,18 @@ import { OrderSummary } from "@/components/order-summary";
 import { FeesForm, ReopenList, RoundSettingsForm, SharesCard } from "@/components/organizer";
 import { RoundBar } from "@/components/round-bar";
 import { Avatar, Button, Card, StickyBar } from "@/components/ui";
-import { getGroupContext } from "@/lib/data";
+import { ArrivalPlanner } from "@/components/arrival-planner";
+import { getGroupContext, getRestaurantDistances } from "@/lib/data";
 import { getT } from "@/lib/i18n";
-import { buildShares, buildSummary, feeFor, roundPhase, totalLabel } from "@/lib/round";
+import { restaurantName } from "@/lib/names";
+import { buildShares, buildSummary, feeFor, fromMinutes, roundPhase, toMinutes, toSeoulInput, totalLabel, typicalPrepMinutes } from "@/lib/round";
+
+/** Lunch on the table 40 minutes after picks close, on a 5-minute mark; noon with no deadline. */
+function defaultArrival(deadline: string | null) {
+  if (!deadline) return "12:00";
+  const at = toMinutes(toSeoulInput(deadline).slice(11, 16)) + 40;
+  return fromMinutes(Math.ceil(at / 5) * 5);
+}
 
 export default async function FinalizePage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
@@ -32,6 +41,7 @@ export default async function FinalizePage({ params }: { params: Promise<{ code:
   const feeOf = (id: string) => feeFor(fees.find((f) => f.restaurant_id === id), round.mode);
   const grandTotal = summaries.reduce((sum, s) => sum + s.total + feeOf(s.restaurant.id), 0);
   const grandUnpriced = summaries.reduce((sum, s) => sum + s.unpriced, 0);
+  const distances = await getRestaurantDistances(group, summaries.map((s) => s.restaurant));
 
   return (
     <div className="has-bar space-y-5">
@@ -96,6 +106,13 @@ export default async function FinalizePage({ params }: { params: Promise<{ code:
               )}
             </OrderSummary>
           ))}
+          {summaries.length > 0 && (
+            <ArrivalPlanner
+              mode={round.mode}
+              defaultTarget={defaultArrival(round.deadline)}
+              stops={summaries.map((s) => ({ id: s.restaurant.id, name: restaurantName(s.restaurant, lang), distance: distances[s.restaurant.id] ?? null, prep: typicalPrepMinutes(s.restaurant.cuisine) }))}
+            />
+          )}
           {summaries.length > 1 && (
             <p className="px-1 text-right font-display text-xl font-extrabold tracking-tight">{t("All restaurants", "전체 식당")}: {totalLabel(grandTotal, grandUnpriced, lang)}</p>
           )}

@@ -547,6 +547,19 @@ describe("places", () => {
     expect(rows).toEqual(expect.arrayContaining([{ name: "BBQ", count: 1 }, { name: "버거킹 인하대역점", count: 3 }, { name: "Subway", count: 1 }]));
     expect(rows.length).toBeGreaterThan(10);
   });
+  it("take halal reports: one per member, changeable, taken back with no level, never written directly", async () => {
+    const [{ id }] = await as<{ id: string }>(MINJI, "select id from places where name = 'Halal Kebab'");
+    await as(MINJI, "select set_halal_report($1, 'certified', ' KMF sign ')", [id]);
+    await as(MINJI, "select set_halal_report($1, 'self_certified', null)", [id]);
+    await as(DANA, "select set_halal_report($1, 'certified', null)", [id]);
+    const rows = await as<{ user_id: string; level: string; note: string | null }>(LEADER, "select user_id, level, note from halal_reports where place_id = $1 order by level", [id]);
+    expect(rows).toEqual([{ user_id: DANA, level: "certified", note: null }, { user_id: MINJI, level: "self_certified", note: null }]);
+    await as(DANA, "select set_halal_report($1, null)", [id]);
+    expect(await as(LEADER, "select 1 from halal_reports where place_id = $1", [id])).toHaveLength(1);
+    await expect(as(MINJI, "select set_halal_report($1, 'probably')", [id])).rejects.toThrow(/check/);
+    await expect(as(MINJI, "insert into halal_reports (place_id, user_id, level) values ($1, $2, 'certified')", [id, MINJI])).rejects.toThrow(/permission denied/);
+    expect(await as(null, "select * from halal_reports").catch((e) => String(e))).toMatch(/permission denied/);
+  });
 });
 
 describe("seed", () => {

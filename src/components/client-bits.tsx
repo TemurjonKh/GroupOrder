@@ -193,7 +193,41 @@ export function HeaderNav({ links, className = "" }: { links: { href: string; la
 }
 
 /** The phone's bottom tab bar, as in delivery apps: always one thumb away. */
-const CONFETTI = ["🍗", "🍕", "🍜", "🍣", "🍔", "🥟", "🍱", "🎉", "🥳", "🍙", "🌮", "🧋"];
+/** A search box and filter chips over a list the server already rendered. */
+export function FilterList({ items, filters, placeholder, empty }: {
+  items: { id: string; text: string; tags: string[]; node: ReactNode }[];
+  filters: { key: string; label: string }[];
+  placeholder: string;
+  empty: string;
+}) {
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState(filters[0]?.key ?? "");
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const shown = items.filter((item) => (!filter || item.tags.includes(filter)) && words.every((w) => item.text.includes(w)));
+  return (
+    <div>
+      <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={placeholder} aria-label={placeholder}
+        className="min-h-12 w-full rounded-full border border-line bg-surface px-5 text-base outline-none transition-colors placeholder:text-muted focus:border-ink" />
+      <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
+        {filters.map((f) => {
+          const count = items.filter((item) => !f.key || item.tags.includes(f.key)).length;
+          return (
+            <button key={f.key} type="button" aria-pressed={filter === f.key} onClick={() => setFilter(f.key)}
+              className={`min-h-10 shrink-0 cursor-pointer rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-colors ${filter === f.key ? "bg-ink text-page" : "border border-line bg-surface hover:border-ink"}`}>
+              {f.label} <span className="opacity-60">{count}</span>
+            </button>
+          );
+        })}
+      </div>
+      <ul className="mt-4 grid gap-3 md:grid-cols-2">
+        {shown.map((item) => <li key={item.id}>{item.node}</li>)}
+      </ul>
+      {shown.length === 0 && <p className="mt-6 rounded-[20px] border border-dashed border-line p-8 text-center text-muted">{empty}</p>}
+    </div>
+  );
+}
+
+const CONFETTI =["🍗", "🍕", "🍜", "🍣", "🍔", "🥟", "🍱", "🎉", "🥳", "🍙", "🌮", "🧋"];
 
 /** A shower of food, once per moment (`id`) per browser tab, for "everyone's in" and "ordered". */
 export function Celebrate({ id }: { id: string }) {

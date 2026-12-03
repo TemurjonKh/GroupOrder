@@ -16,9 +16,10 @@ export async function AppHeader() {
   const { t } = await getT();
   const LINKS = [
     { href: "/map", label: t("Food map", "푸드맵"), icon: <span aria-hidden className="text-base">🗺️</span> },
-    { href: "/account/food", label: t("My food needs", "내 식단 정보"), icon: <span aria-hidden className="text-base">🥗</span> },
-    { href: "/catering", label: t("Dosirak catering", "도시락 단체주문"), icon: <span aria-hidden className="text-base">🍱</span> },
-    { href: "/deals", label: t("Lunch deals", "점심 특가"), icon: <span aria-hidden className="text-base">🏷️</span> },
+    { href: "/account/food", label: t("My diet", "내 식단"), icon: <span aria-hidden className="text-base">🥗</span> },
+    { href: "/catering", label: t("Dosirak", "도시락"), icon: <span aria-hidden className="text-base">🍱</span> },
+    { href: "/halal", label: t("Halal", "할랄"), icon: <span aria-hidden className="text-base">🥙</span> },
+    { href: "/deals", label: t("Deals", "특가"), icon: <span aria-hidden className="text-base">🏷️</span> },
   ];
   const [{ data }, { data: profile }] = await Promise.all([
     supabase.from("notifications").select("id").is("read_at", null).limit(MAX_BADGE),
