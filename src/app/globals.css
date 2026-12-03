@@ -22,6 +22,10 @@
   --on-ok-soft: #1d5a23;
   --table: #f3dfbf;
   --table-edge: #e2c393;
+  /* Brand (오방색): blue bubble, gold and red strokes. */
+  --brand-blue: #1747a6;
+  --brand-gold: #f6b800;
+  --brand-red: #d7263d;
   --shadow: 74 58 30;
 }
 
@@ -47,6 +51,9 @@
     --on-ok-soft: #a8dfa9;
     --table: #33261b;
     --table-edge: #4a3726;
+    /* Lighter on dark so the wordmark stays readable; the bubble keeps the true blue. */
+    --brand-blue: #7fa6ff;
+    --brand-red: #ff5c70;
     --shadow: 0 0 0;
   }
 }
@@ -72,6 +79,9 @@
   --color-on-ok-soft: var(--on-ok-soft);
   --color-table: var(--table);
   --color-table-edge: var(--table-edge);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-red: var(--brand-red);
   /* Dish photos are shot for light backgrounds, so their tile stays light in dark mode too. */
   --color-tile: #f6f4ec;
   --font-sans: var(--font-geist), var(--font-kr), system-ui, sans-serif;

@@ -102,12 +102,30 @@ export function StickyBar({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** The Bapgo wordmark: 밥 (bap, a meal) + go, with a steaming rice bowl. */
+/**
+ * The Bapgo mark: a blue speech bubble ("let's go eat!") holding 고 in 오방색 colours, a white ㄱ
+ * over a gold ㅗ. `app` is the app-icon version: a white bubble with a blue ㄱ and a red ㅗ.
+ */
+export function LogoMark({ size = 32, app = false, className = "" }: { size?: number; app?: boolean; className?: string }) {
+  const bubble = app ? "#ffffff" : "#1747a6";
+  const top = app ? "#1747a6" : "#ffffff";
+  const bottom = app ? "#d7263d" : "#f6b800";
+  return (
+    <svg aria-hidden viewBox="0 0 64 64" width={size} height={size} className={`shrink-0 ${className}`}>
+      <rect x="4" y="5" width="56" height="45" rx="13" fill={bubble} />
+      <path d="M11 44 L7 60 L25 48 Z" fill={bubble} strokeLinejoin="round" />
+      <path d="M19 15.5 H43.5 V29" fill="none" stroke={top} strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M32 32.5 V40.5 M17.5 41.5 H46.5" fill="none" stroke={bottom} strokeWidth="6.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** The Bapgo lockup: the mark, then "bap" in blue and "go" in red. */
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 font-display font-extrabold tracking-tight ${className}`}>
-      <span aria-hidden className="leading-none">🍚</span>
-      <span>bap<span className="text-accent">go</span></span>
+    <span className={`inline-flex items-center gap-2 font-display font-extrabold tracking-tight ${className}`}>
+      <LogoMark size={34} className="h-[1.3em] w-auto" />
+      <span><span className="text-brand-blue">bap</span><span className="text-brand-red">go</span></span>
     </span>
   );
 }
