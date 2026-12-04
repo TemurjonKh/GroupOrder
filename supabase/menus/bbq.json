@@ -2,7 +2,7 @@
   "slug": "bbq",
   "name": "BBQ",
   "cuisine": "Chicken",
-  "logo": "https://bbq.co.kr/images/symbols/logo-red.svg",
+  "logo": "/logos/bbq.png",
   "logo_bg": "#ffffff",
   "delivery_link": "https://bbq.co.kr",
   "source": "https://bbq.co.kr/categories/17",

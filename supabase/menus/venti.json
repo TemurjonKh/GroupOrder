@@ -2,8 +2,8 @@
   "slug": "venti",
   "name": "The Venti",
   "cuisine": "Coffee",
-  "logo": null,
-  "logo_bg": null,
+  "logo": "/logos/venti.png",
+  "logo_bg": "#ffffff",
   "delivery_link": "https://www.theventi.co.kr",
   "source": "https://www.theventi.co.kr/new2022/menu/all.html",
   "dishes": [

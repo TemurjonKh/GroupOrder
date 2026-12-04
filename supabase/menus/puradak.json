@@ -2,8 +2,8 @@
   "slug": "puradak",
   "name": "Puradak Chicken",
   "cuisine": "Chicken",
-  "logo": null,
-  "logo_bg": null,
+  "logo": "/logos/puradak.png",
+  "logo_bg": "#ffffff",
   "delivery_link": "https://www.puradakchicken.com",
   "source": "https://www.puradakchicken.com/menu/product.asp",
   "dishes": [

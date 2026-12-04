@@ -2,8 +2,8 @@
   "slug": "mega",
   "name": "Mega MGC Coffee",
   "cuisine": "Coffee",
-  "logo": null,
-  "logo_bg": null,
+  "logo": "/logos/mega.png",
+  "logo_bg": "#ffffff",
   "delivery_link": "https://www.mega-mgccoffee.com",
   "source": "https://www.mega-mgccoffee.com/menu/",
   "dishes": [

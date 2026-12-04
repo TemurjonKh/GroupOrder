@@ -2,7 +2,7 @@
   "slug": "subway",
   "name": "Subway",
   "cuisine": "Sandwiches",
-  "logo": "https://www.subway.co.kr/images/common/logo_w.png",
+  "logo": "/logos/subway.png",
   "logo_bg": "#ffffff",
   "delivery_link": "https://www.subway.co.kr",
   "source": "https://www.subway.co.kr/menuList/sandwich",

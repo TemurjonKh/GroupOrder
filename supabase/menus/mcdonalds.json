@@ -2,8 +2,8 @@
   "slug": "mcdonalds",
   "name": "McDonald's",
   "cuisine": "Burgers",
-  "logo": null,
-  "logo_bg": null,
+  "logo": "/logos/mcdonalds.png",
+  "logo_bg": "#ffffff",
   "delivery_link": "https://www.mcdonalds.co.kr",
   "source": "https://www.mcdonalds.co.kr/kor/menu/burger",
   "dishes": [

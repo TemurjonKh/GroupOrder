@@ -2,8 +2,8 @@
   "slug": "paik",
   "name": "Paik's Coffee",
   "cuisine": "Coffee",
-  "logo": null,
-  "logo_bg": null,
+  "logo": "/logos/paik.png",
+  "logo_bg": "#ffffff",
   "delivery_link": "https://paikdabang.com",
   "source": "https://paikdabang.com/menu/menu_coffee/",
   "dishes": [

@@ -12,6 +12,7 @@
 // Null must never be read as "free from". An unrecognised allergen word stops the import.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { clean, decode, get, parseAllergens } from "./menu-helpers.mjs";
+import { logoOf } from "./chains.mjs";
 
 async function bbq() {
   const base = "https://bbq.co.kr/api/delivery/menu";
@@ -52,7 +53,7 @@ async function bbq() {
   console.log(`bbq: left out ${adultOnly} adult-only items`);
   return {
     slug: "bbq", name: "BBQ", cuisine: "Chicken",
-    logo: "https://bbq.co.kr/images/symbols/logo-red.svg", logo_bg: "#ffffff",
+    ...logoOf("bbq"),
     delivery_link: "https://bbq.co.kr", source: "https://bbq.co.kr/categories/17", dishes,
   };
 }
@@ -132,7 +133,7 @@ async function burgerKing() {
   }
   return {
     slug: "burgerking", name: "Burger King", cuisine: "Burgers",
-    logo: "https://www.burgerking.co.kr/img/bg_logo.svg", logo_bg: "#f5ebdc",
+    ...logoOf("burgerking"),
     delivery_link: "https://www.burgerking.co.kr", source: "https://www.burgerking.co.kr/menu/main", dishes,
   };
 }
@@ -233,7 +234,7 @@ async function subway() {
   }
   return {
     slug: "subway", name: "Subway", cuisine: "Sandwiches",
-    logo: `${site}/images/common/logo_w.png`, logo_bg: "#ffffff",
+    ...logoOf("subway"),
     delivery_link: site, source: `${site}/menuList/sandwich`, dishes,
   };
 }

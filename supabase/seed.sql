@@ -17,7 +17,7 @@ if not exists (select 1 from public.restaurants c where (c.menu_source = 'https:
 with r as (
   insert into public.restaurants (name, name_en, name_ko, cuisine, logo, logo_bg, delivery_link, place_id, address, lat, lng, phone,
                                   menu_source, menu_source_name, menu_note, menu_updated, menu_checked)
-  select 'Baskin-Robbins', null::text, '배스킨라빈스', 'Ice cream', null::text, null::text, 'https://www.baskinrobbins.co.kr', null::uuid, p.address, p.lat, p.lng, p.phone,
+  select 'Baskin-Robbins', null::text, '배스킨라빈스', 'Ice cream', '/logos/baskin.png', '#ffffff', 'https://www.baskinrobbins.co.kr', null::uuid, p.address, p.lat, p.lng, p.phone,
          'https://www.baskinrobbins.co.kr/menu/list.php?top=A', null::text, null::text, null::date, null::date
   from (select 1) as one left join public.places p on p.id = null::uuid
   returning id
@@ -71,7 +71,7 @@ if not exists (select 1 from public.restaurants c where (c.menu_source = 'https:
 with r as (
   insert into public.restaurants (name, name_en, name_ko, cuisine, logo, logo_bg, delivery_link, place_id, address, lat, lng, phone,
                                   menu_source, menu_source_name, menu_note, menu_updated, menu_checked)
-  select 'BBQ', null::text, 'BBQ', 'Chicken', 'https://bbq.co.kr/images/symbols/logo-red.svg', '#ffffff', 'https://bbq.co.kr', null::uuid, p.address, p.lat, p.lng, p.phone,
+  select 'BBQ', null::text, 'BBQ', 'Chicken', '/logos/bbq.png', '#ffffff', 'https://bbq.co.kr', null::uuid, p.address, p.lat, p.lng, p.phone,
          'https://bbq.co.kr/categories/17', null::text, null::text, null::date, null::date
   from (select 1) as one left join public.places p on p.id = null::uuid
   returning id
@@ -419,7 +419,7 @@ if not exists (select 1 from public.restaurants c where (c.menu_source = 'https:
 with r as (
   insert into public.restaurants (name, name_en, name_ko, cuisine, logo, logo_bg, delivery_link, place_id, address, lat, lng, phone,
                                   menu_source, menu_source_name, menu_note, menu_updated, menu_checked)
-  select 'Gong Cha', null::text, '공차', 'Bubble tea', null::text, null::text, 'https://www.gong-cha.co.kr', null::uuid, p.address, p.lat, p.lng, p.phone,
+  select 'Gong Cha', null::text, '공차', 'Bubble tea', '/logos/gongcha.png', '#ffffff', 'https://www.gong-cha.co.kr', null::uuid, p.address, p.lat, p.lng, p.phone,
          'https://www.gong-cha.co.kr/brand/menu/product?category=001001', null::text, null::text, null::date, null::date
   from (select 1) as one left join public.places p on p.id = null::uuid
   returning id
@@ -601,7 +601,7 @@ if not exists (select 1 from public.restaurants c where (c.menu_source = 'https:
 with r as (
   insert into public.restaurants (name, name_en, name_ko, cuisine, logo, logo_bg, delivery_link, place_id, address, lat, lng, phone,
                                   menu_source, menu_source_name, menu_note, menu_updated, menu_checked)
-  select 'Kyochon Chicken', null::text, '교촌치킨', 'Chicken', null::text, null::text, 'https://www.kyochon.com', null::uuid, p.address, p.lat, p.lng, p.phone,
+  select 'Kyochon Chicken', null::text, '교촌치킨', 'Chicken', '/logos/kyochon.png', '#ffffff', 'https://www.kyochon.com', null::uuid, p.address, p.lat, p.lng, p.phone,
          'https://www.kyochon.com/menu/chicken.asp', null::text, null::text, null::date, null::date
   from (select 1) as one left join public.places p on p.id = null::uuid
   returning id
@@ -733,7 +733,7 @@ if not exists (select 1 from public.restaurants c where (c.menu_source = 'https:
 with r as (
   insert into public.restaurants (name, name_en, name_ko, cuisine, logo, logo_bg, delivery_link, place_id, address, lat, lng, phone,
                                   menu_source, menu_source_name, menu_note, menu_updated, menu_checked)
-  select 'Mammoth Coffee', null::text, '매머드커피', 'Coffee', null::text, null::text, 'https://mmthcoffee.com', null::uuid, p.address, p.lat, p.lng, p.phone,
+  select 'Mammoth Coffee', null::text, '매머드커피', 'Coffee', '/logos/mammoth.png', '#ffffff', 'https://mmthcoffee.com', null::uuid, p.address, p.lat, p.lng, p.phone,
          'https://mmthcoffee.com/sub/menu/list_coffee.php', null::text, null::text, null::date, null::date
   from (select 1) as one left join public.places p on p.id = null::uuid
   returning id
@@ -942,7 +942,7 @@ if not exists (select 1 from public.restaurants c where (c.menu_source = 'https:
 with r as (
   insert into public.restaurants (name, name_en, name_ko, cuisine, logo, logo_bg, delivery_link, place_id, address, lat, lng, phone,
                                   menu_source, menu_source_name, menu_note, menu_updated, menu_checked)
-  select 'McDonald''s', null::text, '맥도날드', 'Burgers', null::text, null::text, 'https://www.mcdonalds.co.kr', null::uuid, p.address, p.lat, p.lng, p.phone,
+  select 'McDonald''s', null::text, '맥도날드', 'Burgers', '/logos/mcdonalds.png', '#ffffff', 'https://www.mcdonalds.co.kr', null::uuid, p.address, p.lat, p.lng, p.phone,
          'https://www.mcdonalds.co.kr/kor/menu/burger', null::text, null::text, null::date, null::date
   from (select 1) as one left join public.places p on p.id = null::uuid
   returning id
@@ -1060,7 +1060,7 @@ if not exists (select 1 from public.restaurants c where (c.menu_source = 'https:
 with r as (
   insert into public.restaurants (name, name_en, name_ko, cuisine, logo, logo_bg, delivery_link, place_id, address, lat, lng, phone,
                                   menu_source, menu_source_name, menu_note, menu_updated, menu_checked)
-  select 'Mega MGC Coffee', null::text, '메가MGC커피', 'Coffee', null::text, null::text, 'https://www.mega-mgccoffee.com', null::uuid, p.address, p.lat, p.lng, p.phone,
+  select 'Mega MGC Coffee', null::text, '메가MGC커피', 'Coffee', '/logos/mega.png', '#ffffff', 'https://www.mega-mgccoffee.com', null::uuid, p.address, p.lat, p.lng, p.phone,
          'https://www.mega-mgccoffee.com/menu/', null::text, null::text, null::date, null::date
   from (select 1) as one left join public.places p on p.id = null::uuid
   returning id
@@ -1242,7 +1242,7 @@ if not exists (select 1 from public.restaurants c where (c.menu_source = 'https:
 with r as (
   insert into public.restaurants (name, name_en, name_ko, cuisine, logo, logo_bg, delivery_link, place_id, address, lat, lng, phone,
                                   menu_source, menu_source_name, menu_note, menu_updated, menu_checked)
-  select 'Mom''s Touch', null::text, '맘스터치', 'Burger', null::text, null::text, 'https://momstouch.co.kr', null::uuid, p.address, p.lat, p.lng, p.phone,
+  select 'Mom''s Touch', null::text, '맘스터치', 'Burger', '/logos/momstouch.png', '#ffffff', 'https://momstouch.co.kr', null::uuid, p.address, p.lat, p.lng, p.phone,
          'https://momstouch.co.kr/menu/new.php?s_sect1=CG0005', null::text, null::text, null::date, null::date
   from (select 1) as one left join public.places p on p.id = null::uuid
   returning id
@@ -1343,7 +1343,7 @@ if not exists (select 1 from public.restaurants c where (c.menu_source = 'https:
 with r as (
   insert into public.restaurants (name, name_en, name_ko, cuisine, logo, logo_bg, delivery_link, place_id, address, lat, lng, phone,
                                   menu_source, menu_source_name, menu_note, menu_updated, menu_checked)
-  select 'Paik''s Coffee', null::text, '빽다방', 'Coffee', null::text, null::text, 'https://paikdabang.com', null::uuid, p.address, p.lat, p.lng, p.phone,
+  select 'Paik''s Coffee', null::text, '빽다방', 'Coffee', '/logos/paik.png', '#ffffff', 'https://paikdabang.com', null::uuid, p.address, p.lat, p.lng, p.phone,
          'https://paikdabang.com/menu/menu_coffee/', null::text, null::text, null::date, null::date
   from (select 1) as one left join public.places p on p.id = null::uuid
   returning id
@@ -1685,7 +1685,7 @@ if not exists (select 1 from public.restaurants c where (c.menu_source = 'http:/
 with r as (
   insert into public.restaurants (name, name_en, name_ko, cuisine, logo, logo_bg, delivery_link, place_id, address, lat, lng, phone,
                                   menu_source, menu_source_name, menu_note, menu_updated, menu_checked)
-  select 'Pizza School', null::text, '피자스쿨', 'Pizza', null::text, null::text, 'http://pizzaschool.net', null::uuid, p.address, p.lat, p.lng, p.phone,
+  select 'Pizza School', null::text, '피자스쿨', 'Pizza', '/logos/pizzaschool.png', '#ffffff', 'http://pizzaschool.net', null::uuid, p.address, p.lat, p.lng, p.phone,
          'http://pizzaschool.net/menu/', null::text, null::text, null::date, null::date
   from (select 1) as one left join public.places p on p.id = null::uuid
   returning id
@@ -1769,7 +1769,7 @@ if not exists (select 1 from public.restaurants c where (c.menu_source = 'https:
 with r as (
   insert into public.restaurants (name, name_en, name_ko, cuisine, logo, logo_bg, delivery_link, place_id, address, lat, lng, phone,
                                   menu_source, menu_source_name, menu_note, menu_updated, menu_checked)
-  select 'Puradak Chicken', null::text, '푸라닭', 'Chicken', null::text, null::text, 'https://www.puradakchicken.com', null::uuid, p.address, p.lat, p.lng, p.phone,
+  select 'Puradak Chicken', null::text, '푸라닭', 'Chicken', '/logos/puradak.png', '#ffffff', 'https://www.puradakchicken.com', null::uuid, p.address, p.lat, p.lng, p.phone,
          'https://www.puradakchicken.com/menu/product.asp', null::text, null::text, null::date, null::date
   from (select 1) as one left join public.places p on p.id = null::uuid
   returning id
@@ -1884,7 +1884,7 @@ if not exists (select 1 from public.restaurants c where (c.menu_source = 'https:
 with r as (
   insert into public.restaurants (name, name_en, name_ko, cuisine, logo, logo_bg, delivery_link, place_id, address, lat, lng, phone,
                                   menu_source, menu_source_name, menu_note, menu_updated, menu_checked)
-  select 'Subway', null::text, '써브웨이', 'Sandwiches', 'https://www.subway.co.kr/images/common/logo_w.png', '#ffffff', 'https://www.subway.co.kr', null::uuid, p.address, p.lat, p.lng, p.phone,
+  select 'Subway', null::text, '써브웨이', 'Sandwiches', '/logos/subway.png', '#ffffff', 'https://www.subway.co.kr', null::uuid, p.address, p.lat, p.lng, p.phone,
          'https://www.subway.co.kr/menuList/sandwich', null::text, null::text, null::date, null::date
   from (select 1) as one left join public.places p on p.id = null::uuid
   returning id
@@ -2001,7 +2001,7 @@ if not exists (select 1 from public.restaurants c where (c.menu_source = 'https:
 with r as (
   insert into public.restaurants (name, name_en, name_ko, cuisine, logo, logo_bg, delivery_link, place_id, address, lat, lng, phone,
                                   menu_source, menu_source_name, menu_note, menu_updated, menu_checked)
-  select 'Sulbing', null::text, '설빙', 'Dessert', null::text, null::text, 'https://sulbing.com', null::uuid, p.address, p.lat, p.lng, p.phone,
+  select 'Sulbing', null::text, '설빙', 'Dessert', '/logos/sulbing.png', '#5b3527', 'https://sulbing.com', null::uuid, p.address, p.lat, p.lng, p.phone,
          'https://sulbing.com/menu/', null::text, null::text, null::date, null::date
   from (select 1) as one left join public.places p on p.id = null::uuid
   returning id
@@ -2122,7 +2122,7 @@ if not exists (select 1 from public.restaurants c where (c.menu_source = 'https:
 with r as (
   insert into public.restaurants (name, name_en, name_ko, cuisine, logo, logo_bg, delivery_link, place_id, address, lat, lng, phone,
                                   menu_source, menu_source_name, menu_note, menu_updated, menu_checked)
-  select 'The Venti', null::text, '더벤티', 'Coffee', null::text, null::text, 'https://www.theventi.co.kr', null::uuid, p.address, p.lat, p.lng, p.phone,
+  select 'The Venti', null::text, '더벤티', 'Coffee', '/logos/venti.png', '#ffffff', 'https://www.theventi.co.kr', null::uuid, p.address, p.lat, p.lng, p.phone,
          'https://www.theventi.co.kr/new2022/menu/all.html', null::text, null::text, null::date, null::date
   from (select 1) as one left join public.places p on p.id = null::uuid
   returning id
@@ -7979,7 +7979,7 @@ declare
   rid uuid;
 begin
 insert into public.restaurants (external_id, name, name_en, cuisine, logo, logo_bg, address, lat, lng, phone, menu_source, menu_source_name, menu_note, menu_checked)
-select 'naver-949880', '버거킹 인하대역점', 'Burger King Inha Univ. Station', 'Burgers', 'https://www.burgerking.co.kr/img/bg_logo.svg', '#f5ebdc', p.address,
+select 'naver-949880', '버거킹 인하대역점', 'Burger King Inha Univ. Station', 'Burgers', '/logos/burgerking.png', '#ffffff', p.address,
        null::double precision, null::double precision, p.phone,
        'https://m.booking.naver.com/order/bizes/949880/items/5212581', 'Naver', 'This branch''s own menu and prices, from its Naver order page.', '2026-11-12'::date
 from (select 1) as one left join public.places p on p.source = 'brand' and p.source_id = 'burgerking/00000481'
@@ -8146,7 +8146,7 @@ declare
   rid uuid;
 begin
 insert into public.restaurants (external_id, name, name_en, cuisine, logo, logo_bg, address, lat, lng, phone, menu_source, menu_source_name, menu_note, menu_checked)
-select 'naver-498900', '스타벅스 인하대역점', 'Starbucks Inha Univ. Station', 'Coffee', null::text, null::text, p.address,
+select 'naver-498900', '스타벅스 인하대역점', 'Starbucks Inha Univ. Station', 'Coffee', '/logos/starbucks.png', '#ffffff', p.address,
        null::double precision, null::double precision, p.phone,
        'https://m.booking.naver.com/order/bizes/498900/items/3841887', 'Naver', 'This branch''s own menu and prices, from its Naver order page.', '2026-11-12'::date
 from (select 1) as one left join public.places p on p.source = 'openstreetmap' and p.source_id = 'node/13986183516'
@@ -8353,7 +8353,7 @@ declare
   rid uuid;
 begin
 insert into public.restaurants (external_id, name, name_en, cuisine, logo, logo_bg, address, lat, lng, phone, menu_source, menu_source_name, menu_note, menu_checked)
-select 'naver-1504452', '파파이스 인하대역점', 'Popeyes Inha Univ. Station', 'Chicken', null::text, null::text, p.address,
+select 'naver-1504452', '파파이스 인하대역점', 'Popeyes Inha Univ. Station', 'Chicken', '/logos/popeyes.png', '#ffffff', p.address,
        null::double precision, null::double precision, p.phone,
        'https://m.booking.naver.com/order/bizes/1504452/items/7085702', 'Naver', 'This branch''s own menu and prices, from its Naver order page.', '2026-11-12'::date
 from (select 1) as one left join public.places p on p.source = 'openstreetmap' and p.source_id = 'node/13986242551'

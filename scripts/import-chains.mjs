@@ -11,6 +11,7 @@
 // a brand does not publish them; an unrecognised allergen word stops that brand's import.
 import { writeFileSync } from "node:fs";
 import { allergensIn, clean, get, parseAllergens, textOf } from "./menu-helpers.mjs";
+import { logoOf } from "./chains.mjs";
 
 const page = async (url, init) => (await get(url, init)).text();
 const money = (text) => { const m = /(\d{1,3}(?:,\d{3})+|\d{4,6})/.exec(text ?? ""); return m ? Number(m[1].replaceAll(",", "")) : null; };
@@ -56,7 +57,7 @@ function brand(slug, name, cuisine, site, source, dishes) {
   const kept = merged(dishes).filter(isFood);
   const left = merged(dishes).length - kept.length;
   if (left) console.log(`${slug}: left out ${left} alcoholic or non-food items`);
-  return { slug, name, cuisine, logo: null, logo_bg: null, delivery_link: site, source, dishes: kept };
+  return { slug, name, cuisine, ...logoOf(slug), delivery_link: site, source, dishes: kept };
 }
 
 async function starbucks() {

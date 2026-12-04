@@ -2,8 +2,8 @@
   "slug": "kyochon",
   "name": "Kyochon Chicken",
   "cuisine": "Chicken",
-  "logo": null,
-  "logo_bg": null,
+  "logo": "/logos/kyochon.png",
+  "logo_bg": "#ffffff",
   "delivery_link": "https://www.kyochon.com",
   "source": "https://www.kyochon.com/menu/chicken.asp",
   "dishes": [

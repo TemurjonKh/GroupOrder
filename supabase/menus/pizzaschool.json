@@ -2,8 +2,8 @@
   "slug": "pizzaschool",
   "name": "Pizza School",
   "cuisine": "Pizza",
-  "logo": null,
-  "logo_bg": null,
+  "logo": "/logos/pizzaschool.png",
+  "logo_bg": "#ffffff",
   "delivery_link": "http://pizzaschool.net",
   "source": "http://pizzaschool.net/menu/",
   "dishes": [

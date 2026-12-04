@@ -2,8 +2,8 @@
   "slug": "gongcha",
   "name": "Gong Cha",
   "cuisine": "Bubble tea",
-  "logo": null,
-  "logo_bg": null,
+  "logo": "/logos/gongcha.png",
+  "logo_bg": "#ffffff",
   "delivery_link": "https://www.gong-cha.co.kr",
   "source": "https://www.gong-cha.co.kr/brand/menu/product?category=001001",
   "dishes": [

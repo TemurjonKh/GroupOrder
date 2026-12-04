@@ -2,8 +2,8 @@
   "slug": "starbucks",
   "name": "Starbucks",
   "cuisine": "Coffee",
-  "logo": null,
-  "logo_bg": null,
+  "logo": "/logos/starbucks.png",
+  "logo_bg": "#ffffff",
   "delivery_link": "https://www.starbucks.co.kr",
   "source": "https://www.starbucks.co.kr/menu/drink_list.do",
   "dishes": [

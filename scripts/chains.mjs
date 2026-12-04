@@ -1,3 +1,13 @@
+// Each chain's logo, kept in public/logos (from the brand's own site icon or header logo, robots.txt
+// respected), on the background it reads on. Isaac Toast's sits in a folder robots.txt disallows, and
+// Compose Coffee's site refuses bots, so those two show their initial.
+const LOGO_BG = { sulbing: "#5b3527" };
+const WITH_LOGO = ["baskin", "bbq", "burgerking", "gongcha", "kyochon", "mammoth", "mcdonalds", "mega", "momstouch", "paik",
+  "pizzaschool", "popeyes", "puradak", "starbucks", "subway", "sulbing", "venti"];
+export const logoOf = (slug) => WITH_LOGO.includes(slug)
+  ? { logo: `/logos/${slug}.png`, logo_bg: LOGO_BG[slug] ?? "#ffffff" }
+  : { logo: null, logo_bg: null };
+
 // Branches of the chains whose menus are in the database.
 export const CHAINS = [
   { restaurant: "BBQ", match: /bbq|비비큐|bb\.q/i },

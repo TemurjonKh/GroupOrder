@@ -66,7 +66,10 @@ export function DishPhoto({ src, alt = "", size, sizes, round = false, className
   const fit = src && /\.jpe?g/i.test(src) ? "object-cover" : round ? "object-contain p-[13%]" : "object-contain p-[6%]";
   return (
     <span style={style} className={`relative block shrink-0 overflow-hidden bg-tile ${round ? "rounded-full" : "rounded-[14px]"} ${className}`}>
-      {src && <Image src={src} alt={alt} fill sizes={size ? `${size}px` : (sizes ?? "(max-width: 768px) 50vw, 260px")} className={fit} />}
+      {src
+        ? <Image src={src} alt={alt} fill sizes={size ? `${size}px` : (sizes ?? "(max-width: 768px) 50vw, 260px")} className={fit} />
+        // No photo published (Gong Cha's and Isaac's are off-limits to bots): a faint plate, not a fake dish.
+        : <Image src="/emoji/plate.png" alt="" fill sizes="96px" className="object-contain p-[28%] opacity-35 grayscale" />}
     </span>
   );
 }
@@ -79,7 +82,7 @@ export function BrandLogo({ restaurant, size = 40, round = false }: { restaurant
       className={`flex shrink-0 items-center justify-center overflow-hidden border border-line bg-surface ${round ? "rounded-full" : "rounded-xl"}`}
     >
       {logo
-        // eslint-disable-next-line @next/next/no-img-element -- hosts are the brands' own, not known at build time
+        // eslint-disable-next-line @next/next/no-img-element -- small files from public/logos; a member-added restaurant may link its own
         ? <img src={logo} alt={`${name} logo`} loading="lazy" referrerPolicy="no-referrer" className="size-full object-contain" />
         : <span className="text-xs font-bold text-ink">{name.charAt(0)}</span>}
     </span>

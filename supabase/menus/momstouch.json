@@ -2,8 +2,8 @@
   "slug": "momstouch",
   "name": "Mom's Touch",
   "cuisine": "Burger",
-  "logo": null,
-  "logo_bg": null,
+  "logo": "/logos/momstouch.png",
+  "logo_bg": "#ffffff",
   "delivery_link": "https://momstouch.co.kr",
   "source": "https://momstouch.co.kr/menu/new.php?s_sect1=CG0005",
   "dishes": [

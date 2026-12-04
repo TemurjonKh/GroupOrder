@@ -2,8 +2,8 @@
   "slug": "sulbing",
   "name": "Sulbing",
   "cuisine": "Dessert",
-  "logo": null,
-  "logo_bg": null,
+  "logo": "/logos/sulbing.png",
+  "logo_bg": "#5b3527",
   "delivery_link": "https://sulbing.com",
   "source": "https://sulbing.com/menu/",
   "dishes": [

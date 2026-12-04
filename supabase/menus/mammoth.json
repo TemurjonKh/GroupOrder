@@ -2,8 +2,8 @@
   "slug": "mammoth",
   "name": "Mammoth Coffee",
   "cuisine": "Coffee",
-  "logo": null,
-  "logo_bg": null,
+  "logo": "/logos/mammoth.png",
+  "logo_bg": "#ffffff",
   "delivery_link": "https://mmthcoffee.com",
   "source": "https://mmthcoffee.com/sub/menu/list_coffee.php",
   "dishes": [

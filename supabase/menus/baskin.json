@@ -2,8 +2,8 @@
   "slug": "baskin",
   "name": "Baskin-Robbins",
   "cuisine": "Ice cream",
-  "logo": null,
-  "logo_bg": null,
+  "logo": "/logos/baskin.png",
+  "logo_bg": "#ffffff",
   "delivery_link": "https://www.baskinrobbins.co.kr",
   "source": "https://www.baskinrobbins.co.kr/menu/list.php?top=A",
   "dishes": [

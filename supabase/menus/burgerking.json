@@ -2,8 +2,8 @@
   "slug": "burgerking",
   "name": "Burger King",
   "cuisine": "Burgers",
-  "logo": "https://www.burgerking.co.kr/img/bg_logo.svg",
-  "logo_bg": "#f5ebdc",
+  "logo": "/logos/burgerking.png",
+  "logo_bg": "#ffffff",
   "delivery_link": "https://www.burgerking.co.kr",
   "source": "https://www.burgerking.co.kr/menu/main",
   "dishes": [
