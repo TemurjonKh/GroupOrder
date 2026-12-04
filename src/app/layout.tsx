@@ -3,13 +3,13 @@ import { Bricolage_Grotesque, Geist, Noto_Sans_KR } from "next/font/google";
 import "./globals.css";
 import { LangProvider } from "@/components/lang";
 import { getLang } from "@/lib/i18n";
+import { SITE_URL as SITE } from "@/lib/site";
 
 const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"] });
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 // Most dish names are Korean, and neither Latin font has Hangul.
 const notoKr = Noto_Sans_KR({ variable: "--font-kr", subsets: ["latin"], preload: false });
 
-const SITE = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000";
 const DESCRIPTION = "Share one link, everyone picks their own lunch from any restaurant nearby, allergies checked. The leader gets one clean order. 링크 하나로 팀 점심 주문 끝.";
 
 export const metadata: Metadata = {

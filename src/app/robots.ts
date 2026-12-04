@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const SITE = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000";
+import { SITE_URL as SITE } from "@/lib/site";
 
 /** Search engines may read the public pages; everything behind the login is private anyway. */
 export default function robots(): MetadataRoute.Robots {
