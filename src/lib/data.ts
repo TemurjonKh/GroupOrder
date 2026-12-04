@@ -123,6 +123,16 @@ export const getRestaurants = cache(async () => {
   return (data ?? []) as RestaurantWithMenu[];
 });
 
+/** Full facts (allergens included) for a few dishes, for the public front page. */
+export async function getPublicDishes(ids: string[]) {
+  if (ids.length === 0) return [];
+  const supabase = createPublicClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
+    auth: { persistSession: false },
+  });
+  const { data } = await supabase.from("menu_items").select("*").in("id", ids);
+  return (data ?? []) as MenuItem[];
+}
+
 /** Real dishes for decoration, taken in turn from each restaurant so all of them show. */
 export async function getShowcase(count: number) {
   const restaurants = await getRestaurants();
