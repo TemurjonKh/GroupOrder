@@ -227,3 +227,22 @@ dialog.sheet::backdrop {
     transition: none !important;
   }
 }
+
+/* Side rails on wide screens: real dishes drift by in an endless loop (two copies, moved by half). */
+@keyframes rail {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+.rail-track {
+  animation: rail calc(var(--n, 8) * 7s) linear infinite;
+}
+.rail-down {
+  animation-direction: reverse;
+}
+.rail-mask:hover .rail-track,
+.rail-mask:focus-within .rail-track {
+  animation-play-state: paused;
+}
+.rail-mask {
+  mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+}

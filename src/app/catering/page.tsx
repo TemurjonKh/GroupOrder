@@ -7,6 +7,7 @@ import { getUser } from "@/lib/data";
 import { getT } from "@/lib/i18n";
 import { formatKrw, toSeoulInput } from "@/lib/round";
 import type { CateringRequest } from "@/lib/types";
+import { SideRails } from "@/components/side-rails";
 
 export async function generateMetadata() {
   const { t } = await getT();
@@ -93,6 +94,7 @@ export default async function CateringPage() {
   return (
     <>
       <AppHeader />
+      <SideRails column="5xl" />
       <main className="mx-auto max-w-5xl space-y-6 px-4 py-5 sm:space-y-8 sm:py-8">
         <div>
           <p className="text-sm font-bold text-accent">{t("For meetings, workshops and team days", "회의, 워크숍, 팀 행사용")}</p>

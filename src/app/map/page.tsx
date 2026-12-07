@@ -8,12 +8,13 @@ export async function generateMetadata() {
   return { title: t("Food map", "푸드맵") };
 }
 
-export default async function MapPage() {
+export default async function MapPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  const { q } = await searchParams;
   const [{ places, restaurants }, needs] = await Promise.all([getMapData(), getFoodNeeds()]);
   return (
     <>
       <AppHeader />
-      <MapExplorer places={places} restaurants={restaurants} needs={needs} />
+      <MapExplorer places={places} restaurants={restaurants} needs={needs} initialQuery={q?.slice(0, 80) ?? ""} />
     </>
   );
 }

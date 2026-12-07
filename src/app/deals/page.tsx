@@ -3,6 +3,7 @@ import { Tag } from "@phosphor-icons/react/ssr";
 import { AppHeader } from "@/components/app-header";
 import { PageTitle, buttonStyles } from "@/components/ui";
 import { getT } from "@/lib/i18n";
+import { SideRails } from "@/components/side-rails";
 
 export async function generateMetadata() {
   const { t } = await getT();
@@ -16,6 +17,7 @@ export default async function DealsPage() {
   return (
     <>
       <AppHeader />
+      <SideRails column="4xl" />
       <main className="mx-auto max-w-4xl px-4 py-8">
         <PageTitle>{t("Lunch deals", "점심 특가")}</PageTitle>
         <p className="mt-3 max-w-[65ch] text-muted">

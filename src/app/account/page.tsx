@@ -7,6 +7,7 @@ import { AvatarPicker } from "@/components/avatar-picker";
 import { Button, Card, Field, PageTitle, inputStyles, textLink } from "@/components/ui";
 import { getUser } from "@/lib/data";
 import { getT } from "@/lib/i18n";
+import { SideRails } from "@/components/side-rails";
 
 export async function generateMetadata() {
   const { t } = await getT();
@@ -20,6 +21,7 @@ export default async function AccountPage() {
   return (
     <>
       <AppHeader />
+      <SideRails column="lg" />
       <main className="mx-auto max-w-lg space-y-6 px-4 py-6">
         <PageTitle>{t("My account", "내 계정")}</PageTitle>
         <Card className="p-4 sm:p-5">

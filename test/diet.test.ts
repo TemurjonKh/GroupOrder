@@ -153,6 +153,17 @@ describe("dishKind", () => {
     expect(dishKind({ category: "치킨", name: "코울슬로" })).toBe("snack");
     expect(dishKind({ category: "Main", name: "순대국" })).toBe("meal");
   });
+
+  it("reads the dish name when a branch uses its own heading", () => {
+    // Starbucks Inha's "new this season" heading holds drinks; Burger King's holds burgers without 버거 in the name.
+    expect(dishKind({ category: "따끈따끈 새로 나왔어요", name: "차이 티 라떼" })).toBe("drink");
+    expect(dishKind({ category: "신제품(NEW)", name: "더 크리스퍼" })).toBe("meal");
+    expect(dishKind({ category: "Menu", name: "(L)ICED 아메리카노" })).toBe("drink");
+    expect(dishKind({ category: "밀크쉐이크", name: "플레인 밀크쉐이크" })).toBe("drink");
+    // English words inside longer words are not drinks: "Chocolate" holds "cola", "Platter" holds "latte".
+    expect(dishKind({ category: "스마일 썹", name: "초코칩 Chocolate Chip" })).not.toBe("drink");
+    expect(dishKind({ category: "단체메뉴", name: "프레쉬 파티플래터 Fresh Party Platter" })).toBe("meal");
+  });
 });
 
 describe("distanceMetres", () => {

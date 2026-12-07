@@ -69,15 +69,17 @@ const chip = (on: boolean) =>
     on ? "border-ink bg-ink text-page" : "border-line bg-surface hover:border-ink"
   }`;
 
-export function MapExplorer({ places, restaurants: sent, needs }: {
+export function MapExplorer({ places, restaurants: sent, needs, initialQuery = "" }: {
   places: Place[];
   restaurants: (Restaurant & { menu_items: CompactDish[] })[];
   needs: FoodNeeds | null;
+  /** A search to start with, e.g. a dish tapped on another page. */
+  initialQuery?: string;
 }) {
   const restaurants = useMemo(() => sent.map((r) => ({ ...r, menu_items: r.menu_items.map(fullDish) })), [sent]);
   const lang = useLang();
   const t = translator(lang);
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery);
   const [avoid, setAvoid] = useState<string[]>(needs?.avoid ?? []);
   const [useNote, setUseNote] = useState(Boolean(needs?.note));
   const [strict, setStrict] = useState(true);

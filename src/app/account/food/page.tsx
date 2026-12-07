@@ -8,6 +8,7 @@ import { DIETS, LABELLED, NAMED_ONLY } from "@/lib/diet";
 import { safeNext } from "@/lib/url";
 import { getT } from "@/lib/i18n";
 import type { Lang } from "@/lib/names";
+import { SideRails } from "@/components/side-rails";
 
 export async function generateMetadata() {
   const { t } = await getT();
@@ -59,6 +60,7 @@ export default async function FoodNeedsPage({ searchParams }: { searchParams: Pr
   return (
     <>
       <AppHeader />
+      <SideRails column="4xl" />
       <main className="mx-auto max-w-4xl px-4 py-8">
         <PageTitle>{welcome ? t("What can't you eat?", "못 먹는 음식이 있나요?") : t("My food needs", "내 식단 정보")}</PageTitle>
         <p className="mt-3 max-w-[65ch] text-muted">
