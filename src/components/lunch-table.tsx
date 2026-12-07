@@ -63,7 +63,7 @@ export async function LunchTable({ answers, round, userId }: { answers: Answer[]
   };
 
   return (
-    <section aria-label={t("Lunch table", "점심 테이블")} className="overflow-hidden rounded-[24px] border border-line bg-surface">
+    <section aria-label={t("Lunch table", "점심 테이블")} className="overflow-hidden rounded-[24px] border border-brand-gold/50 bg-brand-gold-soft">
       {everyoneIn && round.status === "open" && <Celebrate id={`all-in-${round.id}`} />}
       {round.status === "ordered" && <Celebrate id={`ordered-${round.id}`} />}
       <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-4">

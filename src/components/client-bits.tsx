@@ -61,6 +61,11 @@ export function LiveRefresh({ groupId, roundId }: { groupId: string; roundId?: s
             { event: "*", schema: "public", table: "payments", filter: `round_id=eq.${roundId}` },
             refresh,
           );
+          channel.on(
+            "postgres_changes",
+            { event: "*", schema: "public", table: "round_chats", filter: `round_id=eq.${roundId}` },
+            refresh,
+          );
         }
         channel.subscribe();
         stopChannel = () => { supabase.removeChannel(channel); };

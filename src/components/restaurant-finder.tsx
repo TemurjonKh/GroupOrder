@@ -8,7 +8,7 @@ import type { DishHit } from "@/app/api/dishes/route";
 import { dishName, restaurantName } from "@/lib/names";
 import { formatKrw } from "@/lib/round";
 import { BrandLogo, DishPhoto } from "./ui";
-import { RESTAURANT_KINDS, kindPicture, type RestaurantKind } from "@/lib/restaurant-kind";
+import { RESTAURANT_KINDS, TONE_FILL, kindPicture, type RestaurantKind } from "@/lib/restaurant-kind";
 import { useLang, useT } from "./lang";
 
 export type FinderItem = {
@@ -44,13 +44,13 @@ export function RestaurantFinder({ code, items }: { code: string; items: FinderI
           placeholder={t("Search restaurants or dishes, like jjamppong or burger", "식당이나 메뉴 검색 (예: 짬뽕, 버거)")}
           className="min-h-12 w-full rounded-full border border-line bg-surface pr-4 pl-11 text-base outline-none transition-colors placeholder:text-muted focus:border-ink" />
       </label>
-      <div role="group" aria-label={t("Food type", "음식 종류")} className="no-scrollbar -mx-4 mt-2 flex gap-3 overflow-x-auto px-4 pt-2 pb-2 sm:-mx-2 sm:px-2">
+      <div role="group" aria-label={t("Food type", "음식 종류")} className="no-scrollbar -mx-4 mt-2 flex gap-3 overflow-x-auto px-4 pt-5 pb-6 sm:-mx-2 sm:px-2">
         <Sticker active={kind === null} onClick={() => setKind(null)} label={t("All", "전체")} count={items.length}>
           <SquaresFour aria-hidden size={34} weight="duotone" />
         </Sticker>
         {chips.map((k) => (
-          <Sticker key={k.key} active={kind === k.key} onClick={() => setKind(kind === k.key ? null : k.key)} label={t(k.label, k.korean)} count={k.count}>
-            <Image src={kindPicture(k.key)} alt="" width={52} height={52} className="transition-transform duration-200 group-hover:scale-110" />
+          <Sticker key={k.key} fill={TONE_FILL[k.tone]} active={kind === k.key} onClick={() => setKind(kind === k.key ? null : k.key)} label={t(k.label, k.korean)} count={k.count}>
+            <Image src={kindPicture(k.key)} alt="" fill sizes="108px" className="object-contain p-1" />
           </Sticker>
         ))}
       </div>
@@ -115,17 +115,17 @@ function useDishSearch(code: string, query: string, kind: RestaurantKind | null)
 }
 
 /** A round food picture with its name underneath, like the category row in delivery apps. */
-function Sticker({ active, onClick, label, count, children }: {
-  active: boolean; onClick: () => void; label: string; count: number; children: ReactNode;
+function Sticker({ active, onClick, label, count, fill = "bg-surface", children }: {
+  active: boolean; fill?: string; onClick: () => void; label: string; count: number; children: ReactNode;
 }) {
   return (
     <button type="button" aria-pressed={active} onClick={onClick} aria-label={`${label}, ${count}`}
       className="group flex w-20 shrink-0 cursor-pointer flex-col items-center gap-1.5 text-center">
-      <span className={`relative flex size-[72px] items-center justify-center overflow-hidden rounded-full bg-tile text-muted shadow-sm ring-offset-2 ring-offset-page transition ${
+      <span className={`relative z-0 flex size-[72px] items-center justify-center overflow-hidden rounded-full ${fill} text-muted shadow-sm ring-offset-2 ring-offset-page transition duration-300 ease-out group-hover:z-10 group-hover:scale-150 group-hover:shadow-lift group-focus-visible:scale-150 ${
         active ? "ring-3 ring-accent" : "ring-1 ring-line group-hover:ring-ink"}`}>
         {children}
       </span>
-      <span className={`text-sm leading-tight ${active ? "font-bold text-ink" : "font-semibold text-muted group-hover:text-ink"}`}>
+      <span className={`text-sm leading-tight transition-transform duration-300 ease-out group-hover:translate-y-4 ${active ? "font-bold text-ink" : "font-semibold text-muted group-hover:text-ink"}`}>
         {label} <span className="font-normal opacity-70">{count}</span>
       </span>
     </button>

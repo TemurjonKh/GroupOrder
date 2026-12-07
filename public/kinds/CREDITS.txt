@@ -1,0 +1,11 @@
+Food-type pictures: dishes cut out of free photos (background removed with BiRefNet, MIT).
+
+Pexels (free to use, https://www.pexels.com/license/):
+korean 5773960, chicken 7788312, burger 4109136, pizza 5419303, snack 35366769, western 17499948,
+mexican 5848703, sandwich 1647163, cafe 11136849, dessert 2144112, grilled 2313686, japanese 10692544, halal 11286814
+(each at https://www.pexels.com/photo/<id>/)
+
+Wikimedia Commons, shared under the same licence as the original (CC BY-SA):
+asian.webp    - "Jajangmyeon.jpg" by 국립국어원, CC BY-SA 2.0 KR, https://commons.wikimedia.org/wiki/File:Jajangmyeon.jpg
+jokbal.webp   - "Jokbal on a plate 2011.jpg" by Nesnad, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Jokbal_on_a_plate_2011.jpg
+tonkatsu.webp - "Tonkatsu.jpg" by Ceazar77, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Tonkatsu.jpg

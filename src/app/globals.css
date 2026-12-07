@@ -2,9 +2,9 @@
 
 /* Colour tokens. Bapgo is light only: clean and bright like a delivery app. Components use the semantic names. */
 :root {
-  --page: #f4f6fa;
+  --page: #e3ebfa;
   --surface: #ffffff;
-  --soft: #eef1f6;
+  --soft: #e6edfb;
   --line: #e2e6ee;
   --ink: #111827;
   --muted: #5b6475;
@@ -26,6 +26,9 @@
   --brand-blue: #1747a6;
   --brand-gold: #f6b800;
   --brand-red: #d7263d;
+  --brand-blue-soft: #e4ecfc;
+  --brand-gold-soft: #fff2c4;
+  --brand-red-soft: #fde4e8;
   --shadow: 30 41 70;
 }
 
@@ -53,6 +56,9 @@
   --color-brand-blue: var(--brand-blue);
   --color-brand-gold: var(--brand-gold);
   --color-brand-red: var(--brand-red);
+  --color-brand-blue-soft: var(--brand-blue-soft);
+  --color-brand-gold-soft: var(--brand-gold-soft);
+  --color-brand-red-soft: var(--brand-red-soft);
   /* Dish photos sit on a soft light tile. */
   --color-tile: #f3f5f9;
   --font-sans: var(--font-geist), var(--font-kr), system-ui, sans-serif;
@@ -228,21 +234,28 @@ dialog.sheet::backdrop {
   }
 }
 
-/* Side rails on wide screens: real dishes drift by in an endless loop (two copies, moved by half). */
-@keyframes rail {
-  from { transform: translateY(0); }
-  to { transform: translateY(-50%); }
+/* Front page, Krafton style: each section rises into place as it scrolls into view. Browsers without
+   scroll timelines (and reduced motion) simply show it. */
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(64px) scale(0.98); }
+  to { opacity: 1; transform: none; }
 }
-.rail-track {
-  animation: rail calc(var(--n, 8) * 7s) linear infinite;
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
 }
-.rail-down {
-  animation-direction: reverse;
+
+/* Stickers drifting up and down with a little sway, each at its own pace (--dur) and start (--d). */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-16px) rotate(calc(var(--r, 0deg) + var(--sway, 7deg))); }
 }
-.rail-mask:hover .rail-track,
-.rail-mask:focus-within .rail-track {
-  animation-play-state: paused;
+.float {
+  animation: float var(--dur, 6s) ease-in-out infinite;
+  animation-delay: calc(var(--d, 0) * -1s);
 }
-.rail-mask {
-  mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
-}
+
+.brand-stripe { background: linear-gradient(90deg, var(--brand-blue) 0 33.3%, var(--brand-gold) 33.3% 66.6%, var(--brand-red) 66.6%); }

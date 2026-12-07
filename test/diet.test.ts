@@ -222,5 +222,8 @@ describe("restaurantKinds", () => {
     // Names that only look like a type do not count.
     expect(restaurantKinds({ name: "멕시카나치킨", cuisine: "치킨/닭강정" })).toEqual(["chicken"]);
     expect(restaurantKinds({ name: "태양식당", cuisine: "한식" })).toEqual(["korean"]);
+    expect(restaurantKinds({ name: "돈까스클럽", cuisine: "돈까스" })).toEqual(["tonkatsu"]);
+    expect(restaurantKinds({ name: "인하족발", cuisine: "족발,보쌈" })).toEqual(["korean", "jokbal"]);
+    expect(restaurantKinds({ name: "스시로", cuisine: "초밥,롤" })).toEqual(["japanese"]);
   });
 });

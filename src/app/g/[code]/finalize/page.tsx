@@ -141,7 +141,7 @@ function NameList({ emoji, title, names, hrefs, hint }: { emoji: string; title: 
     <Card className="p-4 sm:p-5">
       <h3 className="flex items-center gap-2 font-display text-lg font-extrabold tracking-tight">
         <span aria-hidden className="text-2xl">{emoji}</span>{title}
-        <span className="ml-auto rounded-full bg-soft px-2.5 py-0.5 text-sm">{names.length}</span>
+        <span className="ml-auto rounded-full bg-brand-gold px-2.5 py-0.5 text-sm">{names.length}</span>
       </h3>
       {hint && <p className="mt-1 text-sm text-muted">{hint}</p>}
       {names.length > 0 && (
@@ -149,8 +149,8 @@ function NameList({ emoji, title, names, hrefs, hint }: { emoji: string; title: 
           {names.map((name, i) => (
             <li key={`${name}${i}`}>
               {hrefs
-                ? <Link href={hrefs[i]} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-line py-1 pr-3 pl-1 font-semibold transition-colors hover:border-accent hover:bg-accent-soft"><Avatar name={name} size={30} />{name} <span aria-hidden className="text-on-accent-soft">✏️</span></Link>
-                : <span className="inline-flex min-h-10 items-center gap-2 rounded-full bg-soft py-1 pr-3 pl-1 font-semibold"><Avatar name={name} size={30} />{name}</span>}
+                ? <Link href={hrefs[i]} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-accent py-1 pr-3 pl-1 font-semibold text-on-accent shadow-sm transition-colors hover:bg-accent-hover"><Avatar name={name} size={30} />{name} <span aria-hidden>✏️</span></Link>
+                : <span className="inline-flex min-h-10 items-center gap-2 rounded-full bg-brand-gold-soft py-1 pr-3 pl-1 font-semibold ring-1 ring-brand-gold"><Avatar name={name} size={30} />{name}</span>}
             </li>
           ))}
         </ul>

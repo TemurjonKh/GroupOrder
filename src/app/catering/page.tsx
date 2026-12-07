@@ -7,7 +7,9 @@ import { getUser } from "@/lib/data";
 import { getT } from "@/lib/i18n";
 import { formatKrw, toSeoulInput } from "@/lib/round";
 import type { CateringRequest } from "@/lib/types";
-import { SideRails } from "@/components/side-rails";
+
+// The three steps take the logo colours in turn.
+const EDGES = ["border-t-brand-blue", "border-t-brand-gold", "border-t-brand-red"];
 
 export async function generateMetadata() {
   const { t } = await getT();
@@ -94,7 +96,6 @@ export default async function CateringPage() {
   return (
     <>
       <AppHeader />
-      <SideRails column="5xl" />
       <main className="mx-auto max-w-5xl space-y-6 px-4 py-5 sm:space-y-8 sm:py-8">
         <div>
           <p className="text-sm font-bold text-accent">{t("For meetings, workshops and team days", "회의, 워크숍, 팀 행사용")}</p>
@@ -105,14 +106,14 @@ export default async function CateringPage() {
           </p>
           <ol className="mt-4 grid grid-cols-3 gap-2 text-center text-xs font-semibold sm:max-w-lg sm:text-sm">
             {[["🔎", t("Compare", "비교")], ["📅", t("Book ahead", "미리 예약")], ["📨", t("Send request", "요청서 보내기")]].map(([icon, label], i) => (
-              <li key={label} className="rounded-2xl bg-surface px-2 py-3 shadow-lift"><span aria-hidden className="block text-xl">{icon}</span><span className="text-muted">{i + 1}.</span> {label}</li>
+              <li key={label} className={`rounded-2xl border-t-4 bg-surface px-2 py-3 shadow-lift ${EDGES[i]}`}><span aria-hidden className="block text-xl">{icon}</span><span className="text-muted">{i + 1}.</span> {label}</li>
             ))}
           </ol>
         </div>
 
         <section aria-label={t("Suppliers", "업체")} className="grid gap-4 md:grid-cols-2">
-          {SUPPLIERS.map((s) => (
-            <Card key={s.name} className="p-5">
+          {SUPPLIERS.map((s, i) => (
+            <Card key={s.name} className={`border-t-4 p-5 ${EDGES[i + 1]}`}>
               <h2 className="font-display text-xl font-extrabold tracking-tight sm:text-2xl"><span aria-hidden>{s.emoji} </span>{s.name}</h2>
               <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
                 {s.facts.map(([en, ko]) => <li key={en}>{lang === "ko" ? ko : en}</li>)}
@@ -127,7 +128,7 @@ export default async function CateringPage() {
         <p className="-mt-4 text-xs text-muted">{t("From each brand's own site. Neither publishes group package prices: they quote on the phone, so set a budget below and ask.", "각 브랜드 공식 사이트 정보입니다. 단체 가격은 공개하지 않고 전화로 견적을 주므로, 아래에 예산을 적고 문의하세요.")}</p>
 
         {leading.length > 0 ? (
-          <Card className="p-4 sm:p-5">
+          <Card className="border-t-4 border-t-brand-blue p-4 sm:p-5">
             <h2 className="font-display text-xl font-extrabold tracking-tight sm:text-2xl">{t("Book a catering order", "케이터링 예약하기")}</h2>
             <p className="mb-4 text-sm text-muted">{t("Saved for your group, with a message you can paste into the supplier's form or read on the phone. Book at least 3 days ahead for 100+ boxes.", "그룹에 저장되고, 업체 신청서에 붙여 넣거나 전화로 읽을 메시지가 만들어져요. 100개 이상은 최소 3일 전에 예약하세요.")}</p>
             <ActionForm action={saveCateringRequest} className="grid gap-3 sm:grid-cols-2">

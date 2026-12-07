@@ -26,6 +26,10 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "momstouch.co.kr" },
       { protocol: "https", hostname: "composecoffee.com" },
       { protocol: "https", hostname: "www.mcdonalds.co.kr" },
+      { protocol: "https", hostname: "www.twozzim.com", pathname: "/data/file/menu/**" },
+      { protocol: "https", hostname: "udon0410.com", pathname: "/wp-content/uploads/**" },
+      // 핵밥's site is hosted on imweb; only its 2026-02-09 menu upload.
+      { protocol: "https", hostname: "cdn.imweb.me", pathname: "/thumbnail/20260209/**" },
       // Food-type stickers that no brand photo fits; credited in the README.
     ],
   },

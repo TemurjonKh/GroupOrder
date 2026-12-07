@@ -1,20 +1,24 @@
 import Link from "next/link";
-import { headers } from "next/headers";
+import { SITE_URL } from "@/lib/site";
 import { notFound } from "next/navigation";
 import { ArrowRight, Heart } from "@phosphor-icons/react/ssr";
-import { remindNoAnswer, removeMyPick, repeatLastPick, setAnswer } from "@/app/actions";
+import { remindNoAnswer, removeMyPick, reopenRound, repeatLastPick, setAnswer } from "@/app/actions";
 import { ActionForm } from "@/components/action-form";
 import { LiveRefresh, ShareButton } from "@/components/client-bits";
 import { FavouriteButton } from "@/components/favourite-button";
 import { LunchTable } from "@/components/lunch-table";
 import { MembersPanel, type SuggestedRestaurant } from "@/components/members-panel";
+import { ChatChime, QuickChatButton } from "@/components/quick-chat";
+import { quickChat } from "@/lib/quick-chat";
 import { SharesCard } from "@/components/organizer";
-import { RestaurantFinder } from "@/components/restaurant-finder";
+import { RestaurantFinder, type FinderItem } from "@/components/restaurant-finder";
 import { RoundBar } from "@/components/round-bar";
 import { Avatar, BrandLogo, Button, Card, DishPhoto, StickyBar, buttonStyles } from "@/components/ui";
-import { PICK_COLUMNS, getFavourites, getGroupContext, getRestaurants, getUser } from "@/lib/data";
-import { buildShares, buildSummary, formatDistance, formatKrw, formatTime, isDish, optionsLabel, restaurantsForRound, roundPhase, totalLabel } from "@/lib/round";
-import { cuisineLabel, restaurantKinds } from "@/lib/restaurant-kind";
+import { PICK_COLUMNS, getFavourites, getGroupContext, getHalalData, getRestaurants, getUser } from "@/lib/data";
+import { HalalBadge } from "@/components/halal-bits";
+import { halalStatus } from "@/lib/halal";
+import { buildShares, buildSummary, distanceMeters, formatDistance, formatKrw, formatTime, isDish, optionsLabel, restaurantsForRound, roundPhase, totalLabel } from "@/lib/round";
+import { TONE_EDGE, cuisineLabel, kindTone, restaurantKinds } from "@/lib/restaurant-kind";
 import { getT } from "@/lib/i18n";
 import { dishName, restaurantName } from "@/lib/names";
 import type { Group, Member, OrderPick, Round, Suggestion } from "@/lib/types";
@@ -25,8 +29,7 @@ export default async function GroupPage({ params }: { params: Promise<{ code: st
   if (!context) notFound();
   const { group, round, answers, counts, mine, suggestions, members, canAnswer, isLeader, fees, paid, userId } = context;
   const { lang, t } = await getT();
-  const head = await headers();
-  const inviteUrl = `${head.get("x-forwarded-proto") ?? "http"}://${head.get("host")}/g/${code}/now`;
+  const inviteUrl = `${SITE_URL}/g/${code}/now`;
 
   if (!round) {
     return (
@@ -44,6 +47,16 @@ export default async function GroupPage({ params }: { params: Promise<{ code: st
     ? t(`🍱 ${group.name}: pick your lunch by ${formatTime(round.deadline)}`, `🍱 ${group.name}: ${formatTime(round.deadline)}까지 점심 메뉴를 골라 주세요`)
     : t(`🍱 ${group.name}: pick your lunch`, `🍱 ${group.name}: 점심 메뉴를 골라 주세요`);
 
+  const { supabase } = await getUser();
+  const { data: chatRows } = await supabase.from("round_chats").select("user_id, message, created_at").eq("round_id", round.id).order("created_at");
+  const chats = new Map((chatRows ?? []).map((c) => [c.user_id as string, c.message as string]));
+  // Other people's lines, for the chime and pop-up when a new one arrives.
+  const chatAlerts = (chatRows ?? []).filter((c) => c.user_id !== userId).flatMap((c) => {
+    const line = quickChat(c.message as string);
+    const name = members.find((m) => m.user_id === c.user_id)?.name;
+    return line && name ? [{ key: `${c.user_id}@${c.created_at}`, text: `${name}: ${line.emoji} ${lang === "ko" ? line.ko : line.en}` }] : [];
+  });
+
   const myDishes = mine.filter(isDish);
   const myTotal = myDishes.reduce((sum, p) => sum + (p.price_at_pick ?? 0) * p.qty, 0);
   const myUnpriced = myDishes.reduce((sum, p) => sum + (p.price_at_pick === null ? p.qty : 0), 0);
@@ -53,6 +66,7 @@ export default async function GroupPage({ params }: { params: Promise<{ code: st
   return (
     <div className="has-bar space-y-5">
       <LiveRefresh groupId={group.id} roundId={round.id} />
+      <ChatChime lines={chatAlerts} />
       <RoundBar round={round} counts={counts} />
       {(myDishes.length > 0 || isLeader) && (
         <StickyBar>
@@ -88,8 +102,13 @@ export default async function GroupPage({ params }: { params: Promise<{ code: st
             <Card className="p-4 sm:p-5">
               <p className="font-display text-xl font-extrabold tracking-tight">{t("This round is finalized.", "이번 라운드는 확정되었습니다.")}</p>
               <p className="mt-1 text-sm text-muted">
-                {isLeader ? t("Place the order, then mark it as ordered to open the next round.", "주문한 뒤 '주문 완료'를 누르면 다음 라운드가 열립니다.") : t("Your leader is placing the order.", "리더가 주문하고 있습니다.")}
+                {isLeader ? t("Place the order, then mark it as ordered to open the next round.", "주문한 뒤 '주문 완료'를 누르면 다음 라운드가 열립니다.") : t("Your leader is placing the order. Want something else? Ask them to reopen the round.", "리더가 주문하고 있습니다. 메뉴를 바꾸고 싶다면 리더에게 다시 열어 달라고 하세요.")}
               </p>
+              {isLeader && (
+                <ActionForm action={reopenRound} hidden={{ code, round: round.id }}>
+                  <Button look="secondary" className="mt-3"><span aria-hidden>↩️</span>{t("Reopen to change picks", "다시 열어 메뉴 바꾸기")}</Button>
+                </ActionForm>
+              )}
             </Card>
           )}
           {phase === "closed" && !canAnswer && (
@@ -109,7 +128,8 @@ export default async function GroupPage({ params }: { params: Promise<{ code: st
           {canAnswer && <FavouritesRow code={code} group={group} round={round} />}
           {canAnswer && <RestaurantList code={code} group={group} round={round} suggestions={suggestions} members={members} />}
         </div>
-        <MembersPanel answers={answers} suggested={await suggestedRestaurants(code, suggestions, members)} paid={round.status === "finalized" ? paid : undefined}>
+        <MembersPanel answers={answers} suggested={await suggestedRestaurants(code, suggestions, members)} paid={round.status === "finalized" ? paid : undefined}
+          chats={chats} chatButton={round.status === "open" && <QuickChatButton code={code} round={round.id} current={chats.get(userId) ?? null} lang={lang} />}>
           {isLeader && round.status === "open" && counts.noAnswer > 0 && (
             <ActionForm action={remindNoAnswer} hidden={{ code, round: round.id }}>
               <Button look="secondary" className="mt-4 w-full"><span aria-hidden>🔔</span>{t(`Nudge ${counts.noAnswer} who haven't answered`, `미응답 ${counts.noAnswer}명에게 알림`)}</Button>
@@ -160,23 +180,23 @@ async function MyAnswer({ code, group, round, mine, canAnswer }: {
         <p role="alert" className="mb-3 rounded-xl bg-accent-soft p-3 text-sm font-semibold text-on-accent-soft">{t("Your leader removed your dish. Please pick again.", "리더가 메뉴를 뺐어요. 다시 골라 주세요.")}</p>
       )}
       {dishes.length > 0 ? (
-        <Card className="p-4">
-          <p className="text-xs font-semibold text-muted">{dishes.length === 1 ? t("Your pick", "내 메뉴") : t(`Your picks (${dishes.length})`, `내 메뉴 (${dishes.length})`)}</p>
-          <ul className="mt-2 divide-y divide-line">
+        <Card className="border-accent! bg-accent! p-4 text-on-accent shadow-lift">
+          <p className="text-xs font-bold tracking-wide text-brand-gold uppercase">{dishes.length === 1 ? t("Your pick", "내 메뉴") : t(`Your picks (${dishes.length})`, `내 메뉴 (${dishes.length})`)}</p>
+          <ul className="mt-2 divide-y divide-on-accent/20">
             {dishes.map((pick) => (
               <li key={pick.id} className="flex items-center gap-4 py-2.5 first:pt-0 last:pb-0">
-                <DishPhoto src={pick.menu_item!.photo} size={64} />
+                <DishPhoto src={pick.menu_item!.photo} size={64} className="ring-2 ring-on-accent/30" />
                 <div className="min-w-0 flex-1">
                   <p className="font-display text-lg leading-snug font-bold tracking-tight">{dishName(pick.menu_item!, lang)}{pick.qty > 1 && ` x${pick.qty}`}</p>
-                  <p className="text-sm text-muted">
+                  <p className="text-sm text-on-accent/80">
                     {[restaurantName(pick.menu_item!.restaurant, lang), optionsLabel(pick.options), pick.note, totalLabel((pick.price_at_pick ?? 0) * pick.qty, pick.price_at_pick === null ? pick.qty : 0, lang)].filter(Boolean).join(", ")}
                   </p>
                 </div>
                 {canAnswer && (
                   <div className="flex shrink-0 flex-col items-end sm:flex-row sm:items-center">
-                    <Link href={`/g/${code}/my-pick?line=${pick.id}`} className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-on-accent-soft underline-offset-4 hover:underline">{t("Change", "변경")}</Link>
+                    <Link href={`/g/${code}/my-pick?line=${pick.id}`} className="inline-flex min-h-9 items-center rounded-full bg-brand-gold px-3 text-sm font-bold text-ink transition hover:brightness-95">{t("Change", "변경")}</Link>
                     <ActionForm action={removeMyPick} hidden={{ ...hidden, line: pick.id }}>
-                      <button aria-label={t(`Remove ${pick.menu_item!.name}`, `${dishName(pick.menu_item!, lang)} 빼기`)} className="min-h-11 cursor-pointer px-2 text-sm font-semibold text-danger underline-offset-4 hover:underline">{t("Remove", "빼기")}</button>
+                      <button aria-label={t(`Remove ${pick.menu_item!.name}`, `${dishName(pick.menu_item!, lang)} 빼기`)} className="ml-2 min-h-9 cursor-pointer rounded-full bg-brand-red px-3 text-sm font-bold text-white transition hover:brightness-95">{t("Remove", "빼기")}</button>
                     </ActionForm>
                   </div>
                 )}
@@ -184,12 +204,12 @@ async function MyAnswer({ code, group, round, mine, canAnswer }: {
             ))}
           </ul>
           {canAnswer && (
-            <p className="mt-3 border-t border-line pt-3 text-sm text-muted">
+            <p className="mt-3 border-t border-on-accent/20 pt-3 text-sm text-on-accent/85">
               {t("Want something else too? Add more dishes from any restaurant below.", "더 드시고 싶나요? 아래 어느 식당에서든 메뉴를 추가하세요.")}
               {dishes.length > 1 && (() => {
                 const total = dishes.reduce((sum, p) => sum + (p.price_at_pick ?? 0) * p.qty, 0);
                 const unpriced = dishes.reduce((sum, p) => sum + (p.price_at_pick === null ? p.qty : 0), 0);
-                return <span className="block font-semibold text-ink">{t("Your total", "내 합계")}: {totalLabel(total, unpriced, lang)}</span>;
+                return <span className="block font-semibold text-on-accent">{t("Your total", "내 합계")}: {totalLabel(total, unpriced, lang)}</span>;
               })()}
             </p>
           )}
@@ -205,6 +225,11 @@ async function MyAnswer({ code, group, round, mine, canAnswer }: {
           {canAnswer && together && !joining && (
             <ActionForm action={setAnswer} hidden={{ ...hidden, status: "joining" }}>
               <Button><span aria-hidden>🙋</span>{t("I'm coming", "참석할게요")}</Button>
+            </ActionForm>
+          )}
+          {canAnswer && skipped && (
+            <ActionForm action={setAnswer} hidden={{ ...hidden, status: "cancelled" }}>
+              <Button><span aria-hidden>🙋</span>{t("I'm joining after all", "참석할게요")}</Button>
             </ActionForm>
           )}
           {canAnswer && !skipped && (
@@ -281,28 +306,65 @@ async function RestaurantList({ code, group, round, suggestions, members }: {
   const { lang, t } = await getT();
   const suggesters = (id: string) => suggestions.filter((s) => s.restaurant_id === id)
     .map((s) => members.find((m) => m.user_id === s.user_id)!).filter(Boolean);
-  // Suggested restaurants come first, the most suggested at the top; the rest stay nearest first.
+  // Suggested restaurants come first, the most suggested at the top; then ones with dish photos;
+  // otherwise nearest first.
   const restaurants = restaurantsForRound(group, await getRestaurants(), pinned)
-    .map((r, i) => ({ ...r, by: suggesters(r.id), i }))
-    .sort((a, b) => b.by.length - a.by.length || a.i - b.i);
+    .map((r, i) => ({ ...r, by: suggesters(r.id), pictured: r.menu_items.some((d) => d.photo) ? 1 : 0, i }))
+    .sort((a, b) => b.by.length - a.by.length || b.pictured - a.pictured || a.i - b.i);
+  // Halal places near the group: tagged or reported halal, or a cuisine that often is (each card
+  // says which). One with a menu here gets the Halal type; one without is listed too, by distance.
+  const { places, reports } = await getHalalData();
+  const halal = places
+    .map((place) => ({ place, status: halalStatus(place, reports), d: Math.round(distanceMeters(group, place)) }))
+    .filter(({ status, d }) => status.kind !== "none" && status.level !== "not_halal" && d <= 3000);
+  const halalMenus = new Set(halal.map((h) => h.place.restaurant_id).filter(Boolean));
+  const listed = new Set(restaurants.map((r) => r.id));
+  const withHalal = (items: FinderItem[]) => {
+    const lead = (i: number) => restaurants[i].by.length > 0 || restaurants[i].pictured > 0;
+    const rest = items.map((item, i) => ({ item, d: restaurants[i].distance ?? Infinity })).filter((_, i) => !lead(i));
+    const extra = pinned.length ? [] : halal.filter((h) => !h.place.restaurant_id || !listed.has(h.place.restaurant_id)).map(({ place, status, d }) => ({ d, item: {
+      id: place.id,
+      text: [place.name, place.name_en, place.cuisine, "halal 할랄"].filter(Boolean).join(" ").toLowerCase(),
+      kinds: ["halal" as const],
+      card: (
+        <Link href={`/places/${place.id}#halal`} className="group block rounded-[20px] border border-t-4 border-line border-t-brand-blue bg-surface p-4 transition duration-200 hover:-translate-y-0.5 hover:border-ink hover:shadow-lift">
+          <span className="flex items-center gap-3">
+            <span aria-hidden className="flex size-[52px] shrink-0 items-center justify-center rounded-2xl bg-brand-blue-soft text-2xl">🥙</span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-display text-2xl leading-tight font-extrabold tracking-tight">{place.name_en ?? place.name}</span>
+              <span className="block text-sm text-muted">
+                {[place.cuisine, formatDistance(d), t("menu not on Bapgo yet, so call or visit", "아직 밥고에 메뉴가 없어요. 전화나 방문으로 주문")].filter(Boolean).join(", ")}
+              </span>
+              <span className="mt-1.5 block"><HalalBadge status={status} lang={lang} /></span>
+            </span>
+            <ArrowRight aria-hidden size={20} className="shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-ink" />
+          </span>
+        </Link>
+      ),
+    } }));
+    return [...items.filter((_, i) => lead(i)), ...[...rest, ...extra].sort((a, b) => a.d - b.d).map((x) => x.item)];
+  };
   if (restaurants.length === 0) {
     return <Card className="p-4 sm:p-5 text-sm text-muted">{t(`We have no restaurants listed near ${group.location_label} yet.`, `${group.location_label} 근처에 등록된 식당이 아직 없습니다.`)}</Card>;
   }
   return (
     <section aria-label={t("Restaurants", "식당")}>
       <h2 className="mb-3 font-display text-2xl font-extrabold tracking-tight">{pinned.length ? t("Restaurants for this round", "이번 라운드 식당") : t("Where to order from", "어디서 주문할까요")}</h2>
-      <RestaurantFinder code={code} items={restaurants.map((r, i) => {
+      <RestaurantFinder code={code} items={withHalal(restaurants.map((r, i) => {
           const dishes = [...r.menu_items].sort((a, b) => a.sort_order - b.sort_order);
           // A dish listed twice (under "new" and in its own section) shows once.
-          const photos = dishes.filter((d, n) => d.photo && dishes.findIndex((x) => x.name === d.name) === n).filter((_, n) => n % 5 === 0).slice(0, 7);
+          const pictured = dishes.filter((d, n) => d.photo && dishes.findIndex((x) => x.name === d.name) === n);
+          // Up to 7, spread across the menu; a short menu shows all of them.
+          const photos = pictured.filter((_, n) => pictured.length <= 7 || n % 5 === 0).slice(0, 7);
           const priced = dishes.some((d) => d.price !== null);
+          const kinds = [...restaurantKinds(r), ...(halalMenus.has(r.id) ? ["halal" as const] : [])];
           return {
             id: r.id,
             text: [r.name, r.name_en, r.name_ko, r.cuisine, ...dishes.flatMap((d) => [d.name, d.name_en])].filter(Boolean).join(" ").toLowerCase(),
-            kinds: restaurantKinds(r),
+            kinds,
             card: (
             <div className="rise" style={{ "--i": Math.min(i, 8) } as React.CSSProperties}>
-              <Link href={`/g/${code}/r/${r.id}`} className={`group block rounded-[20px] border bg-surface p-4 transition duration-200 hover:-translate-y-0.5 hover:border-ink hover:shadow-lift ${r.by.length ? "border-accent" : "border-line"}`}>
+              <Link href={`/g/${code}/r/${r.id}`} className={`group block rounded-[20px] border border-t-4 bg-surface p-4 ${kinds.length ? TONE_EDGE[kindTone(kinds[0])] : ""} transition duration-200 hover:-translate-y-0.5 hover:border-ink hover:shadow-lift ${r.by.length ? "border-accent" : "border-line"}`}>
                 {r.by.length > 0 && (
                   <span className="mb-3 flex items-center gap-2 text-sm font-semibold text-on-accent-soft">
                     <span className="flex -space-x-2">
@@ -337,7 +399,7 @@ async function RestaurantList({ code, group, round, suggestions, members }: {
             </div>
             ),
           };
-        })} />
+        }))} />
     </section>
   );
 }

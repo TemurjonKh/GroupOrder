@@ -5,14 +5,12 @@ import { ActionForm } from "@/components/action-form";
 import { AppHeader } from "@/components/app-header";
 import { Button, Field, PageTitle, inputStyles, textLink } from "@/components/ui";
 import { getT } from "@/lib/i18n";
-import { SideRails } from "@/components/side-rails";
 
 export default async function JoinGroupPage() {
   const { t } = await getT();
   return (
     <>
       <AppHeader />
-      <SideRails column="md" />
       <main className="mx-auto max-w-md px-4 py-8">
         <Link href="/" className={textLink}><ArrowLeft aria-hidden size={16} /> {t("My groups", "내 그룹")}</Link>
         <div className="rise mt-4">

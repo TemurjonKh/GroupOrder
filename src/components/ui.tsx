@@ -7,7 +7,7 @@ const buttonBase =
   "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold whitespace-nowrap transition duration-200 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60";
 export const buttonStyles = {
   primary: `${buttonBase} bg-accent text-on-accent hover:bg-accent-hover`,
-  secondary: `${buttonBase} border border-line bg-surface text-ink hover:border-ink`,
+  secondary: `${buttonBase} border border-brand-gold bg-brand-gold text-ink hover:border-ink`,
   danger: `${buttonBase} border border-line bg-surface text-danger hover:border-danger`,
 };
 export const textLink = "inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-on-accent-soft underline-offset-4 hover:underline";
@@ -40,11 +40,10 @@ export function Avatar({ src, name, size = 36 }: { src?: string | null; name: st
     // eslint-disable-next-line @next/next/no-img-element -- user avatars come from any host
     return <img src={src} alt="" style={style} className="shrink-0 rounded-xl object-cover" />;
   }
-  return (
-    <span aria-hidden style={style} className="flex shrink-0 items-center justify-center rounded-xl bg-soft text-sm font-bold text-muted">
-      {name.charAt(0).toUpperCase()}
-    </span>
-  );
+  // No photo: one of eight cartoon faces (public/avatars), always the same one for the same name.
+  const face = [...name].reduce((n, c) => n + c.charCodeAt(0), 0) % 8;
+  // eslint-disable-next-line @next/next/no-img-element -- a small local SVG
+  return <img src={`/avatars/${face}.svg`} alt="" style={style} className="shrink-0 rounded-xl" />;
 }
 
 /**

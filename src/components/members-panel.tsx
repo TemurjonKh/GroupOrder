@@ -6,6 +6,7 @@ import type { Member, OrderPick, Restaurant } from "@/lib/types";
 import { getT } from "@/lib/i18n";
 import { dishName, restaurantName } from "@/lib/names";
 import { formatKrw, optionsLabel, totalLabel } from "@/lib/round";
+import { TONE_STYLE, quickChat } from "@/lib/quick-chat";
 
 export type SuggestedRestaurant = {
   restaurant: Pick<Restaurant, "id" | "name" | "name_en" | "name_ko" | "logo" | "logo_bg">;
@@ -19,16 +20,22 @@ const sum = (picks: OrderPick[]) => ({
 });
 
 /** Each dish gets its own photo and price; people without a pick get a coloured badge, so gaps stand out. */
-export async function MembersPanel({ answers, suggested = [], paid, children }: {
-  answers: Answer[]; suggested?: SuggestedRestaurant[]; paid?: Set<string>; children?: React.ReactNode;
+export async function MembersPanel({ answers, suggested = [], paid, chats, chatButton, children }: {
+  answers: Answer[]; suggested?: SuggestedRestaurant[]; paid?: Set<string>;
+  /** Each member's quick-chat line this round, by user id, and the button to post one. */
+  chats?: Map<string, string>; chatButton?: React.ReactNode;
+  children?: React.ReactNode;
 }) {
   const { lang, t } = await getT();
   const allPicks = answers.flatMap((a) => (a.kind === "picked" ? a.picks : []));
   const group = sum(allPicks);
   return (
     <section aria-label={t("Members", "멤버")}
-      className="rounded-[20px] border border-line bg-surface p-5 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto">
-      <h2 className="mb-1 font-display text-xl font-extrabold tracking-tight">{t("Who's eating what", "누가 뭘 먹나요")}</h2>
+      className="rounded-[20px] border border-line border-t-4 border-t-brand-gold bg-surface p-5 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto">
+      <div className="mb-1 flex items-center justify-between gap-3">
+        <h2 className="font-display text-xl font-extrabold tracking-tight">{t("Today's picks", "오늘의 메뉴")}</h2>
+        {chatButton}
+      </div>
       <ul className="divide-y divide-line">
         {answers.map((answer) => (
           <li key={answer.member.user_id} className="py-3">
@@ -42,6 +49,14 @@ export async function MembersPanel({ answers, suggested = [], paid, children }: 
                   {answer.member.role === "leader" && <span className="font-normal text-muted"> ({t("leader", "리더")})</span>}
                 </p>
                 {answer.member.department && <span className="block text-xs text-muted">{answer.member.department}</span>}
+                {(() => {
+                  const line = quickChat(chats?.get(answer.member.user_id) ?? "");
+                  return line && (
+                    <span className={`rise mt-1 mb-0.5 inline-flex max-w-full items-center gap-1.5 rounded-2xl rounded-tl-sm border-l-4 px-3 py-1.5 text-sm font-semibold text-ink shadow-sm ${TONE_STYLE[line.tone]}`}>
+                      <span aria-hidden>{line.emoji}</span><span className="min-w-0">{lang === "ko" ? line.ko : line.en}</span>
+                    </span>
+                  );
+                })()}
                 {answer.kind === "joining" && (
                   <Badge className="bg-ok-soft text-on-ok-soft"><span aria-hidden>🙋</span>{t("Coming to eat", "같이 먹어요")}</Badge>
                 )}

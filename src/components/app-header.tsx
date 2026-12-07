@@ -28,7 +28,7 @@ export async function AppHeader() {
   const unread = data?.length ?? 0;
   return (
     <>
-    <header className="sticky top-0 z-20 border-b border-line bg-page/85 backdrop-blur-md print:hidden">
+    <header className="sticky top-0 z-20 bg-page/85 backdrop-blur-md print:hidden">
       <div className="flex h-16 w-full items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
         <div className="flex items-center gap-4">
           <Link href="/" aria-label="Bapgo home">
@@ -65,6 +65,7 @@ export async function AppHeader() {
           </form>
         </div>
       </div>
+      <div aria-hidden className="brand-stripe h-1" />
     </header>
     {/* On a phone the main links live in a bottom tab bar, like a delivery app. */}
     <BottomTabs tabs={[

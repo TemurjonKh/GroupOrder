@@ -14,7 +14,6 @@ import { formatKrw } from "@/lib/round";
 import { getT } from "@/lib/i18n";
 import { dishName, sectionName } from "@/lib/names";
 import type { MenuItem } from "@/lib/types";
-import { SideRails } from "@/components/side-rails";
 
 export async function generateMetadata() {
   const { t } = await getT();
@@ -53,7 +52,6 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
   return (
     <>
       <AppHeader />
-      <SideRails column="3xl" />
       <main className="mx-auto max-w-3xl px-4 py-6">
         <Link href="/map" className={`${textLink} mb-2`}><ArrowLeft aria-hidden size={16} /> {t("Food map", "푸드맵")}</Link>
         <PageTitle>{title}</PageTitle>

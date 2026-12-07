@@ -239,8 +239,8 @@ export function MapExplorer({ places, restaurants: sent, needs, initialQuery = "
         <p className="mt-2 text-sm text-muted">
           {(() => {
             const dishCount = restaurants.reduce((sum, r) => sum + r.menu_items.length, 0);
-            return t(`${places.length} places within 2 km of campus, and ${dishCount} dishes from ${restaurants.length} restaurants to search. Chain menus come from the brands; local ones from the owner's Daangn profile or from Polle.`,
-              `캠퍼스 2km 이내 장소 ${places.length}곳, 식당 ${restaurants.length}곳의 메뉴 ${dishCount}개를 검색할 수 있습니다. 프랜차이즈 메뉴는 브랜드에서, 동네 식당 메뉴는 사장님의 당근 프로필이나 뽈레에서 가져왔습니다.`);
+            return t(`${places.length} places within 2 km of campus, and ${dishCount} dishes from ${restaurants.length} restaurants to search. Chain menus come from the brands; local ones from the owner's Daangn profile, Polle or Diningcode.`,
+              `캠퍼스 2km 이내 장소 ${places.length}곳, 식당 ${restaurants.length}곳의 메뉴 ${dishCount}개를 검색할 수 있습니다. 프랜차이즈 메뉴는 브랜드에서, 동네 식당 메뉴는 사장님의 당근 프로필, 뽈레, 다이닝코드에서 가져왔습니다.`);
           })()}
         </p>
 
@@ -333,7 +333,7 @@ export function MapExplorer({ places, restaurants: sent, needs, initialQuery = "
 
         {!needs && (
           <p className="mt-3 text-sm text-muted">
-            <Link href="/account/food" className={textLink}>{t("Save your food needs", "내 식단 정보를 저장")}</Link>{t(" and this page starts with them ticked.", "하면 이 페이지에 미리 체크됩니다.")}
+            <Link href="/account/food" className={textLink}>{t("Save your diet", "내 식단을 저장")}</Link>{t(" and this page starts with them ticked.", "하면 이 페이지에 미리 체크됩니다.")}
           </p>
         )}
 

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { saveFoodNeeds } from "@/app/actions";
 import { ActionForm } from "@/components/action-form";
@@ -8,11 +9,38 @@ import { DIETS, LABELLED, NAMED_ONLY } from "@/lib/diet";
 import { safeNext } from "@/lib/url";
 import { getT } from "@/lib/i18n";
 import type { Lang } from "@/lib/names";
-import { SideRails } from "@/components/side-rails";
 
 export async function generateMetadata() {
   const { t } = await getT();
-  return { title: t("My food needs", "내 식단 정보") };
+  return { title: t("My diet", "내 식단") };
+}
+
+// Allergen stickers drifting in the space beside the form: [picture, left %, top %, size px, tilt deg, crossed out].
+type Sticker = [string, number, number, number, number, boolean?];
+const LEFT: Sticker[] = [
+  ["egg", 18, 6, 84, -8], ["milk", 58, 16, 96, 6, true], ["wheat", 10, 33, 100, 4], ["cheese", 60, 44, 76, -10],
+  ["peanuts", 22, 60, 80, 8, true], ["bread", 56, 72, 92, -4], ["beans", 14, 86, 64, 10],
+];
+const RIGHT: Sticker[] = [
+  ["shrimp", 54, 5, 92, 8, true], ["fish", 12, 15, 80, -6], ["crab", 50, 31, 96, -4], ["oyster", 10, 46, 72, 6],
+  ["squid", 56, 57, 84, -10], ["peach", 16, 71, 70, 4, true], ["tomato", 58, 82, 68, -6], ["chestnut", 20, 90, 56, 10],
+];
+
+/** On wide screens, 3D allergen stickers float beside the form. Illustrations: Microsoft Fluent Emoji (MIT). */
+function FloatingStickers({ side, stickers, caption }: { side: "left" | "right"; stickers: Sticker[]; caption: string }) {
+  return (
+    <aside aria-hidden className={`fixed top-16 bottom-0 hidden w-[calc((100vw-56rem)/2)] select-none min-[1300px]:block ${side === "left" ? "left-0" : "right-0"}`}>
+      <div className="relative mx-auto h-full max-w-[300px]">
+        {stickers.map(([name, left, top, size, tilt, crossed], i) => (
+          <span key={name} className="float absolute" style={{ left: `${left}%`, top: `${top}%`, width: size, "--r": `${tilt}deg`, "--d": i * 1.7, "--dur": `${5 + (i % 3) * 1.5}s` } as React.CSSProperties}>
+            <Image src={`/emoji/${name}.png`} alt="" width={size} height={size} className="drop-shadow-[0_14px_14px_rgb(30_41_70/0.18)] transition-transform duration-300 hover:scale-125" />
+            {crossed && <Image src="/emoji/prohibited.png" alt="" width={size / 2.4} height={size / 2.4} className="absolute -right-1 -bottom-1" />}
+          </span>
+        ))}
+        <p className="float absolute inset-x-4 top-1/2 rounded-2xl bg-surface/90 px-4 py-3 text-center text-sm leading-snug font-bold shadow-lift backdrop-blur" style={{ "--sway": "0deg", "--dur": "7s" } as React.CSSProperties}>{caption}</p>
+      </div>
+    </aside>
+  );
 }
 
 /** Picture tiles: a big food emoji, its name in both languages, and a tick when chosen. */
@@ -60,9 +88,10 @@ export default async function FoodNeedsPage({ searchParams }: { searchParams: Pr
   return (
     <>
       <AppHeader />
-      <SideRails column="4xl" />
+      <FloatingStickers side="left" stickers={LEFT} caption={t("Can't eat it? Tick it once.", "못 먹는 건 한 번만 체크!")} />
+      <FloatingStickers side="right" stickers={RIGHT} caption={t("We check every dish for you.", "모든 메뉴를 대신 확인해요.")} />
       <main className="mx-auto max-w-4xl px-4 py-8">
-        <PageTitle>{welcome ? t("What can't you eat?", "못 먹는 음식이 있나요?") : t("My food needs", "내 식단 정보")}</PageTitle>
+        <PageTitle>{welcome ? t("What can't you eat?", "못 먹는 음식이 있나요?") : t("My diet", "내 식단")}</PageTitle>
         <p className="mt-3 max-w-[65ch] text-muted">
           {t("Tick everything you avoid. Menus and the food map then mark each dish for you. Only you can see this list: your group and its leader cannot.",
             "피하는 것을 모두 체크하세요. 메뉴와 푸드맵에서 메뉴마다 표시해 드려요. 이 목록은 나만 볼 수 있고, 그룹과 리더는 볼 수 없어요.")}
@@ -75,7 +104,7 @@ export default async function FoodNeedsPage({ searchParams }: { searchParams: Pr
             <textarea name="note" rows={2} maxLength={300} defaultValue={needs?.note ?? ""} className={`${inputStyles} py-2.5`} />
           </Field>
           <div className="flex flex-wrap items-center gap-3">
-            <Button>{t("Save my food needs", "식단 정보 저장")}</Button>
+            <Button>{t("Save my diet", "내 식단 저장")}</Button>
             {welcome && <Link href={next} className={buttonStyles.secondary}>{t("Skip for now", "나중에 하기")}</Link>}
           </div>
         </ActionForm>

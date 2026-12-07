@@ -1,4 +1,4 @@
-import { headers } from "next/headers";
+import { SITE_URL } from "@/lib/site";
 import { notFound } from "next/navigation";
 import QRCode from "qrcode";
 import { leaveGroup, removeMember, saveSchedule, setDepartment, setMemberRole, updateGroup } from "@/app/actions";
@@ -17,10 +17,8 @@ export default async function SettingsPage({ params }: { params: Promise<{ code:
   if (!context) notFound();
   const { group, members, isLeader, userId } = context;
 
-  const head = await headers();
-  const origin = `${head.get("x-forwarded-proto") ?? "http"}://${head.get("host")}`;
-  const link = `${origin}/g/${code}/now`;
-  const hubUrl = `${origin}/api/hub/${code}`;
+  const link = `${SITE_URL}/g/${code}/now`;
+  const hubUrl = `${SITE_URL}/api/hub/${code}`;
   const qr = await QRCode.toString(link, { type: "svg", margin: 1 });
   const restaurants = isLeader ? await getRestaurants() : [];
   const groupFields = { code, group: group.id };

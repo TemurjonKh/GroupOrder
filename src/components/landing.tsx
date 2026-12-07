@@ -55,13 +55,13 @@ export async function Landing() {
 
       <main>
         {/* Hero: real coworkers, the promise, and the app in their hands. */}
-        <section className="relative bg-page md:min-h-[640px]">
-          <div className="relative h-60 sm:h-96 md:absolute md:inset-0 md:h-auto">
+        <section className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-end bg-page md:justify-center">
+          <div className="absolute inset-0">
             <Image src="/photos/team-cheers.jpg" alt={t("Coworkers cheering over a takeout lunch together", "테이크아웃 점심을 함께 먹으며 환호하는 동료들")}
               fill priority sizes="100vw" className="object-cover object-[70%_30%]" />
-            <div aria-hidden className="absolute inset-0 hidden bg-gradient-to-r from-page via-page/85 to-transparent md:block" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-page via-page/90 to-transparent md:bg-gradient-to-r md:via-page/85" />
           </div>
-          <div className="relative mx-auto max-w-6xl px-4 pt-7 pb-10 sm:px-6 sm:py-10 md:py-24">
+          <div className="relative mx-auto w-full max-w-6xl px-4 pt-40 pb-16 sm:px-6 sm:pb-20 md:py-24">
             <div className="rise max-w-xl">
               <p className="inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-xs font-bold text-on-accent-soft sm:px-3.5 sm:py-1.5 sm:text-sm">
                 🍱 {t("For office teams, clubs and classmates near Inha", "인하대 근처 직장인·동아리·친구들을 위해")}
@@ -87,13 +87,16 @@ export async function Landing() {
             </div>
           </div>
           {/* The app, held up over the photo. */}
-          <div className="absolute right-[6%] -bottom-16 z-10 hidden w-[270px] rotate-[4deg] lg:block xl:right-[12%]">
+          <div className="absolute right-[6%] bottom-[10%] z-10 hidden w-[270px] rotate-[4deg] lg:block xl:right-[12%]">
             <PhoneFrame><BoardScreen t={t} lang={lang} examples={examples.slice(0, 3)} /></PhoneFrame>
           </div>
+          <a href="#features" aria-label={t("Scroll down", "아래로 스크롤")} className="absolute bottom-4 left-1/2 z-10 flex size-11 -translate-x-1/2 items-center justify-center rounded-full bg-surface/80 shadow-lift backdrop-blur">
+            <CaretDown aria-hidden size={20} weight="bold" className="bob" />
+          </a>
         </section>
 
         {/* The big promise, delivery-app style. */}
-        <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-14 pb-2 sm:px-6 sm:pt-24 sm:pb-6 md:pt-32">
+        <section id="features" className="reveal mx-auto max-w-6xl scroll-mt-20 px-4 pt-14 pb-2 sm:px-6 sm:pt-24 sm:pb-6 md:pt-32">
           <h2 className="font-display text-[2rem] leading-tight font-extrabold tracking-tight sm:text-4xl md:text-6xl">
             {t("Forty group-chat messages?", "점심 하나에 단톡방 40개?")}<br />
             <span className="text-brand-blue">{t("One link", "링크 하나")}</span>{t(" is enough.", "면 충분해요!")}
@@ -134,7 +137,7 @@ export async function Landing() {
         />
 
         {/* The three services from the business plan: one web platform, nothing to install. */}
-        <section id="services" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 sm:py-20">
+        <section id="services" className="reveal mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 sm:py-20">
           <p className="text-base font-extrabold text-[#0b9ef2] sm:text-lg">{t("One web platform, no download", "다운로드 없는 하나의 웹 플랫폼")}</p>
           <h2 className="mt-2 font-display text-[2rem] leading-tight font-extrabold tracking-tight sm:text-4xl md:text-5xl">
             {t("Three services,", "세 가지 서비스,")} <span className="text-brand-blue">{t("one Bapgo.", "하나의 밥고.")}</span>
@@ -175,7 +178,7 @@ export async function Landing() {
 
         {/* Proof: real, checkable numbers rather than invented quotes. */}
         <section aria-label={t("Bapgo in numbers", "숫자로 보는 밥고")} className="border-y border-line bg-page">
-          <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-5 px-4 py-8 sm:gap-6 sm:px-6 sm:py-10 md:grid-cols-4">
+          <dl className="reveal mx-auto grid max-w-6xl grid-cols-2 gap-5 px-4 py-8 sm:gap-6 sm:px-6 sm:py-10 md:grid-cols-4">
             {[
               [String(restaurants.length), t("restaurants with real menus", "실제 메뉴가 있는 식당")],
               [dishCount.toLocaleString("en-US"), t("dishes to pick from", "고를 수 있는 메뉴")],
@@ -192,7 +195,7 @@ export async function Landing() {
         </section>
 
         {/* How it works: three steps. */}
-        <section id="how" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+        <section id="how" className="reveal mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <h2 className="font-display text-[2rem] font-extrabold tracking-tight sm:text-4xl md:text-5xl">{t("Three steps to lunch", "점심까지 세 단계")}</h2>
           <ol className="mt-8 grid gap-3 sm:mt-10 sm:gap-5 md:grid-cols-3">
             {[
@@ -211,7 +214,7 @@ export async function Landing() {
         </section>
 
         {/* FAQ: the objections people actually have. */}
-        <section className="mx-auto max-w-3xl px-4 pb-14 sm:px-6 sm:pb-20">
+        <section className="reveal mx-auto max-w-3xl px-4 pb-14 sm:px-6 sm:pb-20">
           <h2 className="text-center font-display text-[2rem] font-extrabold tracking-tight sm:text-4xl md:text-5xl">{t("Questions", "자주 묻는 질문")}</h2>
           <div className="mt-6 divide-y divide-line rounded-[24px] border border-line bg-surface sm:mt-10">
             {[
@@ -220,7 +223,7 @@ export async function Landing() {
               [t("Does Bapgo pay for or deliver the food?", "결제나 배달도 해 주나요?"), t("Not yet. It collects everyone's picks and gives the organizer a clean list per restaurant, with when to order each, to order by phone, in person or in a delivery app.", "아직은 아니에요. 모두의 메뉴를 모아 식당별로, 언제 주문할지까지 정리해 드리면 리더가 전화나 방문, 배달앱으로 주문해요.")],
               [t("How reliable is the allergy check?", "알레르기 확인은 얼마나 믿을 수 있나요?"), t("It uses each brand's published allergen list. Missing data is shown as “no data”, never as safe, so always ask the store if it matters.", "각 브랜드가 공개한 알레르기 표를 사용해요. 정보가 없으면 안전이 아니라 “정보 없음”으로 보여 주니, 중요하다면 꼭 매장에 확인하세요.")],
               [t("Which area does it cover?", "어느 지역에서 쓸 수 있나요?"), t("For now, restaurants within about 2 km of Inha University in Incheon. Chains work anywhere.", "지금은 인천 인하대 주변 약 2km 식당이에요. 프랜차이즈는 어디서든 쓸 수 있어요.")],
-              [t("Who can see what I can't eat?", "내가 못 먹는 음식은 누가 볼 수 있나요?"), t("Only you. Your food needs are private; your group just sees your dishes.", "나만 볼 수 있어요. 식단 정보는 비공개이고, 그룹에는 고른 메뉴만 보여요.")],
+              [t("Who can see what I can't eat?", "내가 못 먹는 음식은 누가 볼 수 있나요?"), t("Only you. Your diet and allergies are private; your group just sees your dishes.", "나만 볼 수 있어요. 식단 정보는 비공개이고, 그룹에는 고른 메뉴만 보여요.")],
             ].map(([q, a]) => (
               <details key={q} className="group px-4 sm:px-6">
                 <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-display text-base font-bold tracking-tight sm:min-h-16 sm:py-4 sm:text-lg [&::-webkit-details-marker]:hidden">
@@ -236,7 +239,7 @@ export async function Landing() {
         <section className="relative overflow-hidden">
           <Image src="/photos/phone-order.jpg" alt="" fill sizes="100vw" className="object-cover object-[50%_35%]" />
           <div aria-hidden className="absolute inset-0 bg-[#0c1f4a]/75" />
-          <div className="relative mx-auto max-w-6xl px-4 py-16 text-center text-white sm:px-6 sm:py-24 md:py-32">
+          <div className="reveal relative mx-auto max-w-6xl px-4 py-16 text-center text-white sm:px-6 sm:py-24 md:py-32">
             <h2 className="font-display text-[2rem] leading-tight font-extrabold tracking-tight sm:text-4xl md:text-6xl">{t("Tomorrow's lunch, sorted today.", "내일 점심, 오늘 정해 두세요.")}</h2>
             <p className="mx-auto mt-3 max-w-xl opacity-90 sm:text-lg">{t("Make a group in a minute and send the link to your team.", "1분 만에 그룹을 만들고 팀에 링크를 보내세요.")}</p>
             <Link href={SIGN_UP} className="mt-8 inline-flex min-h-13 items-center gap-2 rounded-full bg-white px-8 text-base font-bold text-[#1747a6] transition duration-200 hover:-translate-y-0.5 hover:shadow-lift active:scale-[0.97]">
@@ -259,7 +262,7 @@ export async function Landing() {
 /** One feature: a blue kicker, a big title and a sentence, beside what it looks like. */
 function Feature({ kicker, title, text, visual, flip = false }: { kicker: string; title: string; text: string; visual: React.ReactNode; flip?: boolean }) {
   return (
-    <section className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-10 sm:gap-10 sm:px-6 sm:py-14 md:grid-cols-2 md:gap-16 md:py-20">
+    <section className="reveal mx-auto grid max-w-6xl items-center gap-6 px-4 py-10 sm:gap-10 sm:px-6 sm:py-14 md:grid-cols-2 md:gap-16 md:py-20">
       <div className={`min-w-0 ${flip ? "md:order-last" : ""}`}>
         <p className="text-base font-extrabold text-[#0b9ef2] sm:text-lg">{kicker}</p>
         <h3 className="mt-2 font-display text-[1.75rem] leading-tight font-extrabold tracking-tight sm:text-3xl md:text-5xl">{title}</h3>
@@ -413,7 +416,7 @@ function ExampleBoard({ t, lang, examples }: { t: T; lang: Lang; examples: Examp
   return (
     <div className="w-full max-w-md rounded-[24px] bg-surface p-4 shadow-lift sm:rounded-[28px] sm:p-5">
       <div className="flex items-center justify-between">
-        <p className="font-display text-xl font-extrabold tracking-tight">{t("Who's eating what", "누가 뭘 먹나요")}</p>
+        <p className="font-display text-xl font-extrabold tracking-tight">{t("Today's picks", "오늘의 메뉴")}</p>
         <span className="flex items-center gap-1.5 rounded-full bg-ok-soft px-2.5 py-1 text-xs font-bold text-on-ok-soft">
           <span className="size-2 animate-pulse rounded-full bg-current" /> {t("Live", "실시간")}
         </span>

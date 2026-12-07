@@ -84,7 +84,7 @@ export async function MenuBrowser({ restaurant, basePath, selectedId, code, roun
           {needs && (needs.avoid.length > 0 || needs.note)
             ? t("Dishes you can eat come first in each section; ones with what you avoid are at the end. ", "섹션마다 먹을 수 있는 메뉴가 먼저, 피하는 재료가 든 메뉴는 맨 뒤에 나옵니다. ")
             : t("Have allergies or a diet? ", "알레르기나 식단이 있나요? ")}
-          <Link href="/account/food" className={textLink}>{needs ? t("Edit my food needs", "내 식단 정보 수정") : t("Set my food needs", "내 식단 정보 설정")}</Link>
+          <Link href="/account/food" className={textLink}>{needs ? t("Edit my diet", "내 식단 수정") : t("Set my diet", "내 식단 설정")}</Link>
         </p>
       )}
 

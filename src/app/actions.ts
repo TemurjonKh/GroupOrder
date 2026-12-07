@@ -244,6 +244,11 @@ export async function finalizeRound(_: ActionState, form: FormData) {
   return call(form, "finalize_round", { p_round: text(form, "round") });
 }
 
+/** The leader opens a finalized round again, so people can change or remove dishes. */
+export async function reopenRound(_: ActionState, form: FormData) {
+  return call(form, "reopen_round", { p_round: text(form, "round") });
+}
+
 export async function markOrdered(_: ActionState, form: FormData): Promise<ActionState> {
   const result = await call(form, "mark_ordered", { p_round: text(form, "round") });
   if (result) return result;
@@ -380,6 +385,11 @@ export async function leaderSetPick(_: ActionState, form: FormData): Promise<Act
 export async function suggestRestaurant(_: ActionState, form: FormData) {
   return call(form, form.get("undo") ? "unsuggest_restaurant" : "suggest_restaurant",
     { p_round: text(form, "round"), p_restaurant: text(form, "restaurant") });
+}
+
+/** Posts one of the quick-chat lines to the round, or clears the caller's line. */
+export async function setQuickChat(_: ActionState, form: FormData) {
+  return call(form, "set_round_chat", { p_round: text(form, "round"), p_message: text(form, "message") || null });
 }
 
 /** Hearts a dish, or takes the heart off. */
