@@ -28,7 +28,7 @@ export default async function SettingsPage({ params }: { params: Promise<{ code:
 
   return (
     <div className="mx-auto max-w-2xl space-y-4">
-      <Card className="p-5 print:border-0">
+      <Card className="p-4 sm:p-5 print:border-0">
         <h2 className="font-display text-xl font-extrabold tracking-tight">{t("Invite people", "멤버 초대")}</h2>
         <p className="mb-3 text-sm text-muted">{t("Anyone with this link or QR can join. It always opens the current round.", "이 링크나 QR이 있으면 누구나 참여할 수 있습니다. 항상 현재 라운드가 열립니다.")}</p>
         <div className="flex flex-wrap items-center gap-4">
@@ -47,7 +47,7 @@ export default async function SettingsPage({ params }: { params: Promise<{ code:
       </Card>
 
       {isLeader && (
-        <Card className="p-5 print:hidden">
+        <Card className="p-4 sm:p-5 print:hidden">
           <h2 className="font-display text-xl font-extrabold tracking-tight"><span aria-hidden>🗓️ </span>{t("Lunch schedule", "점심 일정")}</h2>
           <p className="mb-3 text-sm text-muted">{t("Set this once. Each new round then closes on the next lunch day at this time, with reminders 30 and 5 minutes before.", "한 번만 정하면 돼요. 새 라운드는 다음 점심 날 이 시간에 마감되고, 30분 전과 5분 전에 알림이 가요.")}</p>
           <ActionForm action={saveSchedule} hidden={groupFields} className="space-y-4">
@@ -82,7 +82,7 @@ export default async function SettingsPage({ params }: { params: Promise<{ code:
         </Card>
       )}
 
-      <Card className="p-5 print:hidden">
+      <Card className="p-4 sm:p-5 print:hidden">
         <h2 className="mb-2 font-display text-xl font-extrabold tracking-tight">{t("Members", "멤버")} ({members.length})</h2>
         <ul className="space-y-1">
           {members.map((member) => (
@@ -114,7 +114,7 @@ export default async function SettingsPage({ params }: { params: Promise<{ code:
       </Card>
 
       {isLeader && (
-        <Card className="p-5 print:hidden">
+        <Card className="p-4 sm:p-5 print:hidden">
           <h2 className="mb-3 font-display text-xl font-extrabold tracking-tight">{t("Group settings", "그룹 설정")}</h2>
           <ActionForm action={updateGroup} hidden={groupFields} className="space-y-4">
             <div className="grid grid-cols-[1fr_5rem] gap-3">
@@ -142,7 +142,7 @@ export default async function SettingsPage({ params }: { params: Promise<{ code:
         </Card>
       )}
 
-      <Card className="p-5 print:hidden">
+      <Card className="p-4 sm:p-5 print:hidden">
         <h2 className="font-display text-xl font-extrabold tracking-tight"><span aria-hidden>📡 </span>{t("Hub status (NFC / QR stand)", "허브 상태 (NFC / QR 스탠드)")}</h2>
         <p className="mt-1 text-sm text-muted">{t("A Hub on the desk reads this address every minute and lights up: green while picks are open, amber in the last 30 minutes, red when closed, blue once ordered. It shows counts only, never names or dishes.",
           "책상 위 허브가 1분마다 이 주소를 읽고 불을 켭니다: 주문 중이면 초록, 마감 30분 전엔 노랑, 마감되면 빨강, 주문 완료면 파랑. 인원 수만 보여 주고 이름이나 메뉴는 보여 주지 않아요.")}</p>

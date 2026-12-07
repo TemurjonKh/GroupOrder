@@ -85,7 +85,7 @@ export default async function GroupPage({ params }: { params: Promise<{ code: st
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,1fr)_400px] xl:grid-cols-[minmax(0,1fr)_460px] 2xl:grid-cols-[minmax(0,1fr)_540px]">
         <div className="space-y-5">
           {round.status === "finalized" && (
-            <Card className="p-5">
+            <Card className="p-4 sm:p-5">
               <p className="font-display text-xl font-extrabold tracking-tight">{t("This round is finalized.", "이번 라운드는 확정되었습니다.")}</p>
               <p className="mt-1 text-sm text-muted">
                 {isLeader ? t("Place the order, then mark it as ordered to open the next round.", "주문한 뒤 '주문 완료'를 누르면 다음 라운드가 열립니다.") : t("Your leader is placing the order.", "리더가 주문하고 있습니다.")}
@@ -93,7 +93,7 @@ export default async function GroupPage({ params }: { params: Promise<{ code: st
             </Card>
           )}
           {phase === "closed" && !canAnswer && (
-            <Card className="p-5">
+            <Card className="p-4 sm:p-5">
               <p className="font-display text-xl font-extrabold tracking-tight"><span aria-hidden>🔒 </span>{t("Picks are closed.", "주문이 마감되었습니다.")}</p>
               <p className="mt-1 text-sm text-muted">
                 {isLeader ? t("Finalize the round, or reopen it for someone who missed it.", "라운드를 확정하거나, 놓친 사람에게 다시 열어 주세요.")
@@ -286,7 +286,7 @@ async function RestaurantList({ code, group, round, suggestions, members }: {
     .map((r, i) => ({ ...r, by: suggesters(r.id), i }))
     .sort((a, b) => b.by.length - a.by.length || a.i - b.i);
   if (restaurants.length === 0) {
-    return <Card className="p-5 text-sm text-muted">{t(`We have no restaurants listed near ${group.location_label} yet.`, `${group.location_label} 근처에 등록된 식당이 아직 없습니다.`)}</Card>;
+    return <Card className="p-4 sm:p-5 text-sm text-muted">{t(`We have no restaurants listed near ${group.location_label} yet.`, `${group.location_label} 근처에 등록된 식당이 아직 없습니다.`)}</Card>;
   }
   return (
     <section aria-label={t("Restaurants", "식당")}>

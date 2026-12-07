@@ -79,7 +79,7 @@ export default async function FinalizePage({ params }: { params: Promise<{ code:
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px] 2xl:grid-cols-[minmax(0,1fr)_440px]">
         <section aria-label={t("Order per restaurant", "식당별 주문")} className="space-y-3">
           {round.mode === "dine-in" && (
-            <Card className="p-5">
+            <Card className="p-4 sm:p-5">
               <p className="font-display text-xl font-extrabold tracking-tight"><span aria-hidden>🍽️ </span>{t(`Table for ${counts.picked + counts.joining}`, `${counts.picked + counts.joining}명 자리`)}</p>
               <p className="text-sm text-muted">{t("Book or tell the restaurant this headcount. Dishes below are what people pre-ordered.", "식당에 이 인원으로 예약하거나 알려 주세요. 아래는 미리 고른 메뉴입니다.")}</p>
             </Card>
@@ -138,7 +138,7 @@ export default async function FinalizePage({ params }: { params: Promise<{ code:
 
 function NameList({ emoji, title, names, hrefs, hint }: { emoji: string; title: string; names: string[]; hrefs?: string[]; hint?: string }) {
   return (
-    <Card className="p-5">
+    <Card className="p-4 sm:p-5">
       <h3 className="flex items-center gap-2 font-display text-lg font-extrabold tracking-tight">
         <span aria-hidden className="text-2xl">{emoji}</span>{title}
         <span className="ml-auto rounded-full bg-soft px-2.5 py-0.5 text-sm">{names.length}</span>

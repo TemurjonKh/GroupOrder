@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
-/* Color tokens swap for dark mode; components only ever use the semantic names. */
+/* Colour tokens. Bapgo is light only: clean and bright like a delivery app. Components use the semantic names. */
 :root {
-  --page: #f6f5f1;
+  --page: #f4f6fa;
   --surface: #ffffff;
-  --soft: #f0efe9;
-  --line: #e4e2da;
-  --ink: #17180f;
-  --muted: #5b5c50;
+  --soft: #eef1f6;
+  --line: #e2e6ee;
+  --ink: #111827;
+  --muted: #5b6475;
   --accent: #1747a6;
   --accent-hover: #12398a;
   --on-accent: #ffffff;
@@ -26,36 +26,7 @@
   --brand-blue: #1747a6;
   --brand-gold: #f6b800;
   --brand-red: #d7263d;
-  --shadow: 74 58 30;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #101012;
-    --surface: #1a1a1e;
-    --soft: #26262c;
-    --line: #313138;
-    --ink: #f6f6f8;
-    --muted: #a3a3ad;
-    --accent: #3f72ee;
-    --accent-hover: #5a87f2;
-    --on-accent: #ffffff;
-    --accent-soft: #17223d;
-    --on-accent-soft: #a9c2ff;
-    --danger: #ff8a80;
-    --danger-soft: #3b1714;
-    --on-danger-soft: #ffb9b1;
-    --warn-soft: #36290c;
-    --on-warn-soft: #f1cf7a;
-    --ok-soft: #16321a;
-    --on-ok-soft: #a8dfa9;
-    --table: #33261b;
-    --table-edge: #4a3726;
-    /* Lighter on dark so the wordmark stays readable; the bubble keeps the true blue. */
-    --brand-blue: #7fa6ff;
-    --brand-red: #ff5c70;
-    --shadow: 0 0 0;
-  }
+  --shadow: 30 41 70;
 }
 
 @theme inline {
@@ -82,15 +53,15 @@
   --color-brand-blue: var(--brand-blue);
   --color-brand-gold: var(--brand-gold);
   --color-brand-red: var(--brand-red);
-  /* Dish photos are shot for light backgrounds, so their tile stays light in dark mode too. */
-  --color-tile: #f6f4ec;
+  /* Dish photos sit on a soft light tile. */
+  --color-tile: #f3f5f9;
   --font-sans: var(--font-geist), var(--font-kr), system-ui, sans-serif;
   --font-display: var(--font-bricolage), var(--font-kr), system-ui, sans-serif;
   --shadow-lift: 0 1px 2px rgb(var(--shadow) / 0.08), 0 10px 28px -10px rgb(var(--shadow) / 0.22);
 }
 
 html {
-  color-scheme: light dark;
+  color-scheme: light;
   scroll-behavior: smooth;
   scroll-padding-top: 8rem;
 }
@@ -185,7 +156,7 @@ dialog.sheet::backdrop {
   }
 }
 
-/* The map: its popups follow the theme, and its tiles are darkened in dark mode. */
+/* The map: its popups follow the theme. */
 .leaflet-container {
   background: var(--soft);
   font-family: var(--font-sans);
@@ -206,12 +177,6 @@ dialog.sheet::backdrop {
   background: var(--surface) !important;
   color: var(--muted);
 }
-@media (prefers-color-scheme: dark) {
-  .leaflet-tile-pane {
-    filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9);
-  }
-}
-
 .no-scrollbar {
   scrollbar-width: none;
 }

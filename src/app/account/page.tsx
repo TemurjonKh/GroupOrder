@@ -22,11 +22,11 @@ export default async function AccountPage() {
       <AppHeader />
       <main className="mx-auto max-w-lg space-y-6 px-4 py-6">
         <PageTitle>{t("My account", "내 계정")}</PageTitle>
-        <Card className="p-5">
+        <Card className="p-4 sm:p-5">
           <h2 className="mb-3 text-sm font-semibold">{t("Profile photo", "프로필 사진")}</h2>
           <AvatarPicker name={profile?.name ?? ""} current={profile?.avatar ?? null} />
         </Card>
-        <Card className="p-5">
+        <Card className="p-4 sm:p-5">
           <ActionForm action={updateName} className="space-y-4">
             <Field label={t("Your name", "이름")} hint={t("Your groups see this next to your picks.", "그룹 멤버에게 내 메뉴 옆에 표시됩니다.")}>
               <input name="name" required maxLength={80} defaultValue={profile?.name ?? ""} autoComplete="name" className={inputStyles} />
@@ -34,7 +34,7 @@ export default async function AccountPage() {
             <Button>{t("Save name", "이름 저장")}</Button>
           </ActionForm>
         </Card>
-        <Card className="p-5 text-sm">
+        <Card className="p-4 sm:p-5 text-sm">
           <p className="text-muted">{t("Logged in as", "로그인 계정")}</p>
           <p className="font-semibold">{user.email}</p>
         </Card>

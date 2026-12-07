@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Pick lunch together.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f5f4ee",
+    background_color: "#f4f6fa",
     theme_color: "#1747a6",
     icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }],
   };

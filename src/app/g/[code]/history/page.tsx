@@ -37,7 +37,7 @@ export default async function HistoryPage({ params }: { params: Promise<{ code: 
 
   return (
     <div className="mx-auto max-w-3xl space-y-3">
-      <Card className="p-5">
+      <Card className="p-4 sm:p-5">
         <h2 className="font-display text-xl font-extrabold tracking-tight">{t("How this group is doing", "이 그룹의 사용 현황")}</h2>
         <p className="text-sm text-muted">{t("The numbers the pilot is measured on, from the last 30 rounds.", "파일럿 평가 지표예요. 최근 30번의 라운드 기준입니다.")}</p>
         <dl className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">

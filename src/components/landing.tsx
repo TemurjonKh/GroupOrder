@@ -42,10 +42,10 @@ export async function Landing() {
     <div className="overflow-x-clip bg-surface">
       <header className="sticky top-0 z-30 border-b border-line/60 bg-surface/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
-          <Link href="/" aria-label="Bapgo home"><Logo className="text-2xl" /></Link>
+          <Link href="/" aria-label="Bapgo home"><Logo className="text-xl sm:text-2xl" /></Link>
           <nav className="flex items-center gap-1 sm:gap-2">
             <a href="#features" className="hidden min-h-11 items-center px-3 text-sm font-bold md:inline-flex">{t("Features", "기능 소개")}</a>
-            <a href="#dosirak" className="hidden min-h-11 items-center px-3 text-sm font-bold md:inline-flex">{t("Dosirak & halal", "도시락·할랄")}</a>
+            <a href="#services" className="hidden min-h-11 items-center px-3 text-sm font-bold md:inline-flex">{t("Services", "서비스")}</a>
             <LangSwitch />
             <Link href="/login" className="hidden min-h-11 items-center rounded-full px-4 text-sm font-semibold text-muted transition-colors hover:bg-soft hover:text-ink sm:inline-flex">{t("Log in", "로그인")}</Link>
             <Link href={SIGN_UP} className={buttonStyles.primary}>{t("Start free", "무료로 시작")}</Link>
@@ -56,28 +56,28 @@ export async function Landing() {
       <main>
         {/* Hero: real coworkers, the promise, and the app in their hands. */}
         <section className="relative bg-page md:min-h-[640px]">
-          <div className="relative h-72 sm:h-96 md:absolute md:inset-0 md:h-auto">
+          <div className="relative h-60 sm:h-96 md:absolute md:inset-0 md:h-auto">
             <Image src="/photos/team-cheers.jpg" alt={t("Coworkers cheering over a takeout lunch together", "테이크아웃 점심을 함께 먹으며 환호하는 동료들")}
               fill priority sizes="100vw" className="object-cover object-[70%_30%]" />
             <div aria-hidden className="absolute inset-0 hidden bg-gradient-to-r from-page via-page/85 to-transparent md:block" />
           </div>
-          <div className="relative mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-24">
+          <div className="relative mx-auto max-w-6xl px-4 pt-7 pb-10 sm:px-6 sm:py-10 md:py-24">
             <div className="rise max-w-xl">
-              <p className="inline-flex items-center gap-2 rounded-full bg-accent-soft px-3.5 py-1.5 text-sm font-bold text-on-accent-soft">
+              <p className="inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-xs font-bold text-on-accent-soft sm:px-3.5 sm:py-1.5 sm:text-sm">
                 🍱 {t("For office teams, clubs and classmates near Inha", "인하대 근처 직장인·동아리·친구들을 위해")}
               </p>
-              <h1 className="mt-5 font-display text-5xl leading-[1.02] font-extrabold tracking-tight sm:text-6xl lg:text-7xl">
+              <h1 className="mt-4 font-display text-[2.6rem] leading-[1.02] font-extrabold tracking-tight sm:mt-5 sm:text-6xl lg:text-7xl">
                 {t("Lunch is better", "점심은 같이")}<br /><span className="text-brand-blue">{t("together.", "먹어야")}</span> <span className="text-brand-red">{t("밥고!", "맛있죠!")}</span>
               </h1>
-              <p className="mt-5 text-lg leading-relaxed text-muted md:text-ink/80">
+              <p className="mt-4 leading-relaxed text-muted sm:mt-5 sm:text-lg md:text-ink/80">
                 {t("Share one link. Everyone picks their own dish from any restaurant nearby, allergies checked. You get one tidy order, and it all arrives at the same time.",
                   "링크 하나만 공유하세요. 각자 근처 어느 식당에서든 메뉴를 고르고, 알레르기도 확인돼요. 리더는 깔끔한 주문서 하나를 받고, 음식은 같은 시간에 도착해요.")}
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link href={SIGN_UP} className={`${buttonStyles.primary} min-h-13! px-7! text-base!`}>
+              <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-8 sm:gap-3">
+                <Link href={SIGN_UP} className={`${buttonStyles.primary} min-h-12! px-6! text-base! sm:min-h-13! sm:px-7!`}>
                   {t("Start a free group", "무료로 그룹 만들기")} <ArrowRight aria-hidden size={18} weight="bold" />
                 </Link>
-                <Link href="/login" className={`${buttonStyles.secondary} min-h-13! px-6! text-base!`}>{t("I have an invite", "초대받았어요")}</Link>
+                <Link href="/login" className={`${buttonStyles.secondary} min-h-12! px-5! text-base! sm:min-h-13! sm:px-6!`}>{t("I have an invite", "초대받았어요")}</Link>
               </div>
               <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
                 {[t("Free", "무료"), t("No app to install", "앱 설치 없음"), t(`${dishCount.toLocaleString("en-US")} real dishes`, `실제 메뉴 ${dishCount.toLocaleString("en-US")}개`)].map((item) => (
@@ -93,8 +93,8 @@ export async function Landing() {
         </section>
 
         {/* The big promise, delivery-app style. */}
-        <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-24 pb-6 sm:px-6 md:pt-32">
-          <h2 className="font-display text-4xl leading-tight font-extrabold tracking-tight md:text-6xl">
+        <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-14 pb-2 sm:px-6 sm:pt-24 sm:pb-6 md:pt-32">
+          <h2 className="font-display text-[2rem] leading-tight font-extrabold tracking-tight sm:text-4xl md:text-6xl">
             {t("Forty group-chat messages?", "점심 하나에 단톡방 40개?")}<br />
             <span className="text-brand-blue">{t("One link", "링크 하나")}</span>{t(" is enough.", "면 충분해요!")}
           </h2>
@@ -133,34 +133,49 @@ export async function Landing() {
           visual={<SplitCard t={t} lang={lang} examples={examples.slice(0, 3)} />}
         />
 
-        {/* Real moments: eating together, at a desk, and halal. */}
-        <section id="dosirak" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-6">
-          <h2 className="font-display text-4xl leading-tight font-extrabold tracking-tight md:text-5xl">
-            {t("However your team eats,", "어떻게 먹든,")} <span className="text-brand-blue">{t("Bapgo fits.", "밥고면 돼요.")}</span>
+        {/* The three services from the business plan: one web platform, nothing to install. */}
+        <section id="services" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 sm:py-20">
+          <p className="text-base font-extrabold text-[#0b9ef2] sm:text-lg">{t("One web platform, no download", "다운로드 없는 하나의 웹 플랫폼")}</p>
+          <h2 className="mt-2 font-display text-[2rem] leading-tight font-extrabold tracking-tight sm:text-4xl md:text-5xl">
+            {t("Three services,", "세 가지 서비스,")} <span className="text-brand-blue">{t("one Bapgo.", "하나의 밥고.")}</span>
           </h2>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:mt-10 sm:gap-5 md:grid-cols-3">
             <PhotoCard src="/photos/team-table.jpg" alt={t("A team sharing lunch around an office table", "사무실 테이블에서 함께 점심을 먹는 팀")}
-              kicker={t("Eat together", "같이 먹기")} title={t("Pre-order, then sit down to hot food", "미리 주문하고, 앉자마자 식사")}
-              text={t("Eating out as a team? Pre-order on the way and your food is ready when you arrive. More lunch break, less waiting.", "팀 회식 점심? 가는 길에 미리 주문하면 도착할 때 음식이 준비돼요.")} />
+              kicker={t("Bapgo Together · every day", "밥고 투게더 · 매일")} title={t("One link, everyone's own meal", "링크 하나로 각자 원하는 메뉴")}
+              text={t("Any team, club or group gets one link or QR code. Everyone picks their own meal from nearby restaurants, for delivery, pickup or a dine-in pre-order, and pays their own share.",
+                "팀, 동아리, 모임 누구나 링크나 QR 하나로 시작해요. 각자 근처 식당에서 배달, 포장, 매장 식사 사전 주문 중 원하는 메뉴를 고르고 자기 몫만 내요.")} />
             <PhotoCard src="/photos/desk-lunch.jpg" alt={t("A coworker eating a lunchbox at her desk", "자리에서 도시락을 먹는 동료")}
-              kicker={t("Dosirak", "도시락")} title={t("Lunchboxes for the whole team", "팀 전체 도시락 단체 주문")}
-              text={t("Plan a group dosirak order with Bon Dosirak or Hansot: date, headcount, budget, and a ready-to-send request in Korean.", "본도시락, 한솥 단체 주문을 계획하세요. 날짜, 인원, 예산, 그리고 바로 보낼 수 있는 요청 메시지까지.")} />
-            <div className="flex flex-col overflow-hidden rounded-[24px] bg-[#0f5b46] text-white">
-              <div className="relative flex h-56 items-center justify-center">
-                <Image src="/emoji/stuffed-flatbread.png" alt="" width={180} height={180} className="bob w-40 drop-shadow-xl" />
+              kicker={t("Bapgo Catering", "밥고 케이터링")} title={t("Dosirak and catering, booked ahead", "도시락·케이터링, 미리 예약")}
+              text={t("For meetings and team days: compare dosirak and catering suppliers such as Bon Dosirak and Hansot, book ahead, and send a ready-made request in Korean.",
+                "회의와 팀 행사에: 본도시락, 한솥 같은 도시락·케이터링 업체를 비교하고, 미리 예약하고, 바로 보낼 요청서를 받아요.")} />
+            <div className="flex flex-col overflow-hidden rounded-[24px] bg-[#0c1f4a] text-white">
+              <div className="relative flex h-48 items-center justify-center gap-3 sm:h-56">
+                <Image src="/emoji/clipboard.png" alt="" width={140} height={140} className="bob w-28 drop-shadow-xl sm:w-32" />
+                <span className="absolute top-4 right-4 rounded-full bg-brand-gold px-3 py-1 text-xs font-extrabold text-[#2a1f00]">{t("Coming soon", "출시 예정")}</span>
               </div>
-              <div className="p-6">
-                <p className="text-sm font-bold text-[#9fe3c6]">{t("Halal near Inha", "인하대 근처 할랄")}</p>
-                <h3 className="mt-1 font-display text-2xl font-extrabold tracking-tight">{t("Halal food, labelled honestly", "할랄 음식, 정직하게 표시")}</h3>
-                <p className="mt-2 leading-relaxed opacity-85">{t("Search halal places, see where each label comes from, and share what you know with other Muslim students and coworkers.", "할랄 식당을 찾고, 표시의 출처를 확인하고, 아는 정보를 다른 무슬림 학생·동료와 나눠요.")}</p>
+              <div className="p-5 sm:p-6">
+                <p className="text-sm font-bold text-[#8fb3ff]">{t("Company billing · free", "회사 정산 · 무료")}</p>
+                <h3 className="mt-1 font-display text-xl font-extrabold tracking-tight sm:text-2xl">{t("Per-person budgets, one monthly statement", "1인 예산, 월 1회 정산서")}</h3>
+                <p className="mt-2 leading-relaxed opacity-85">{t("Pay with the company budget instead of your own card: per-person limits, one monthly statement and tax invoices. Business Plus will add a multi-team dashboard and approval rules.",
+                  "개인 카드 대신 회사 예산으로: 1인 한도, 월 1회 정산서, 세금계산서. Business Plus에서는 여러 팀 대시보드와 승인 규칙이 추가돼요.")}</p>
               </div>
             </div>
           </div>
+          {/* Halal, a strip under the three services. */}
+          <Link href="/halal" className="mt-4 flex items-center gap-4 overflow-hidden rounded-[24px] bg-[#0f5b46] p-4 text-white transition duration-200 hover:-translate-y-0.5 hover:shadow-lift sm:mt-5 sm:p-5">
+            <Image src="/emoji/stuffed-flatbread.png" alt="" width={72} height={72} className="w-14 shrink-0 sm:w-16" />
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-bold text-[#9fe3c6]">{t("Halal near Inha", "인하대 근처 할랄")}</span>
+              <span className="block font-display text-lg font-extrabold tracking-tight sm:text-xl">{t("Halal food, labelled honestly", "할랄 음식, 정직하게 표시")}</span>
+              <span className="hidden text-sm opacity-85 sm:block">{t("Search halal places and see where each label comes from.", "할랄 식당을 찾고 표시의 출처를 확인해요.")}</span>
+            </span>
+            <ArrowRight aria-hidden size={20} weight="bold" className="shrink-0" />
+          </Link>
         </section>
 
         {/* Proof: real, checkable numbers rather than invented quotes. */}
         <section aria-label={t("Bapgo in numbers", "숫자로 보는 밥고")} className="border-y border-line bg-page">
-          <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-10 sm:px-6 md:grid-cols-4">
+          <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-5 px-4 py-8 sm:gap-6 sm:px-6 sm:py-10 md:grid-cols-4">
             {[
               [String(restaurants.length), t("restaurants with real menus", "실제 메뉴가 있는 식당")],
               [dishCount.toLocaleString("en-US"), t("dishes to pick from", "고를 수 있는 메뉴")],
@@ -169,7 +184,7 @@ export async function Landing() {
             ].map(([value, label]) => (
               <div key={label}>
                 <dt className="sr-only">{label}</dt>
-                <dd className="font-display text-3xl font-extrabold tracking-tight text-brand-blue md:text-5xl">{value}</dd>
+                <dd className="font-display text-2xl font-extrabold tracking-tight text-brand-blue sm:text-3xl md:text-5xl">{value}</dd>
                 <dd className="mt-1 text-sm font-semibold text-muted">{label}</dd>
               </div>
             ))}
@@ -177,28 +192,28 @@ export async function Landing() {
         </section>
 
         {/* How it works: three steps. */}
-        <section id="how" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <h2 className="font-display text-4xl font-extrabold tracking-tight md:text-5xl">{t("Three steps to lunch", "점심까지 세 단계")}</h2>
-          <ol className="mt-10 grid gap-5 md:grid-cols-3">
+        <section id="how" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+          <h2 className="font-display text-[2rem] font-extrabold tracking-tight sm:text-4xl md:text-5xl">{t("Three steps to lunch", "점심까지 세 단계")}</h2>
+          <ol className="mt-8 grid gap-3 sm:mt-10 sm:gap-5 md:grid-cols-3">
             {[
               ["/emoji/link.png", t("Make a group, share the link", "그룹을 만들고 링크 공유"), t("Takes a minute. Drop the link or QR in your team chat; it always opens today's lunch.", "1분이면 돼요. 링크나 QR을 단톡방에 올리면 항상 오늘 점심이 열려요.")],
               ["/emoji/plate.png", t("Everyone picks their own", "각자 메뉴 고르기"), t("Any restaurant nearby, more than one dish, even from two places. Dishes you can eat come first.", "근처 어느 식당이든, 여러 개도, 다른 두 곳에서도. 먹을 수 있는 메뉴가 먼저 보여요.")],
               ["/emoji/motor-scooter.png", t("Order once, arrive together", "한 번에 주문, 같이 도착"), t("One clean list per restaurant with totals and the time to order each. Everyone gets a pop-up when it's ordered.", "식당별 합계와 주문 시간까지 정리된 목록. 주문하면 모두에게 알림이 가요.")],
             ].map(([icon, title, text], i) => (
-              <li key={title} className="relative rounded-[28px] bg-page p-7">
-                <span aria-hidden className="absolute top-6 right-7 font-display text-5xl font-extrabold text-line">{i + 1}</span>
-                <Image src={icon} alt="" width={72} height={72} />
-                <h3 className="mt-5 font-display text-2xl font-bold tracking-tight">{title}</h3>
-                <p className="mt-2 leading-relaxed text-muted">{text}</p>
+              <li key={title} className="relative flex gap-4 rounded-[24px] bg-page p-5 sm:block sm:rounded-[28px] sm:p-7">
+                <span aria-hidden className="absolute top-6 right-7 hidden font-display text-5xl font-extrabold text-line sm:block">{i + 1}</span>
+                <Image src={icon} alt="" width={72} height={72} className="size-14 shrink-0 sm:size-[72px]" />
+                <span className="block"><h3 className="font-display text-xl font-bold tracking-tight sm:mt-5 sm:text-2xl">{title}</h3>
+                <p className="mt-1 leading-relaxed text-muted sm:mt-2">{text}</p></span>
               </li>
             ))}
           </ol>
         </section>
 
         {/* FAQ: the objections people actually have. */}
-        <section className="mx-auto max-w-3xl px-4 pb-20 sm:px-6">
-          <h2 className="text-center font-display text-4xl font-extrabold tracking-tight md:text-5xl">{t("Questions", "자주 묻는 질문")}</h2>
-          <div className="mt-10 divide-y divide-line rounded-[24px] border border-line bg-surface">
+        <section className="mx-auto max-w-3xl px-4 pb-14 sm:px-6 sm:pb-20">
+          <h2 className="text-center font-display text-[2rem] font-extrabold tracking-tight sm:text-4xl md:text-5xl">{t("Questions", "자주 묻는 질문")}</h2>
+          <div className="mt-6 divide-y divide-line rounded-[24px] border border-line bg-surface sm:mt-10">
             {[
               [t("Is it free?", "무료인가요?"), t("Yes. Creating a group, inviting people and picking lunch are all free.", "네. 그룹 만들기, 초대, 메뉴 고르기 모두 무료예요.")],
               [t("Do we need to install an app?", "앱을 설치해야 하나요?"), t("No. It works in any phone or computer browser. Open the link and pick.", "아니요. 휴대폰이나 컴퓨터 브라우저에서 바로 돼요. 링크를 열고 고르면 끝.")],
@@ -207,8 +222,8 @@ export async function Landing() {
               [t("Which area does it cover?", "어느 지역에서 쓸 수 있나요?"), t("For now, restaurants within about 2 km of Inha University in Incheon. Chains work anywhere.", "지금은 인천 인하대 주변 약 2km 식당이에요. 프랜차이즈는 어디서든 쓸 수 있어요.")],
               [t("Who can see what I can't eat?", "내가 못 먹는 음식은 누가 볼 수 있나요?"), t("Only you. Your food needs are private; your group just sees your dishes.", "나만 볼 수 있어요. 식단 정보는 비공개이고, 그룹에는 고른 메뉴만 보여요.")],
             ].map(([q, a]) => (
-              <details key={q} className="group px-6">
-                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-lg font-bold tracking-tight [&::-webkit-details-marker]:hidden">
+              <details key={q} className="group px-4 sm:px-6">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-display text-base font-bold tracking-tight sm:min-h-16 sm:py-4 sm:text-lg [&::-webkit-details-marker]:hidden">
                   {q}<CaretDown aria-hidden size={20} weight="bold" className="shrink-0 text-muted transition-transform group-open:rotate-180" />
                 </summary>
                 <p className="-mt-1 pb-5 leading-relaxed text-muted">{a}</p>
@@ -221,9 +236,9 @@ export async function Landing() {
         <section className="relative overflow-hidden">
           <Image src="/photos/phone-order.jpg" alt="" fill sizes="100vw" className="object-cover object-[50%_35%]" />
           <div aria-hidden className="absolute inset-0 bg-[#0c1f4a]/75" />
-          <div className="relative mx-auto max-w-6xl px-4 py-24 text-center text-white sm:px-6 md:py-32">
-            <h2 className="font-display text-4xl font-extrabold tracking-tight md:text-6xl">{t("Tomorrow's lunch, sorted today.", "내일 점심, 오늘 정해 두세요.")}</h2>
-            <p className="mx-auto mt-3 max-w-xl text-lg opacity-90">{t("Make a group in a minute and send the link to your team.", "1분 만에 그룹을 만들고 팀에 링크를 보내세요.")}</p>
+          <div className="relative mx-auto max-w-6xl px-4 py-16 text-center text-white sm:px-6 sm:py-24 md:py-32">
+            <h2 className="font-display text-[2rem] leading-tight font-extrabold tracking-tight sm:text-4xl md:text-6xl">{t("Tomorrow's lunch, sorted today.", "내일 점심, 오늘 정해 두세요.")}</h2>
+            <p className="mx-auto mt-3 max-w-xl opacity-90 sm:text-lg">{t("Make a group in a minute and send the link to your team.", "1분 만에 그룹을 만들고 팀에 링크를 보내세요.")}</p>
             <Link href={SIGN_UP} className="mt-8 inline-flex min-h-13 items-center gap-2 rounded-full bg-white px-8 text-base font-bold text-[#1747a6] transition duration-200 hover:-translate-y-0.5 hover:shadow-lift active:scale-[0.97]">
               {t("Start a free group", "무료로 그룹 만들기")} <ArrowRight aria-hidden size={18} weight="bold" />
             </Link>
@@ -244,13 +259,13 @@ export async function Landing() {
 /** One feature: a blue kicker, a big title and a sentence, beside what it looks like. */
 function Feature({ kicker, title, text, visual, flip = false }: { kicker: string; title: string; text: string; visual: React.ReactNode; flip?: boolean }) {
   return (
-    <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:gap-16 md:py-20">
-      <div className={flip ? "md:order-last" : ""}>
-        <p className="text-lg font-extrabold text-[#0b9ef2]">{kicker}</p>
-        <h3 className="mt-2 font-display text-3xl leading-tight font-extrabold tracking-tight md:text-5xl">{title}</h3>
-        <p className="mt-4 max-w-md text-lg leading-relaxed text-muted">{text}</p>
+    <section className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-10 sm:gap-10 sm:px-6 sm:py-14 md:grid-cols-2 md:gap-16 md:py-20">
+      <div className={`min-w-0 ${flip ? "md:order-last" : ""}`}>
+        <p className="text-base font-extrabold text-[#0b9ef2] sm:text-lg">{kicker}</p>
+        <h3 className="mt-2 font-display text-[1.75rem] leading-tight font-extrabold tracking-tight sm:text-3xl md:text-5xl">{title}</h3>
+        <p className="mt-3 max-w-md leading-relaxed text-muted sm:mt-4 sm:text-lg">{text}</p>
       </div>
-      <div className="flex min-h-[420px] items-center justify-center rounded-[28px] bg-page px-6 py-10">{visual}</div>
+      <div className="flex min-w-0 items-center justify-center rounded-[24px] bg-page px-3 py-8 sm:min-h-[420px] sm:rounded-[28px] sm:px-6 sm:py-10">{visual}</div>
     </section>
   );
 }
@@ -258,10 +273,10 @@ function Feature({ kicker, title, text, visual, flip = false }: { kicker: string
 function PhotoCard({ src, alt, kicker, title, text }: { src: string; alt: string; kicker: string; title: string; text: string }) {
   return (
     <div className="flex flex-col overflow-hidden rounded-[24px] bg-page">
-      <div className="relative h-56"><Image src={src} alt={alt} fill sizes="(max-width: 768px) 100vw, 380px" className="object-cover" /></div>
-      <div className="p-6">
+      <div className="relative h-48 sm:h-56"><Image src={src} alt={alt} fill sizes="(max-width: 768px) 100vw, 380px" className="object-cover" /></div>
+      <div className="p-5 sm:p-6">
         <p className="text-sm font-bold text-[#0b9ef2]">{kicker}</p>
-        <h3 className="mt-1 font-display text-2xl font-extrabold tracking-tight">{title}</h3>
+        <h3 className="mt-1 font-display text-xl font-extrabold tracking-tight sm:text-2xl">{title}</h3>
         <p className="mt-2 leading-relaxed text-muted">{text}</p>
       </div>
     </div>
@@ -345,12 +360,12 @@ function ArrivalScreen({ t, lang, examples }: { t: T; lang: Lang; examples: Exam
 /** Real dishes checked against "avoids milk", using the brands' own allergen data. */
 function AllergyCards({ lang, examples }: { lang: Lang; examples: { restaurant: Example["restaurant"]; dish: MenuItem }[] }) {
   return (
-    <ul className="grid w-full max-w-md gap-3">
+    <ul className="grid w-full max-w-md grid-cols-[minmax(0,1fr)] gap-3">
       {examples.map(({ restaurant, dish }) => {
         const check = checkDish(dish, ["milk"]);
         return (
           <li key={dish.id} className="flex items-center gap-3 rounded-[20px] bg-surface p-3 shadow-lift">
-            <DishPhoto src={dish.photo} size={72} />
+            <DishPhoto src={dish.photo} sizes="72px" className="size-16 sm:size-[72px]" />
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-bold">{dishName(dish, lang)}</span>
               <span className="mt-0.5 flex items-center gap-1.5 text-xs text-muted"><BrandLogo restaurant={restaurant} size={18} />{restaurantName(restaurant, lang)}</span>
@@ -367,7 +382,7 @@ function AllergyCards({ lang, examples }: { lang: Lang; examples: { restaurant: 
 function SplitCard({ t, lang, examples }: { t: T; lang: Lang; examples: Example[] }) {
   const fee = 1000;
   return (
-    <div className="w-full max-w-sm rounded-[24px] bg-surface p-5 shadow-lift">
+    <div className="w-full max-w-sm rounded-[24px] bg-surface p-4 shadow-lift sm:p-5">
       <div className="flex items-center justify-between">
         <p className="font-display text-lg font-extrabold">💸 {t("Who owes what", "누가 얼마 내나요")}</p>
         <span className="rounded-full bg-ok-soft px-2.5 py-1 text-xs font-bold text-on-ok-soft">{t("2 of 3 paid", "3명 중 2명 송금")}</span>
@@ -396,7 +411,7 @@ function ExampleBoard({ t, lang, examples }: { t: T; lang: Lang; examples: Examp
   const people = ["Minji", "Jisoo", "Hyun"];
   const total = examples.reduce((sum, x) => sum + (x.dish.price ?? 0), 0);
   return (
-    <div className="w-full max-w-md rounded-[28px] bg-surface p-5 shadow-lift">
+    <div className="w-full max-w-md rounded-[24px] bg-surface p-4 shadow-lift sm:rounded-[28px] sm:p-5">
       <div className="flex items-center justify-between">
         <p className="font-display text-xl font-extrabold tracking-tight">{t("Who's eating what", "누가 뭘 먹나요")}</p>
         <span className="flex items-center gap-1.5 rounded-full bg-ok-soft px-2.5 py-1 text-xs font-bold text-on-ok-soft">

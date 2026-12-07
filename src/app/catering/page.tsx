@@ -10,7 +10,7 @@ import type { CateringRequest } from "@/lib/types";
 
 export async function generateMetadata() {
   const { t } = await getT();
-  return { title: t("Dosirak catering", "도시락 단체 주문") };
+  return { title: t("Bapgo Catering", "밥고 케이터링") };
 }
 
 // What the suppliers say on their own sites (read 5 Dec 2026). No prices: neither publishes package
@@ -93,19 +93,25 @@ export default async function CateringPage() {
   return (
     <>
       <AppHeader />
-      <main className="mx-auto max-w-5xl space-y-8 px-4 py-8">
+      <main className="mx-auto max-w-5xl space-y-6 px-4 py-5 sm:space-y-8 sm:py-8">
         <div>
-          <PageTitle><span aria-hidden>🍱 </span>{t("Dosirak catering", "도시락 단체 주문")}</PageTitle>
+          <p className="text-sm font-bold text-accent">{t("For meetings, workshops and team days", "회의, 워크숍, 팀 행사용")}</p>
+          <PageTitle><span aria-hidden>🍱 </span>{t("Bapgo Catering", "밥고 케이터링")}</PageTitle>
           <p className="mt-3 max-w-[65ch] text-muted">
-            {t("For a meeting, a workshop or a team day: plan a lunchbox order, send the supplier a ready-made request, and keep track of it with your group.",
-              "회의, 워크숍, 팀 행사용 도시락을 계획하고, 준비된 요청서를 업체에 보내고, 그룹과 함께 진행 상황을 확인하세요.")}
+            {t("Compare dosirak and catering suppliers, book ahead, and send the supplier a ready-made request. Your group can follow it from planned to confirmed.",
+              "도시락·케이터링 업체를 비교하고, 미리 예약하고, 준비된 요청서를 업체에 보내세요. 계획부터 확정까지 그룹이 함께 확인할 수 있어요.")}
           </p>
+          <ol className="mt-4 grid grid-cols-3 gap-2 text-center text-xs font-semibold sm:max-w-lg sm:text-sm">
+            {[["🔎", t("Compare", "비교")], ["📅", t("Book ahead", "미리 예약")], ["📨", t("Send request", "요청서 보내기")]].map(([icon, label], i) => (
+              <li key={label} className="rounded-2xl bg-surface px-2 py-3 shadow-lift"><span aria-hidden className="block text-xl">{icon}</span><span className="text-muted">{i + 1}.</span> {label}</li>
+            ))}
+          </ol>
         </div>
 
         <section aria-label={t("Suppliers", "업체")} className="grid gap-4 md:grid-cols-2">
           {SUPPLIERS.map((s) => (
             <Card key={s.name} className="p-5">
-              <h2 className="font-display text-2xl font-extrabold tracking-tight"><span aria-hidden>{s.emoji} </span>{s.name}</h2>
+              <h2 className="font-display text-xl font-extrabold tracking-tight sm:text-2xl"><span aria-hidden>{s.emoji} </span>{s.name}</h2>
               <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
                 {s.facts.map(([en, ko]) => <li key={en}>{lang === "ko" ? ko : en}</li>)}
               </ul>
@@ -119,8 +125,8 @@ export default async function CateringPage() {
         <p className="-mt-4 text-xs text-muted">{t("From each brand's own site. Neither publishes group package prices: they quote on the phone, so set a budget below and ask.", "각 브랜드 공식 사이트 정보입니다. 단체 가격은 공개하지 않고 전화로 견적을 주므로, 아래에 예산을 적고 문의하세요.")}</p>
 
         {leading.length > 0 ? (
-          <Card className="p-5">
-            <h2 className="font-display text-2xl font-extrabold tracking-tight">{t("Plan a lunchbox order", "도시락 주문 계획하기")}</h2>
+          <Card className="p-4 sm:p-5">
+            <h2 className="font-display text-xl font-extrabold tracking-tight sm:text-2xl">{t("Book a catering order", "케이터링 예약하기")}</h2>
             <p className="mb-4 text-sm text-muted">{t("Saved for your group, with a message you can paste into the supplier's form or read on the phone. Book at least 3 days ahead for 100+ boxes.", "그룹에 저장되고, 업체 신청서에 붙여 넣거나 전화로 읽을 메시지가 만들어져요. 100개 이상은 최소 3일 전에 예약하세요.")}</p>
             <ActionForm action={saveCateringRequest} className="grid gap-3 sm:grid-cols-2">
               <Field label={t("Group", "그룹")}>
@@ -148,19 +154,19 @@ export default async function CateringPage() {
             </ActionForm>
           </Card>
         ) : (
-          <Card className="p-5 text-sm text-muted">{t("Group organizers can plan catering here. Create a group, or ask your organizer.", "그룹 주문 담당자가 여기서 도시락 주문을 계획할 수 있어요. 그룹을 만들거나 담당자에게 요청하세요.")}</Card>
+          <Card className="p-4 sm:p-5 text-sm text-muted">{t("Group organizers can book catering here. Create a group, or ask your organizer.", "그룹 담당자가 여기서 케이터링을 예약할 수 있어요. 그룹을 만들거나 담당자에게 요청하세요.")}</Card>
         )}
 
         {requests.length > 0 && (
-          <section aria-label={t("Your group's catering", "그룹 도시락 주문")}>
-            <h2 className="mb-3 font-display text-2xl font-extrabold tracking-tight">{t("Planned and booked", "계획·예약 목록")}</h2>
+          <section aria-label={t("Your group's catering", "그룹 케이터링")}>
+            <h2 className="mb-3 font-display text-xl font-extrabold tracking-tight sm:text-2xl">{t("Planned and booked", "계획·예약 목록")}</h2>
             <ul className="space-y-3">
               {requests.map((r) => {
                 const group = nameOf(r.group_id);
                 const [en, ko, tone] = STATUS[r.status];
                 return (
                   <li key={r.id}>
-                    <Card className="p-5">
+                    <Card className="p-4 sm:p-5">
                       <div className="flex flex-wrap items-center gap-2">
                         <h3 className="font-display text-lg font-extrabold tracking-tight">{r.supplier}</h3>
                         <Tag tone={tone}>{lang === "ko" ? ko : en}</Tag>

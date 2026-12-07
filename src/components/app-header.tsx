@@ -17,7 +17,7 @@ export async function AppHeader() {
   const LINKS = [
     { href: "/map", label: t("Food map", "푸드맵"), icon: <span aria-hidden className="text-base">🗺️</span> },
     { href: "/account/food", label: t("My diet", "내 식단"), icon: <span aria-hidden className="text-base">🥗</span> },
-    { href: "/catering", label: t("Dosirak", "도시락"), icon: <span aria-hidden className="text-base">🍱</span> },
+    { href: "/catering", label: t("Catering", "케이터링"), icon: <span aria-hidden className="text-base">🍱</span> },
     { href: "/halal", label: t("Halal", "할랄"), icon: <span aria-hidden className="text-base">🥙</span> },
     { href: "/deals", label: t("Deals", "특가"), icon: <span aria-hidden className="text-base">🏷️</span> },
   ];
@@ -70,7 +70,7 @@ export async function AppHeader() {
     <BottomTabs tabs={[
       { href: "/", label: t("Home", "홈"), emoji: "🏠" },
       { href: "/map", label: t("Map", "지도"), emoji: "🗺️" },
-      { href: "/catering", label: t("Dosirak", "도시락"), emoji: "🍱" },
+      { href: "/catering", label: t("Catering", "케이터링"), emoji: "🍱" },
       { href: "/account/food", label: t("My diet", "내 식단"), emoji: "🥗" },
       { href: "/account", label: t("Me", "MY"), emoji: "🙂" },
     ]} />

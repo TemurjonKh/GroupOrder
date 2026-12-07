@@ -22,10 +22,8 @@ export const metadata: Metadata = {
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION ?? "NG6mV2OdnPaYnaBOLxMop5zHpj5jytr9Yu3TY1iVAFM" },
 };
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f4ee" },
-    { media: "(prefers-color-scheme: dark)", color: "#15150f" },
-  ],
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

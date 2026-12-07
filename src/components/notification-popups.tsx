@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { BellRinging, X } from "@phosphor-icons/react";
 import type { PopupNote } from "@/lib/notifications";
 import { useT } from "./lang";
@@ -23,8 +24,10 @@ const noSubscription = () => () => {};
 export function NotificationPopups() {
   const [toasts, setToasts] = useState<PopupNote[]>([]);
   const t = useT();
+  const pathname = usePathname();
   const [answered, setAnswered] = useState(false);
-  const canAsk = useSyncExternalStore(noSubscription, askable, () => false) && !answered;
+  // Asked on the home page only, so it never sits over a page someone is using.
+  const canAsk = useSyncExternalStore(noSubscription, askable, () => false) && !answered && pathname === "/";
   const shown = useRef<Set<string>>(new Set());
 
   useEffect(() => {
@@ -69,6 +72,7 @@ export function NotificationPopups() {
 
   if (toasts.length === 0 && !canAsk) return null;
   return (
+    <>
     <div aria-live="polite" className="fixed inset-x-3 top-3 z-40 mx-auto flex max-w-sm flex-col gap-2 sm:inset-x-auto sm:top-20 sm:right-4 print:hidden">
       {toasts.map((toast) => (
         <div key={toast.id} role="status" className="rise flex items-start gap-3 rounded-[20px] border border-line bg-surface p-4 shadow-lift">
@@ -83,16 +87,21 @@ export function NotificationPopups() {
           </button>
         </div>
       ))}
-      {canAsk && (
-        <div className="rounded-[20px] border border-line bg-surface p-4 text-sm shadow-lift">
-          <p className="font-semibold">{t("Get a pop-up when lunch is ordered?", "점심이 주문되면 알림을 받을까요?")}</p>
-          <p className="mt-0.5 text-muted">{t("Also for reminders and changes to your picks, while Bapgo is open.", "밥고가 열려 있는 동안 리마인더와 메뉴 변경도 알려 드려요.")}</p>
-          <div className="mt-3 flex gap-2">
-            <button type="button" onClick={turnOn} className="min-h-11 cursor-pointer rounded-full bg-accent px-4 font-semibold text-on-accent">{t("Turn on", "켜기")}</button>
-            <button type="button" onClick={() => { write(ASKED_KEY, "1"); setAnswered(true); }} className="min-h-11 cursor-pointer rounded-full px-4 font-semibold text-muted hover:bg-soft">{t("Not now", "나중에")}</button>
-          </div>
-        </div>
-      )}
     </div>
+    {canAsk && (
+      <div className="rise fixed inset-x-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-30 mx-auto flex max-w-md items-center gap-3 rounded-[20px] border border-line bg-surface py-2 pr-2 pl-4 text-sm shadow-lift md:inset-x-auto md:right-4 md:bottom-5 print:hidden">
+        <BellRinging aria-hidden size={22} weight="fill" className="shrink-0 text-accent" />
+        <p className="min-w-0 flex-1 leading-snug">
+          <span className="block font-semibold">{t("Get a pop-up when lunch is ordered?", "점심 주문 알림을 받을까요?")}</span>
+          <span className="hidden text-muted sm:block">{t("Also reminders and changes to your picks.", "리마인더와 메뉴 변경도 알려 드려요.")}</span>
+        </p>
+        <button type="button" onClick={turnOn} className="min-h-10 shrink-0 cursor-pointer rounded-full bg-accent px-4 font-semibold text-on-accent">{t("Turn on", "켜기")}</button>
+        <button type="button" aria-label={t("Not now", "나중에")} onClick={() => { write(ASKED_KEY, "1"); setAnswered(true); }}
+          className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted hover:bg-soft hover:text-ink">
+          <X aria-hidden size={16} />
+        </button>
+      </div>
+    )}
+    </>
   );
 }

@@ -54,7 +54,7 @@ export async function ReopenList({ code, round, people }: { code: string; round:
   const { t } = await getT();
   if (people.length === 0) return null;
   return (
-    <Card className="p-5">
+    <Card className="p-4 sm:p-5">
       <h3 className="font-display text-lg font-extrabold tracking-tight">{t("Reopen for one person", "한 명만 다시 열기")}</h3>
       <p className="text-sm text-muted">{t("The deadline has passed. Let someone who missed it answer now; everyone else stays locked.", "마감이 지났어요. 놓친 사람만 응답할 수 있게 열어 줄 수 있어요. 다른 사람은 그대로 잠겨 있어요.")}</p>
       <ul className="mt-2 space-y-1">
@@ -116,7 +116,7 @@ export async function SharesCard({ code, round, shares, summaries, paid, payment
   const departments = [...new Set(shares.map((s) => s.department).filter(Boolean))] as string[];
   const paidCount = shares.filter((s) => paid.has(s.user_id)).length;
   return (
-    <Card className="p-5">
+    <Card className="p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="font-display text-xl font-extrabold tracking-tight">💸 {t("Who owes what", "누가 얼마 내나요")}</h3>
         <span className={`rounded-full px-3 py-1 text-sm font-bold ${paidCount === shares.length ? "bg-ok-soft text-on-ok-soft" : "bg-soft"}`}>

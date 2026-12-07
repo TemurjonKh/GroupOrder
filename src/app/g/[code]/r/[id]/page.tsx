@@ -36,7 +36,7 @@ export default async function MenuPage({ params, searchParams }: {
         const mineToo = by.some((m) => m.user_id === userId);
         const others = by.filter((m) => m.user_id !== userId);
         return (
-          <div className="mb-4 flex flex-wrap items-center gap-3 rounded-[20px] border border-line bg-surface p-3">
+          <div className="mb-4 flex flex-wrap items-center gap-3 rounded-[20px] border border-line bg-surface py-2 pr-2 pl-4">
             {by.length > 0 && (
               <span className="flex min-w-0 flex-1 items-center gap-2 text-sm font-semibold text-on-accent-soft">
                 <span className="flex -space-x-2">
@@ -46,7 +46,12 @@ export default async function MenuPage({ params, searchParams }: {
                   `${[...(mineToo ? ["나"] : []), ...others.map((m) => m.name)].join(", ")}님이 그룹에 추천했습니다`)}
               </span>
             )}
-            {by.length === 0 && <span className="min-w-0 flex-1 text-sm text-muted">{t("Like this place? Suggest it, and it moves to the top of everyone's list with your name.", "이 식당이 좋나요? 추천하면 내 이름과 함께 모두의 목록 맨 위에 올라갑니다.")}</span>}
+            {by.length === 0 && (
+              <span className="min-w-0 flex-1 text-sm text-muted">
+                <span className="sm:hidden">{t("Like this place?", "이 식당 어때요?")}</span>
+                <span className="hidden sm:inline">{t("Like this place? Suggest it, and it moves to the top of everyone's list with your name.", "이 식당이 좋나요? 추천하면 내 이름과 함께 모두의 목록 맨 위에 올라갑니다.")}</span>
+              </span>
+            )}
             <ActionForm action={suggestRestaurant} hidden={{ code, round: round.id, restaurant: id, ...(mineToo ? { undo: "1" } : {}) }}>
               <Button look={mineToo ? "secondary" : "primary"}>
                 <ThumbsUp aria-hidden size={18} weight={mineToo ? "regular" : "fill"} /> {mineToo ? t("Take back my suggestion", "추천 취소") : t("Suggest to the group", "그룹에 추천하기")}

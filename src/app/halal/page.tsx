@@ -33,16 +33,16 @@ export default async function HalalPage() {
     <>
       <AppHeader />
       <main className="w-full space-y-8 px-4 py-6 sm:px-6 lg:px-8">
-        <section className="relative overflow-hidden rounded-[28px] bg-[#0f5b46] px-6 py-9 text-white md:px-12 md:py-12">
+        <section className="relative overflow-hidden rounded-[24px] bg-[#0f5b46] px-5 pt-6 pb-24 text-white sm:rounded-[28px] sm:px-6 sm:py-9 md:px-12 md:py-12">
           <div className="relative z-10 md:max-w-[60%]">
             <p className="font-semibold opacity-90">{t("For our Muslim coworkers and classmates", "무슬림 동료와 친구들을 위해")}</p>
             <PageTitle>{t("Halal food near Inha", "인하대 근처 할랄 음식")} <span aria-hidden>🥙</span></PageTitle>
-            <p className="mt-3 max-w-xl text-lg opacity-90">
+            <p className="mt-3 max-w-xl opacity-90 sm:text-lg">
               {t("Search places that are tagged or reported halal. We never call a place halal on a guess: each one shows where the information comes from.",
                 "할랄로 표시되었거나 제보된 곳을 찾아보세요. 추측으로 할랄이라고 하지 않아요. 정보의 출처를 항상 함께 보여 줘요.")}
             </p>
           </div>
-          <Image aria-hidden src="/emoji/stuffed-flatbread.png" alt="" width={200} height={200} className="bob absolute -right-6 -bottom-8 w-40 opacity-95 md:top-1/2 md:right-12 md:bottom-auto md:w-52 md:-translate-y-1/2" />
+          <Image aria-hidden src="/emoji/stuffed-flatbread.png" alt="" width={200} height={200} className="bob absolute -right-3 -bottom-6 w-28 opacity-95 sm:-right-6 sm:-bottom-8 sm:w-40 md:top-1/2 md:right-12 md:bottom-auto md:w-52 md:-translate-y-1/2" />
         </section>
 
         <section aria-label={t("What the labels mean", "표시의 의미")} className="grid grid-cols-2 gap-2 sm:grid-cols-5">
@@ -88,12 +88,12 @@ export default async function HalalPage() {
         </section>
 
         <div className="grid gap-3 md:grid-cols-2">
-          <Card className="p-5">
+          <Card className="p-4 sm:p-5">
             <h2 className="font-display text-xl font-extrabold tracking-tight">🙋 {t("Know a halal place we're missing?", "빠진 할랄 식당을 알고 있나요?")}</h2>
             <p className="mt-1 text-sm text-muted">{t("Open it on the food map and tap “Halal: what do you know?”. Your report helps every Muslim student and coworker near Inha.", "푸드맵에서 그 식당을 열고 “할랄 정보 알려 주기”를 누르세요. 인하대 근처 모든 무슬림 학생과 동료에게 도움이 돼요.")}</p>
             <Link href="/map" className={`${buttonStyles.primary} mt-4`}>🗺️ {t("Open the food map", "푸드맵 열기")}</Link>
           </Card>
-          <Card className="p-5">
+          <Card className="p-4 sm:p-5">
             <h2 className="font-display text-xl font-extrabold tracking-tight">🍔 {t("Ordering from chains?", "프랜차이즈에서 주문할 때는?")}</h2>
             <p className="mt-1 text-sm text-muted">
               {t("No chain near Inha says its meat is halal. Set “No pork or alcohol” in My diet and Bapgo puts dishes without them first and warns you about the rest. That's pork-free, not halal.",

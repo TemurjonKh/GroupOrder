@@ -133,6 +133,6 @@ export function Logo({ className = "" }: { className?: string }) {
   );
 }
 
-export const PageTitle =({ children }: { children: React.ReactNode }) => (
-  <h1 className="font-display text-4xl leading-none font-extrabold tracking-tight md:text-5xl">{children}</h1>
+export const PageTitle = ({ children }: { children: React.ReactNode }) => (
+  <h1 className="font-display text-3xl leading-tight font-extrabold tracking-tight md:text-5xl md:leading-none">{children}</h1>
 );
