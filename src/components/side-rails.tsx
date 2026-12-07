@@ -11,13 +11,13 @@ type Restaurants = Awaited<ReturnType<typeof getRestaurants>>;
 type Pick = { restaurant: Restaurants[number]; dish: Restaurants[number]["menu_items"][number] };
 
 // How wide the page's centred column is, and the screen width from which a rail fits on each side
-// (column + two rails of about 240px). Literal classes, so Tailwind sees them.
+// (column + two rails of at least 200px). Literal classes, so Tailwind sees them.
 const SHOW_FROM = {
-  md: "min-[1000px]:flex", // max-w-md, 28rem
-  lg: "min-[1040px]:flex", // max-w-lg, 32rem
-  "3xl": "min-[1290px]:flex", // max-w-3xl, 48rem
-  "4xl": "min-[1400px]:flex", // max-w-4xl, 56rem
-  "5xl": "min-[1530px]:flex", // max-w-5xl, 64rem
+  md: "min-[900px]:flex", // max-w-md, 28rem
+  lg: "min-[960px]:flex", // max-w-lg, 32rem
+  "3xl": "min-[1180px]:flex", // max-w-3xl, 48rem
+  "4xl": "min-[1300px]:flex", // max-w-4xl, 56rem
+  "5xl": "min-[1430px]:flex", // max-w-5xl, 64rem
 } as const;
 const COLUMN_REM = { md: 28, lg: 32, "3xl": 48, "4xl": 56, "5xl": 64 } as const;
 export type Column = keyof typeof COLUMN_REM;
@@ -61,7 +61,7 @@ export async function SideRails({ column }: { column: Column }) {
       <Rail side="left" width={width} show={SHOW_FROM[column]} picks={picks.slice(0, half)} lang={lang} t={t}
         title={t("Hungry yet?", "출출하지 않아요?")} sub={t("Lunch ideas near Inha", "인하대 근처 점심 추천")} />
       <Rail side="right" width={width} show={SHOW_FROM[column]} picks={picks.slice(half)} lang={lang} t={t}
-        title={t("Eat together today", "오늘은 같이 먹어요")} sub={t("Tap a dish to find it", "메뉴를 눌러 찾아보세요")} />
+        title={t("Eat together", "같이 먹어요")} sub={t("Tap a dish to find it", "메뉴를 눌러 찾아보세요")} />
     </>
   );
 }
@@ -71,9 +71,9 @@ function Rail({ side, width, show, picks, lang, t, title, sub }: {
 }) {
   return (
     <aside aria-label={sub} style={{ width }}
-      className={`fixed top-16 bottom-0 z-10 hidden justify-center px-5 py-6 print:hidden ${show} ${side === "left" ? "left-0" : "right-0"}`}>
+      className={`fixed top-16 bottom-0 z-10 hidden justify-center px-4 py-6 print:hidden ${show} ${side === "left" ? "left-0" : "right-0"}`}>
       <div className="flex w-full max-w-[250px] flex-col">
-        <p className="font-display text-lg font-extrabold tracking-tight">{title} <span aria-hidden>{side === "left" ? "😋" : "🍱"}</span></p>
+        <p className="font-display text-base leading-tight font-extrabold tracking-tight xl:text-lg">{title} <span aria-hidden>{side === "left" ? "😋" : "🍱"}</span></p>
         <p className="mb-3 text-xs font-semibold text-muted">{sub}</p>
         {/* Two copies of the list scroll as one endless loop; the second is for the eye only. */}
         <div className="rail-mask relative min-h-0 flex-1 overflow-hidden">
